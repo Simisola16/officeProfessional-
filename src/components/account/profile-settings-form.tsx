@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Check,
@@ -40,6 +41,7 @@ export function ProfileSettingsForm({
   const [confirmPassword, setConfirmPassword] = React.useState("");
   const [showCurrentPw, setShowCurrentPw] = React.useState(false);
   const [showNewPw, setShowNewPw] = React.useState(false);
+  const [currentPwUnlocked, setCurrentPwUnlocked] = React.useState(false);
   const [savingPw, setSavingPw] = React.useState(false);
   const [pwError, setPwError] = React.useState<string | null>(null);
 
@@ -235,18 +237,27 @@ export function ProfileSettingsForm({
       </div>
 
       <div className="enterprise-card p-6 space-y-4">
-        <div>
-          <h2 className="font-display text-lg font-bold text-[#0B1F3A]">
-            Change Password
-          </h2>
-          <p className="mt-0.5 text-xs text-[#516275]">
-            Updating your password automatically invalidates all other active
-            sessions.
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-lg font-bold text-[#0B1F3A]">
+              Change Password
+            </h2>
+            <p className="mt-0.5 text-xs text-[#516275]">
+              Updating password for <strong>{user.email}</strong> automatically
+              signs out other active sessions.
+            </p>
+          </div>
+          <Link
+            href="/auth/forgot-password"
+            className="text-xs font-semibold text-[#0078D4] hover:underline"
+          >
+            Forgot current password?
+          </Link>
         </div>
         <form
           onSubmit={handleChangePassword}
           className="space-y-4 max-w-md"
+          autoComplete="off"
           noValidate
         >
           {pwError ? (
@@ -262,11 +273,16 @@ export function ProfileSettingsForm({
             <div className="relative">
               <Input
                 id="cur-pw"
+                name="verify_current_pw"
                 type={showCurrentPw ? "text" : "password"}
-                autoComplete="current-password"
+                autoComplete="off"
+                readOnly={!currentPwUnlocked}
+                onFocus={() => setCurrentPwUnlocked(true)}
+                onClick={() => setCurrentPwUnlocked(true)}
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder="Enter your current password"
                 className="pr-10"
               />
               <button

@@ -16,6 +16,7 @@ import {
   MessageSquare,
   Package,
   Plus,
+  Settings,
   Settings2,
   ShoppingBag,
   Tag,
@@ -95,6 +96,16 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
         label: "Site & Brand Content",
         icon: Settings2,
         adminOnly: true,
+      },
+    ],
+  },
+  {
+    title: "Account",
+    items: [
+      {
+        href: "/account/settings",
+        label: "Profile & Security",
+        icon: Settings,
       },
     ],
   },

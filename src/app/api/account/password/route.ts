@@ -64,10 +64,14 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Account not found." }, { status: 404 });
   }
 
-  const matches = await verifyPassword(
+  const trimmedCurrent = parsed.data.currentPassword.trim();
+  let matches = await verifyPassword(
     parsed.data.currentPassword,
     record.passwordHash
   );
+  if (!matches && trimmedCurrent && trimmedCurrent !== parsed.data.currentPassword) {
+    matches = await verifyPassword(trimmedCurrent, record.passwordHash);
+  }
   if (!matches) {
     return NextResponse.json(
       { error: "Current password is incorrect." },

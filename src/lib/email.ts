@@ -279,6 +279,32 @@ export async function sendPasswordResetEmail(params: {
   });
 }
 
+export async function sendPasswordChangedEmail(params: {
+  to: string;
+  fullName: string;
+  brandName?: string;
+}) {
+  const brand = params.brandName || DEFAULT_BRAND_CONFIG.companyName;
+  const appUrl = getAppUrl();
+  return sendEmail({
+    to: params.to,
+    subject: `Security alert: Your ${brand} password was changed`,
+    html: renderEmailShell({
+      brandName: brand,
+      eyebrow: "Security Alert",
+      preheader: `Your ${brand} account password was just updated.`,
+      heading: "Your password was updated",
+      bodyHtml: `<p style="margin:0 0 12px;">Hi ${escapeHtml(
+        params.fullName
+      )},</p><p style="margin:0 0 14px;">This confirms that your <strong>${escapeHtml(
+        brand
+      )}</strong> account password was changed successfully, and other active sessions were signed out.</p><div style="margin:16px 0 0;padding:12px 14px;background:#F8FAFC;border-left:3px solid #0078D4;border-radius:0 6px 6px 0;font-size:12.5px;line-height:1.55;color:#334155;">If you did not make this change, use <strong>Forgot Password</strong> immediately and contact our support team.</div>`,
+      ctaLabel: "Review Profile & Security",
+      ctaUrl: `${appUrl}/account/settings`,
+    }),
+  });
+}
+
 export async function sendLoginVerificationCodeEmail(params: {
   to: string;
   fullName: string;

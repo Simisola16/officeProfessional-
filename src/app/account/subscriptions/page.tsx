@@ -34,9 +34,7 @@ export default async function AccountSubscriptionsPage() {
           </p>
         </div>
         <Button variant="outline" size="sm" asChild>
-          <Link href="/business-solutions#quote-form">
-            Request Renewal / Add Seats
-          </Link>
+          <Link href="/microsoft-365">Add New Subscription</Link>
         </Button>
       </div>
 

@@ -68,19 +68,31 @@ export async function POST(
     });
   });
 
+  let emailSent = false;
+  let emailError: string | undefined;
+
   if (parsed.data.sendEmail) {
     const bundle = await getSiteBundle();
-    await sendEnquiryReplyEmail({
+    const res = await sendEnquiryReplyEmail({
       to: updated.email,
       name: updated.name,
       reference: updated.reference,
       subject: updated.subject,
       replyMessage: parsed.data.message,
+      authorName: displayAuthorName,
       brandName: bundle.brand.companyName,
-    }).catch(() => {});
+    }).catch((err) => ({
+      sent: false,
+      error: err instanceof Error ? err.message : "Email send error",
+    }));
+    emailSent = res.sent;
+    emailError = res.error;
   }
 
-  return NextResponse.json({ enquiry: serializeEnquiry(updated) }, { status: 201 });
+  return NextResponse.json(
+    { enquiry: serializeEnquiry(updated), emailSent, emailError },
+    { status: 201 }
+  );
 }
 
 export async function PATCH(

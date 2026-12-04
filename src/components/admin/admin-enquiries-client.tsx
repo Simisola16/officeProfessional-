@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, Pencil, Send, X } from "lucide-react";
+import { Check, Pencil, RefreshCw, Send, X } from "lucide-react";
 import type { EnquiryDTO } from "@/lib/serializers";
 import { ENQUIRY_STATUS_META, PRIORITY_META } from "@/lib/status-labels";
 import { formatDateTime } from "@/lib/utils";
@@ -72,6 +72,30 @@ export function AdminEnquiriesClient({
   );
   const [editingResponseName, setEditingResponseName] = React.useState("");
   const [savingRename, setSavingRename] = React.useState(false);
+  const [refreshing, setRefreshing] = React.useState(false);
+
+  const refreshInbox = React.useCallback(async (manual = false) => {
+    if (manual) setRefreshing(true);
+    try {
+      const res = await fetch("/api/admin/enquiries", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = (await res.json()) as { enquiries?: EnquiryDTO[] };
+      if (Array.isArray(data.enquiries)) {
+        setItems(data.enquiries);
+      }
+    } catch {
+      // ignore background poll failures
+    } finally {
+      if (manual) setRefreshing(false);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const id = window.setInterval(() => {
+      void refreshInbox(false);
+    }, 15_000);
+    return () => window.clearInterval(id);
+  }, [refreshInbox]);
 
   const handleAuthorNameChange = (value: string) => {
     setDraftAuthorName(value);
@@ -140,6 +164,8 @@ export function AdminEnquiriesClient({
       });
       const data = (await res.json()) as {
         enquiry?: EnquiryDTO;
+        emailSent?: boolean;
+        emailError?: string;
         error?: string;
       };
       if (!res.ok || !data.enquiry) {
@@ -151,8 +177,13 @@ export function AdminEnquiriesClient({
       );
       setReplyText("");
       toast({
-        title: "Response saved",
-        description: `Displayed to customer as "${cleanName}".`,
+        title: data.emailSent ? "Response saved & email sent" : "Response saved",
+        description:
+          sendEmail && !data.emailSent
+            ? `Shown as "${cleanName}". Email alert could not be sent${
+                data.emailError ? `: ${data.emailError}` : "."
+              }`
+            : `Displayed to customer as "${cleanName}".`,
         tone: "success",
       });
     } finally {
@@ -213,6 +244,19 @@ export function AdminEnquiriesClient({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={refreshing}
+            onClick={() => void refreshInbox(true)}
+            className="h-9"
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+            />
+            {refreshing ? "Refreshing..." : "Refresh"}
+          </Button>
           <div className="w-36">
             <Select value={typeFilter} onValueChange={setTypeFilter}>
               <SelectTrigger className="h-9 text-xs">

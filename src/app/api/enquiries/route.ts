@@ -6,6 +6,8 @@ import { getClientIp, verifySameOrigin } from "@/lib/security";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
 import { generateReference } from "@/lib/utils";
 import { serializeEnquiry } from "@/lib/serializers";
+import { getSiteBundle } from "@/lib/content";
+import { sendEnquiryConfirmationEmail } from "@/lib/email";
 
 export async function GET() {
   const auth = await requireApiAuth();
@@ -76,11 +78,28 @@ export async function POST(req: Request) {
       subject: data.subject,
       message: data.message,
     },
+    include: { responses: { orderBy: { createdAt: "asc" } } },
   });
+
+  const bundle = await getSiteBundle();
+  const emailResult = await sendEnquiryConfirmationEmail({
+    to: enquiry.email,
+    name: enquiry.name,
+    reference: enquiry.reference,
+    type: enquiry.type,
+    priority: enquiry.priority,
+    subject: enquiry.subject,
+    message: enquiry.message,
+    orderNumber: enquiry.orderNumber,
+    companyName: enquiry.companyName,
+    supportEmail: bundle.brand.supportEmail,
+    brandName: bundle.brand.companyName,
+  }).catch(() => ({ sent: false }));
 
   return NextResponse.json(
     {
       enquiry: serializeEnquiry(enquiry),
+      emailSent: emailResult.sent,
       message: `Your ${
         data.type === "SUPPORT" ? "support request" : "message"
       } has been received (Ref: ${enquiry.reference}). Our team will follow up shortly.`,

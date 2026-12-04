@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { LifeBuoy, Plus, Send } from "lucide-react";
+import { LifeBuoy, Plus, RefreshCw, Send } from "lucide-react";
 import type { EnquiryDTO } from "@/lib/serializers";
 import type { SafeUser } from "@/lib/auth";
 import { ENQUIRY_STATUS_META, PRIORITY_META } from "@/lib/status-labels";
@@ -32,6 +32,9 @@ export function AccountSupportClient({
   const { toast } = useToast();
   const [open, setOpen] = React.useState(false);
   const [createdTickets, setCreatedTickets] = React.useState<EnquiryDTO[]>([]);
+  const [syncedTickets, setSyncedTickets] = React.useState<EnquiryDTO[] | null>(
+    null
+  );
   const [updatedTickets, setUpdatedTickets] = React.useState<
     Record<string, EnquiryDTO>
   >({});
@@ -39,17 +42,44 @@ export function AccountSupportClient({
     {}
   );
   const [replyingId, setReplyingId] = React.useState<string | null>(null);
+  const [refreshing, setRefreshing] = React.useState(false);
+
+  const refreshTickets = React.useCallback(async (manual = false) => {
+    if (manual) setRefreshing(true);
+    try {
+      const res = await fetch("/api/enquiries", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = (await res.json()) as { enquiries?: EnquiryDTO[] };
+      if (Array.isArray(data.enquiries)) {
+        setSyncedTickets(data.enquiries);
+        setUpdatedTickets({});
+        setCreatedTickets([]);
+      }
+    } catch {
+      // ignore transient network polling errors
+    } finally {
+      if (manual) setRefreshing(false);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const id = window.setInterval(() => {
+      void refreshTickets(false);
+    }, 15_000);
+    return () => window.clearInterval(id);
+  }, [refreshTickets]);
 
   const enquiries = React.useMemo(() => {
+    const source = syncedTickets ?? initialEnquiries;
     const seen = new Set<string>();
     const merged: EnquiryDTO[] = [];
-    for (const item of [...createdTickets, ...initialEnquiries]) {
+    for (const item of [...createdTickets, ...source]) {
       if (seen.has(item.id)) continue;
       seen.add(item.id);
       merged.push(updatedTickets[item.id] ?? item);
     }
     return merged;
-  }, [createdTickets, initialEnquiries, updatedTickets]);
+  }, [createdTickets, syncedTickets, initialEnquiries, updatedTickets]);
 
   const handleCustomerReply = async (e: React.FormEvent, enquiryId: string) => {
     e.preventDefault();
@@ -113,13 +143,26 @@ export function AccountSupportClient({
           </p>
         </div>
 
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogTrigger asChild>
-            <Button size="sm">
-              <Plus className="h-4 w-4" />
-              New Support Ticket
-            </Button>
-          </DialogTrigger>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={refreshing}
+            onClick={() => void refreshTickets(true)}
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
+            />
+            {refreshing ? "Refreshing..." : "Refresh"}
+          </Button>
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button size="sm">
+                <Plus className="h-4 w-4" />
+                New Support Ticket
+              </Button>
+            </DialogTrigger>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
               <DialogTitle>Open a Support Ticket</DialogTitle>
@@ -146,6 +189,7 @@ export function AccountSupportClient({
             />
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       {enquiries.length === 0 ? (

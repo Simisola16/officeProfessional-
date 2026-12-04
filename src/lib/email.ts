@@ -175,6 +175,19 @@ async function sendEmail(params: {
   }
 }
 
+function resolveAdminEmailRecipient(supportEmail?: string | null): string | null {
+  const cfg = getResendConfig();
+  if (cfg.adminEmail) return cfg.adminEmail;
+  const cleanSupportEmail = supportEmail?.trim();
+  if (
+    cleanSupportEmail &&
+    !cleanSupportEmail.toLowerCase().endsWith(".example")
+  ) {
+    return cleanSupportEmail;
+  }
+  return null;
+}
+
 export async function sendWelcomeEmail(params: {
   to: string;
   fullName: string;
@@ -221,13 +234,7 @@ export async function sendWelcomeEmail(params: {
     }),
   });
 
-  const cfg = getResendConfig();
-  const cleanSupportEmail = params.supportEmail?.trim();
-  const fallbackSupportRecipient =
-    cleanSupportEmail && !cleanSupportEmail.toLowerCase().endsWith(".example")
-      ? cleanSupportEmail
-      : null;
-  const adminRecipient = cfg.adminEmail || fallbackSupportRecipient;
+  const adminRecipient = resolveAdminEmailRecipient(params.supportEmail);
 
   if (adminRecipient) {
     await sendEmail({
@@ -397,30 +404,154 @@ export async function sendOrderFulfilmentEmail(params: {
   });
 }
 
+export async function sendEnquiryConfirmationEmail(params: {
+  to: string;
+  name: string;
+  reference: string;
+  type: "CONTACT" | "SUPPORT";
+  priority: string;
+  subject: string;
+  message: string;
+  orderNumber?: string | null;
+  companyName?: string | null;
+  supportEmail?: string | null;
+  brandName?: string;
+}) {
+  const brand = params.brandName || DEFAULT_BRAND_CONFIG.companyName;
+  const appUrl = getAppUrl();
+  const isSupport = params.type === "SUPPORT";
+  const label = isSupport ? "Support ticket" : "Enquiry";
+
+  const userRes = await sendEmail({
+    to: params.to,
+    subject: `[${params.reference}] ${label} received: ${params.subject} — ${brand}`,
+    html: renderEmailShell({
+      brandName: brand,
+      eyebrow: isSupport ? "Support Ticket" : "Customer Enquiry",
+      preheader: `${label} ${params.reference} received: ${params.subject}`,
+      heading: `${label} ${params.reference} received`,
+      bodyHtml: `<p style="margin:0 0 12px;">Hi ${escapeHtml(
+        params.name
+      )},</p><p style="margin:0 0 16px;">We have logged your ${label.toLowerCase()} regarding <strong>${escapeHtml(
+        params.subject
+      )}</strong>. Our team will respond as soon as possible.</p><div style="margin:16px 0;padding:16px;background:#F3F7FB;border:1px solid #C7E0F4;border-radius:8px;font-size:13px;line-height:1.6;color:#0B1F3A;"><p style="margin:0 0 6px;"><strong>Reference:</strong> ${escapeHtml(
+        params.reference
+      )} &nbsp;·&nbsp; <strong>Priority:</strong> ${escapeHtml(
+        params.priority
+      )}</p>${
+        params.orderNumber
+          ? `<p style="margin:0 0 6px;"><strong>Order Number:</strong> ${escapeHtml(
+              params.orderNumber
+            )}</p>`
+          : ""
+      }<p style="margin:8px 0 0;white-space:pre-line;color:#263445;">${escapeHtml(
+        params.message
+      )}</p></div>`,
+      ctaLabel: isSupport ? "Open Support Tickets" : "Visit Support Center",
+      ctaUrl: isSupport ? `${appUrl}/account/support` : `${appUrl}/support`,
+    }),
+  });
+
+  const adminRecipient = resolveAdminEmailRecipient(params.supportEmail);
+  if (adminRecipient) {
+    await sendEmail({
+      to: adminRecipient,
+      subject: `[Admin] ${label} ${params.reference} (${params.priority}): ${params.subject}`,
+      html: renderEmailShell({
+        brandName: brand,
+        eyebrow: `New ${label}`,
+        preheader: `${params.name} submitted ${params.reference}: ${params.subject}`,
+        heading: `New ${label.toLowerCase()}: ${params.reference}`,
+        bodyHtml: `<p style="margin:0 0 12px;"><strong>From:</strong> ${escapeHtml(
+          params.name
+        )} (${escapeHtml(params.to)})${
+          params.companyName ? ` · ${escapeHtml(params.companyName)}` : ""
+        }<br/><strong>Priority:</strong> ${escapeHtml(params.priority)}${
+          params.orderNumber
+            ? `<br/><strong>Order Number:</strong> ${escapeHtml(params.orderNumber)}`
+            : ""
+        }<br/><strong>Subject:</strong> ${escapeHtml(
+          params.subject
+        )}</p><div style="margin:14px 0;padding:14px 16px;background:#F8FAFC;border-left:3px solid #0078D4;font-size:13px;white-space:pre-line;">${escapeHtml(
+          params.message
+        )}</div>`,
+        ctaLabel: "Open Admin Tickets",
+        ctaUrl: `${appUrl}/admin/enquiries`,
+      }),
+    });
+  }
+
+  return userRes;
+}
+
 export async function sendEnquiryReplyEmail(params: {
   to: string;
   name: string;
   reference: string;
   subject: string;
   replyMessage: string;
+  authorName?: string;
   brandName?: string;
 }) {
   const brand = params.brandName || DEFAULT_BRAND_CONFIG.companyName;
+  const senderLabel = params.authorName?.trim() || "Support Team";
+  const appUrl = getAppUrl();
   return sendEmail({
     to: params.to,
     subject: `Re: [${params.reference}] ${params.subject} — ${brand}`,
     html: renderEmailShell({
       brandName: brand,
-      heading: `Response to enquiry ${params.reference}`,
-      bodyHtml: `<p>Hi ${escapeHtml(
+      eyebrow: "Support Reply",
+      preheader: `${senderLabel} replied to ${params.reference}: ${params.subject}`,
+      heading: `Reply on ticket ${params.reference}`,
+      bodyHtml: `<p style="margin:0 0 12px;">Hi ${escapeHtml(
         params.name
-      )},</p><p>Our team has posted an update regarding <strong>${escapeHtml(
+      )},</p><p style="margin:0 0 14px;"><strong>${escapeHtml(
+        senderLabel
+      )}</strong> posted a reply regarding <strong>${escapeHtml(
         params.subject
-      )}</strong>:</p><div style="margin:16px 0;padding:16px;background:#F7F9FC;border-left:3px solid #0078D4;white-space:pre-line;">${escapeHtml(
+      )}</strong>:</p><div style="margin:16px 0;padding:16px;background:#EFF6FC;border:1px solid #C7E0F4;border-left:3px solid #0078D4;border-radius:0 8px 8px 0;white-space:pre-line;color:#0B1F3A;">${escapeHtml(
         params.replyMessage
       )}</div>`,
-      ctaLabel: "Visit Support Center",
-      ctaUrl: `${getAppUrl()}/support`,
+      ctaLabel: "View Conversation & Reply",
+      ctaUrl: `${appUrl}/account/support`,
+    }),
+  });
+}
+
+export async function sendCustomerTicketReplyAlertEmail(params: {
+  reference: string;
+  subject: string;
+  customerName: string;
+  customerEmail: string;
+  replyMessage: string;
+  supportEmail?: string | null;
+  brandName?: string;
+}) {
+  const brand = params.brandName || DEFAULT_BRAND_CONFIG.companyName;
+  const adminRecipient = resolveAdminEmailRecipient(params.supportEmail);
+  if (!adminRecipient) {
+    return { sent: false, skipped: true };
+  }
+  return sendEmail({
+    to: adminRecipient,
+    subject: `[Admin] Customer reply on ${params.reference}: ${params.subject}`,
+    html: renderEmailShell({
+      brandName: brand,
+      eyebrow: "Ticket Follow-Up",
+      preheader: `${params.customerName} replied on ${params.reference}`,
+      heading: `New customer reply on ${params.reference}`,
+      bodyHtml: `<p style="margin:0 0 12px;"><strong>${escapeHtml(
+        params.customerName
+      )}</strong> (${escapeHtml(
+        params.customerEmail
+      )}) posted a follow-up reply on <strong>${escapeHtml(
+        params.subject
+      )}</strong>:</p><div style="margin:14px 0;padding:14px 16px;background:#F8FAFC;border-left:3px solid #0B1F3A;font-size:13px;white-space:pre-line;">${escapeHtml(
+        params.replyMessage
+      )}</div>`,
+      ctaLabel: "Reply in Admin Inbox",
+      ctaUrl: `${getAppUrl()}/admin/enquiries`,
     }),
   });
 }

@@ -5,6 +5,8 @@ import { customerEnquiryReplySchema } from "@/lib/validators";
 import { serializeEnquiry } from "@/lib/serializers";
 import { getClientIp, verifySameOrigin } from "@/lib/security";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { getSiteBundle } from "@/lib/content";
+import { sendCustomerTicketReplyAlertEmail } from "@/lib/email";
 
 export async function POST(
   req: Request,
@@ -82,6 +84,17 @@ export async function POST(
       include: { responses: { orderBy: { createdAt: "asc" } } },
     });
   });
+
+  const bundle = await getSiteBundle();
+  await sendCustomerTicketReplyAlertEmail({
+    reference: updated.reference,
+    subject: updated.subject,
+    customerName: auth.user.fullName,
+    customerEmail: auth.user.email,
+    replyMessage: parsed.data.message,
+    supportEmail: bundle.brand.supportEmail,
+    brandName: bundle.brand.companyName,
+  }).catch(() => {});
 
   return NextResponse.json(
     { enquiry: serializeEnquiry(updated) },

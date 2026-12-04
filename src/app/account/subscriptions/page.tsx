@@ -65,10 +65,6 @@ export default async function AccountSubscriptionsPage() {
                     <h2 className="font-display text-base font-bold text-[#0B1F3A]">
                       {sub.planName}
                     </h2>
-                    <p className="mt-0.5 text-xs text-[#516275]">
-                      {sub.seatCount} {sub.seatCount === 1 ? "seat" : "seats"} ·{" "}
-                      {sub.billingCycle === "ANNUAL" ? "Annual" : "Monthly"}
-                    </p>
                   </div>
                   <Badge variant={meta.tone}>{meta.label}</Badge>
                 </div>

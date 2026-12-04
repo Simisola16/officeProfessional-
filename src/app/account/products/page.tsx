@@ -202,13 +202,6 @@ export default async function AccountProductsPage() {
                         <h2 className="font-display text-base font-bold text-[#0B1F3A]">
                           {product.planName}
                         </h2>
-                        <p className="mt-0.5 text-xs text-[#516275]">
-                          {product.seatCount}{" "}
-                          {product.seatCount === 1 ? "seat" : "seats"} ·{" "}
-                          {product.billingCycle === "ANNUAL"
-                            ? "Annual plan"
-                            : "Monthly plan"}
-                        </p>
                       </div>
                     </div>
                     <Badge variant={meta.tone}>{meta.label}</Badge>

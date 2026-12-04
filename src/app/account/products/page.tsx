@@ -172,6 +172,12 @@ export default async function AccountProductsPage() {
             };
             const iconPath = getProductIconPath(product.planName);
 
+            const normalizedName = product.planName.toLowerCase();
+            const isMicrosoft365 = normalizedName.includes("microsoft 365");
+            const isOneDriveOrSharePoint =
+              normalizedName.includes("onedrive") ||
+              normalizedName.includes("sharepoint");
+
             return (
               <div
                 key={product.id}
@@ -245,20 +251,39 @@ export default async function AccountProductsPage() {
                   ) : null}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#E9EEF5] pt-3 text-xs">
-                  <Link
-                    href="/account/support"
-                    className="font-semibold text-[#0078D4] hover:underline"
-                  >
-                    Licensing Support
-                  </Link>
-                  <Link
-                    href="/account/subscriptions"
-                    className="font-medium text-[#516275] hover:text-[#0B1F3A]"
-                  >
-                    Subscription Details →
-                  </Link>
-                </div>
+                {isMicrosoft365 ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E9EEF5] pt-3 text-xs">
+                    <a
+                      href={MICROSOFT_ADMIN_CENTER_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#0078D4] hover:underline"
+                    >
+                      Login to your Microsoft account
+                    </a>
+                    <Link
+                      href="/auth/login"
+                      className="font-medium text-[#516275] hover:text-[#0B1F3A]"
+                    >
+                      Login from Office Professionals
+                    </Link>
+                  </div>
+                ) : !isOneDriveOrSharePoint ? (
+                  <div className="flex items-center justify-between border-t border-[#E9EEF5] pt-3 text-xs">
+                    <Link
+                      href="/account/support"
+                      className="font-semibold text-[#0078D4] hover:underline"
+                    >
+                      Licensing Support
+                    </Link>
+                    <Link
+                      href="/account/subscriptions"
+                      className="font-medium text-[#516275] hover:text-[#0B1F3A]"
+                    >
+                      Subscription Details →
+                    </Link>
+                  </div>
+                ) : null}
               </div>
             );
           })}

@@ -5,7 +5,6 @@ import { requireAuth } from "@/lib/auth";
 import { getOrganizationSubscriptionsForUser } from "@/lib/organizations";
 import { serializeSubscription } from "@/lib/serializers";
 import { SUBSCRIPTION_STATUS_META } from "@/lib/status-labels";
-import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -74,23 +73,11 @@ export default async function AccountSubscriptionsPage() {
                   <Badge variant={meta.tone}>{meta.label}</Badge>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-3 border-t border-[#E9EEF5] pt-3 text-xs">
+                <dl className="grid grid-cols-1 gap-3 border-t border-[#E9EEF5] pt-3 text-xs">
                   <div>
                     <dt className="text-[#516275]">Tenant Domain</dt>
                     <dd className="mt-0.5 font-mono font-medium text-[#0B1F3A]">
                       {sub.tenantDomain || "—"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[#516275]">Start Date</dt>
-                    <dd className="mt-0.5 font-medium text-[#0B1F3A]">
-                      {formatDate(sub.startsAt)}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[#516275]">Renewal Date</dt>
-                    <dd className="mt-0.5 font-medium text-[#0B1F3A]">
-                      {formatDate(sub.renewsAt)}
                     </dd>
                   </div>
                 </dl>

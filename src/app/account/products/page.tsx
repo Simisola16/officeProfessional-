@@ -10,7 +10,6 @@ import {
 import { serializeSubscription } from "@/lib/serializers";
 import { SUBSCRIPTION_STATUS_META } from "@/lib/status-labels";
 import { MICROSOFT_ADMIN_CENTER_URL } from "@/config/brand";
-import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -225,18 +224,6 @@ export default async function AccountProductsPage() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#516275]">Renewal Date</dt>
-                      <dd className="mt-0.5 font-medium text-[#0B1F3A]">
-                        {formatDate(product.renewsAt)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[#516275]">Start Date</dt>
-                      <dd className="mt-0.5 font-medium text-[#0B1F3A]">
-                        {formatDate(product.startsAt)}
-                      </dd>
-                    </div>
-                    <div>
                       <dt className="text-[#516275]">Access Scope</dt>
                       <dd className="mt-0.5 font-medium text-[#0B1F3A]">
                         Organization
@@ -265,7 +252,7 @@ export default async function AccountProductsPage() {
                       href="/ms-portal/login"
                       className="font-medium text-[#516275] hover:text-[#0B1F3A]"
                     >
-                      Login from Office Professionals
+                      Login from here
                     </a>
                   </div>
                 ) : !isOneDriveOrSharePoint ? (

@@ -93,7 +93,10 @@ export async function POST(req: Request) {
   }
 
   const consumed = await prisma.loginVerificationCode.updateMany({
-    where: { id: record.id, usedAt: null },
+    where: {
+      id: record.id,
+      OR: [{ usedAt: null }, { usedAt: { isSet: false } }],
+    },
     data: { usedAt: new Date() },
   });
   if (consumed.count !== 1) {

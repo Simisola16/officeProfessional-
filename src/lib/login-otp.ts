@@ -37,7 +37,10 @@ export async function issueLoginVerificationChallenge(params: {
   fullName: string;
 }) {
   await prisma.loginVerificationCode.updateMany({
-    where: { userId: params.userId, usedAt: null },
+    where: {
+      userId: params.userId,
+      OR: [{ usedAt: null }, { usedAt: { isSet: false } }],
+    },
     data: { usedAt: new Date() },
   });
 
@@ -53,6 +56,7 @@ export async function issueLoginVerificationChallenge(params: {
       codeHash,
       userId: params.userId,
       expiresAt,
+      usedAt: null,
     },
   });
 

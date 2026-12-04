@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Boxes, ExternalLink, ShieldCheck, Users } from "lucide-react";
+import { Boxes, ExternalLink, LifeBuoy, Users } from "lucide-react";
+import { prisma } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import {
   getOrganizationSubscriptionsForUser,
@@ -51,16 +52,24 @@ function getProductIconPath(planName: string): string | null {
 export default async function AccountProductsPage() {
   const user = await requireAuth("/account/products");
 
-  const [orgContext, rows] = await Promise.all([
+  const [orgContext, rows, openTicketsCount] = await Promise.all([
     getUserOrganizationContext(user.id),
     getOrganizationSubscriptionsForUser(user.id, user.email),
+    prisma.enquiry.count({
+      where: {
+        OR: [
+          { userId: user.id },
+          { email: { equals: user.email, mode: "insensitive" } },
+        ],
+        status: { in: ["NEW", "IN_PROGRESS"] },
+      },
+    }),
   ]);
 
   const products = rows.map(serializeSubscription);
   const activeCount = products.filter(
     (item) => item.status === "ACTIVE" || item.status === "PENDING_ACTIVATION"
   ).length;
-  const totalSeats = products.reduce((sum, item) => sum + item.seatCount, 0);
 
   return (
     <div className="space-y-6">
@@ -115,15 +124,18 @@ export default async function AccountProductsPage() {
 
         <div className="enterprise-card p-5">
           <div className="flex items-center justify-between text-xs font-medium text-[#516275]">
-            <span>Licensed Seats</span>
-            <ShieldCheck className="h-4 w-4 text-[#107C10]" />
+            <span>Support Tickets</span>
+            <LifeBuoy className="h-4 w-4 text-[#0078D4]" />
           </div>
           <p className="mt-2 font-display text-2xl font-bold text-[#0B1F3A]">
-            {totalSeats}
+            {openTicketsCount}
           </p>
-          <p className="mt-0.5 text-xs text-[#516275]">
-            Across organization workloads
-          </p>
+          <Link
+            href="/account/support"
+            className="mt-0.5 inline-block text-xs font-semibold text-[#0078D4] hover:underline"
+          >
+            Open support tickets →
+          </Link>
         </div>
 
         <div className="enterprise-card p-5">

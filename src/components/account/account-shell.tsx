@@ -114,7 +114,7 @@ export function AccountShell({
     <nav aria-label="Account navigation" className="space-y-5">
       {ACCOUNT_NAV_GROUPS.map((group) => (
         <div key={group.title} className="space-y-1">
-          <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+          <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
             {group.title}
           </p>
           {group.items.map((item) => {
@@ -128,16 +128,16 @@ export function AccountShell({
                 href={item.href}
                 onClick={onNavigate}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-all",
+                  "flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] transition-all",
                   active
-                    ? "bg-gradient-to-r from-[#0078D4] to-[#005A9E] text-white font-semibold shadow-sm ring-1 ring-[#60B4F7]/30"
-                    : "text-slate-300 hover:bg-white/8 hover:text-white"
+                    ? "border border-[#DCE4EE] bg-white font-semibold text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
+                    : "border border-transparent font-medium text-[#475569] hover:bg-[#EDF2F7]/80 hover:text-[#0F172A]"
                 )}
               >
                 <Icon
                   className={cn(
                     "h-4 w-4 shrink-0",
-                    active ? "text-[#BAE6FD]" : "text-slate-400"
+                    active ? "text-[#0F172A]" : "text-[#64748B]"
                   )}
                 />
                 <span>{item.label}</span>
@@ -148,16 +148,16 @@ export function AccountShell({
       ))}
 
       {isStaff ? (
-        <div className="space-y-1 border-t border-white/10 pt-4">
-          <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+        <div className="space-y-1 border-t border-[#E2E8F0] pt-4">
+          <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
             Staff
           </p>
           <Link
             href="/admin"
             onClick={onNavigate}
-            className="flex items-center gap-2.5 rounded-lg border border-white/12 bg-white/[0.06] px-3 py-2 text-[13.5px] font-semibold text-[#BAE6FD] transition-colors hover:bg-white/12 hover:text-white"
+            className="flex items-center gap-2.5 rounded-lg border border-[#DCE4EE] bg-white px-3 py-2 text-[13.5px] font-semibold text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:bg-[#F1F5F9]"
           >
-            <LayoutDashboard className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+            <LayoutDashboard className="h-4 w-4 shrink-0 text-[#475569]" />
             <span>Admin Dashboard</span>
           </Link>
         </div>
@@ -166,14 +166,13 @@ export function AccountShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F4F7FB]">
+    <div className="flex min-h-screen bg-[#F4F6F9]">
       {/* Full-height static desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r border-[#163155] bg-gradient-to-b from-[#07142B] via-[#0B1F3A] to-[#08162C] text-white lg:flex">
-        <div className="flex h-16 items-center border-b border-white/10 px-4">
-          <Link href="/account">
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r border-[#E2E8F0] bg-gradient-to-b from-[#FFFFFF] via-[#F9FAFB] to-[#F3F5F8] text-[#0F172A] lg:flex">
+        <div className="flex h-16 items-center border-b border-[#E2E8F0] bg-white px-4">
+          <Link href="/account" className="min-w-0">
             <BrandLogo
               companyName={companyName}
-              inverted
               compact
               showMicrosoftPartner
             />
@@ -182,18 +181,18 @@ export function AccountShell({
 
         <div className="flex-1 overflow-y-auto px-3 py-5">{renderLinks()}</div>
 
-        <div className="border-t border-white/10 p-4 space-y-2.5">
-          <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0078D4]/30 font-display text-xs font-bold text-[#BAE6FD] ring-1 ring-[#38BDF8]/30">
+        <div className="border-t border-[#E2E8F0] bg-white/70 p-4 space-y-2.5">
+          <div className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DCE4EE] bg-[#F1F5F9] font-display text-xs font-bold text-[#0F172A]">
               {initials || "U"}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-white">
+              <p className="truncate text-xs font-semibold text-[#0F172A]">
                 {user.fullName}
               </p>
-              <p className="truncate text-[11px] text-slate-300">{user.email}</p>
+              <p className="truncate text-[11px] text-[#64748B]">{user.email}</p>
               {user.companyName ? (
-                <p className="mt-0.5 truncate text-[10.5px] font-medium text-[#7DD3FC]">
+                <p className="mt-0.5 truncate text-[10.5px] font-medium text-[#475569]">
                   {user.companyName}
                 </p>
               ) : null}
@@ -203,7 +202,7 @@ export function AccountShell({
           <div className="grid grid-cols-2 gap-1.5">
             <Link
               href="/"
-              className="flex items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-[#DCE4EE] bg-white px-2.5 py-2 text-xs font-medium text-[#334155] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Storefront
@@ -211,7 +210,7 @@ export function AccountShell({
             <button
               type="button"
               onClick={handleLogout}
-              className="flex items-center justify-center gap-1.5 rounded-lg border border-rose-400/20 bg-rose-500/10 px-2.5 py-2 text-xs font-medium text-rose-300 transition-colors hover:bg-rose-500/20 hover:text-rose-200 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-2 text-xs font-medium text-[#B91C1C] transition-colors hover:bg-[#FEE2E2] cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign Out
@@ -222,27 +221,26 @@ export function AccountShell({
 
       {/* Main content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#DCE4EE] bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E2E8F0] bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
                 <button
                   type="button"
                   aria-label="Open account menu"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE4EE] bg-white text-[#0B1F3A] lg:hidden cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DCE4EE] bg-white text-[#0F172A] lg:hidden cursor-pointer"
                 >
                   <Menu className="h-5 w-5" />
                 </button>
               </SheetTrigger>
               <SheetContent
                 side="left"
-                className="w-72 border-r-[#163155] bg-[#0B1F3A] p-0 text-white"
+                className="w-72 border-r-[#E2E8F0] bg-[#F8FAFC] p-0 text-[#0F172A]"
               >
-                <SheetHeader className="border-b-white/10">
+                <SheetHeader className="border-b border-[#E2E8F0] bg-white">
                   <SheetTitle>
                     <BrandLogo
                       companyName={companyName}
-                      inverted
                       compact
                       showMicrosoftPartner
                     />
@@ -251,11 +249,11 @@ export function AccountShell({
                 <div className="flex-1 overflow-y-auto px-3 py-4">
                   {renderLinks(() => setMobileOpen(false))}
                 </div>
-                <div className="border-t border-white/10 p-4 space-y-2">
+                <div className="border-t border-[#E2E8F0] bg-white p-4 space-y-2">
                   <Link
                     href="/"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10"
+                    className="flex items-center gap-2 rounded-lg border border-[#DCE4EE] bg-white px-3 py-2 text-xs font-medium text-[#334155] hover:bg-[#F1F5F9]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     Return to Storefront
@@ -263,7 +261,7 @@ export function AccountShell({
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/15 cursor-pointer"
+                    className="flex w-full items-center gap-2 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#B91C1C] hover:bg-[#FEE2E2] cursor-pointer"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     Sign Out

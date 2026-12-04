@@ -36,7 +36,13 @@ export function BrandLogo({
   className?: string;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center",
+        compact ? "gap-1.5" : "gap-2.5",
+        className
+      )}
+    >
       <svg
         width="32"
         height="32"
@@ -44,7 +50,7 @@ export function BrandLogo({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="h-8 w-8 shrink-0"
+        className={cn("shrink-0", compact ? "h-6 w-6" : "h-8 w-8")}
       >
         <rect x="4" y="4" width="18" height="18" rx="4" fill="#0067B8" />
         <rect x="26" y="4" width="18" height="18" rx="4" fill="#2B88D8" />
@@ -62,7 +68,7 @@ export function BrandLogo({
         <span
           className={cn(
             "font-display font-bold tracking-tight whitespace-nowrap",
-            compact ? "text-[13.5px]" : "text-[15px]",
+            compact ? "text-[12.5px]" : "text-[15px]",
             inverted ? "text-white" : "text-[#0B1F3A]"
           )}
         >
@@ -85,12 +91,18 @@ export function BrandLogo({
           <span
             aria-hidden="true"
             className={cn(
-              "mx-0.5 h-6 w-px shrink-0",
+              "shrink-0 w-px",
+              compact ? "mx-0.5 h-4" : "mx-0.5 h-6",
               inverted ? "bg-white/20" : "bg-[#CBD5E1]"
             )}
           />
-          <span className="inline-flex items-center gap-1.5 shrink-0">
-            <MicrosoftMark className={compact ? "h-4 w-4" : "h-5 w-5"} />
+          <span
+            className={cn(
+              "inline-flex items-center shrink-0",
+              compact ? "gap-1" : "gap-1.5"
+            )}
+          >
+            <MicrosoftMark className={compact ? "h-3.5 w-3.5" : "h-5 w-5"} />
             {!compact ? (
               <span className="flex flex-col leading-none">
                 <span

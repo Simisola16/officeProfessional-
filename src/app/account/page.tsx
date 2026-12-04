@@ -116,20 +116,19 @@ export default async function AccountOverviewPage({
       {/* Account welcome header */}
       <section
         style={{
-          background:
-            "radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.2), transparent 46%), linear-gradient(145deg, #061022 0%, #0b1c39 60%, #07142b 100%)",
+          background: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
         }}
-        className="rounded-2xl border border-[#1A3558] px-6 py-6 text-white shadow-[0_14px_36px_-16px_rgba(6,16,34,0.45)]"
+        className="rounded-2xl border border-[#DCE4EE] px-6 py-6 text-[#0F172A] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="space-y-1">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7DD3FC]">
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
               Customer Workspace
             </p>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#0F172A]">
               Welcome back, {user.fullName.split(" ")[0]}
             </h1>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-[#475569]">
               Manage your Microsoft 365 orders, active subscriptions, and
               support requests from one portal.
             </p>
@@ -139,7 +138,7 @@ export default async function AccountOverviewPage({
               variant="outline"
               size="sm"
               asChild
-              className="border-white/25 bg-white/10 text-white hover:border-white/45 hover:bg-white/18 hover:text-white"
+              className="border-[#DCE4EE] bg-white text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F1F5F9]"
             >
               <a
                 href={MICROSOFT_ADMIN_CENTER_URL}
@@ -154,14 +153,18 @@ export default async function AccountOverviewPage({
               variant="outline"
               size="sm"
               asChild
-              className="border-white/25 bg-white/10 text-white hover:border-white/45 hover:bg-white/18 hover:text-white"
+              className="border-[#DCE4EE] bg-white text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F1F5F9]"
             >
               <Link href="/orders/track">
                 <Search className="h-3.5 w-3.5" />
                 Track Order
               </Link>
             </Button>
-            <Button asChild size="sm">
+            <Button
+              asChild
+              size="sm"
+              className="bg-[#0F172A] text-white hover:bg-[#1E293B]"
+            >
               <Link href="/microsoft-365">
                 Browse Plans
                 <ArrowRight className="h-3.5 w-3.5" />

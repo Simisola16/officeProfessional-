@@ -162,21 +162,20 @@ export default async function AdminOverviewPage() {
       {/* Executive hero summary bar */}
       <section
         style={{
-          background:
-            "radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.2), transparent 46%), linear-gradient(145deg, #061022 0%, #0b1c39 60%, #07142b 100%)",
+          background: "linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
         }}
-        className="relative overflow-hidden rounded-2xl border border-[#1A3558] px-6 py-6 text-white shadow-[0_14px_36px_-16px_rgba(6,16,34,0.45)] sm:px-7"
+        className="relative overflow-hidden rounded-2xl border border-[#DCE4EE] px-6 py-6 text-[#0F172A] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)] sm:px-7"
       >
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold text-[#BAE6FD]">
-              <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE4EE] bg-[#F1F5F9] px-3 py-1 text-[11px] font-semibold text-[#475569]">
+              <span className="h-2 w-2 rounded-full bg-[#64748B]" />
               Operations &amp; Licensing Command
             </div>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-[26px]">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-[26px]">
               Dashboard Overview
             </h1>
-            <p className="max-w-2xl text-sm text-slate-300">
+            <p className="max-w-2xl text-sm text-[#475569]">
               Monitor verified revenue, manual licensing fulfilment queues,
               customer enquiries, and Microsoft 365 catalogue readiness.
             </p>
@@ -187,7 +186,7 @@ export default async function AdminOverviewPage() {
               variant="outline"
               size="sm"
               asChild
-              className="border-white/25 bg-white/10 text-white hover:border-white/45 hover:bg-white/18 hover:text-white"
+              className="border-[#DCE4EE] bg-white text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F1F5F9]"
             >
               <a
                 href={MICROSOFT_ADMIN_CENTER_URL}
@@ -202,14 +201,18 @@ export default async function AdminOverviewPage() {
               variant="outline"
               size="sm"
               asChild
-              className="border-white/25 bg-white/10 text-white hover:border-white/45 hover:bg-white/18 hover:text-white"
+              className="border-[#DCE4EE] bg-white text-[#0F172A] hover:border-[#CBD5E1] hover:bg-[#F1F5F9]"
             >
               <Link href="/admin/content">
                 <Settings2 className="h-3.5 w-3.5" />
                 Edit Homepage
               </Link>
             </Button>
-            <Button size="sm" asChild>
+            <Button
+              size="sm"
+              asChild
+              className="bg-[#0F172A] text-white hover:bg-[#1E293B]"
+            >
               <Link href="/admin/products/new">
                 <Plus className="h-3.5 w-3.5" />
                 Add Product

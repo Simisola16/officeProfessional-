@@ -2,13 +2,23 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 
+function resolveExtraApiOrigin(): string {
+  const raw = (process.env.VITE_API_URL || "").trim();
+  if (!raw) return "";
+  try {
+    return ` ${new URL(raw).origin}`;
+  } catch {
+    return "";
+  }
+}
+
 const cspDirectives = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https://res.cloudinary.com https://cdn-dynmedia-1.microsoft.com https://img-prod-cms-rt-microsoft-com.akamaized.net",
   "font-src 'self' data: https://fonts.gstatic.com",
-  `connect-src 'self' https://api.paystack.co https://api.flutterwave.com https://api.cloudinary.com https://microsoft-backend.onrender.com${isProd ? "" : " http://localhost:5000"}`,
+  `connect-src 'self' https://api.paystack.co https://api.flutterwave.com https://api.cloudinary.com https://microsoft-backend.onrender.com${resolveExtraApiOrigin()}${isProd ? "" : " http://localhost:5000"}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' https://checkout.paystack.com https://checkout.flutterwave.com https://checkout-v3-ui-prod.f4b-flutterwave.com",

@@ -246,7 +246,7 @@ export default async function AccountProductsPage() {
                       rel="noopener noreferrer"
                       className="font-semibold text-[#0078D4] hover:underline"
                     >
-                      Login to your Microsoft account
+                      Login to your Microsoft admin console
                     </a>
                     <a
                       href="/ms-portal/login"

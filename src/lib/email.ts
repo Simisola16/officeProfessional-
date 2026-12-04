@@ -178,20 +178,76 @@ async function sendEmail(params: {
 export async function sendWelcomeEmail(params: {
   to: string;
   fullName: string;
+  phone?: string | null;
+  companyName?: string | null;
+  supportEmail?: string | null;
   brandName?: string;
 }) {
   const brand = params.brandName || DEFAULT_BRAND_CONFIG.companyName;
-  return sendEmail({
+  const appUrl = getAppUrl();
+
+  const summaryRows = [
+    `<p style="margin:0 0 6px;"><strong>Account Holder:</strong> ${escapeHtml(
+      params.fullName
+    )}</p>`,
+    `<p style="margin:0 0 6px;"><strong>Email:</strong> ${escapeHtml(
+      params.to
+    )}</p>`,
+    params.companyName
+      ? `<p style="margin:0 0 6px;"><strong>Organization:</strong> ${escapeHtml(
+          params.companyName
+        )}</p>`
+      : "",
+    params.phone
+      ? `<p style="margin:0;"><strong>Phone:</strong> ${escapeHtml(
+          params.phone
+        )}</p>`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("");
+
+  const userRes = await sendEmail({
     to: params.to,
-    subject: `Welcome to ${brand}`,
+    subject: `Welcome to ${brand} — Your account is ready`,
     html: renderEmailShell({
       brandName: brand,
+      eyebrow: "Account Created",
+      preheader: `Welcome to ${brand}, ${params.fullName}. Your Microsoft 365 Customer Portal account is ready.`,
       heading: `Welcome, ${params.fullName}`,
-      bodyHtml: `<p>Your customer account has been created. You can now review orders, track activation progress, manage subscriptions, and contact our licensing support team from one portal.</p>`,
+      bodyHtml: `<p style="margin:0 0 14px;">Your customer account has been created successfully. You can now review orders, view assigned Microsoft 365 products, manage team users, and raise support tickets directly from the portal.</p><div style="margin:18px 0;padding:16px 18px;background:#F3F7FB;border:1px solid #C7E0F4;border-radius:8px;font-size:13px;line-height:1.6;color:#0B1F3A;">${summaryRows}</div>`,
       ctaLabel: "Open Customer Portal",
-      ctaUrl: `${getAppUrl()}/account`,
+      ctaUrl: `${appUrl}/account`,
     }),
   });
+
+  const cfg = getResendConfig();
+  const cleanSupportEmail = params.supportEmail?.trim();
+  const fallbackSupportRecipient =
+    cleanSupportEmail && !cleanSupportEmail.toLowerCase().endsWith(".example")
+      ? cleanSupportEmail
+      : null;
+  const adminRecipient = cfg.adminEmail || fallbackSupportRecipient;
+
+  if (adminRecipient) {
+    await sendEmail({
+      to: adminRecipient,
+      subject: `[Admin] New customer signup: ${params.fullName} — ${brand}`,
+      html: renderEmailShell({
+        brandName: brand,
+        eyebrow: "New Registration",
+        preheader: `${params.fullName} (${params.to}) registered on ${brand}.`,
+        heading: "New customer account registered",
+        bodyHtml: `<p style="margin:0 0 12px;">A new user has signed up on the <strong>${escapeHtml(
+          brand
+        )}</strong> portal:</p><div style="margin:16px 0;padding:16px 18px;background:#F8FAFC;border:1px solid #DCE4EE;border-radius:8px;font-size:13px;line-height:1.65;color:#0B1F3A;">${summaryRows}</div>`,
+        ctaLabel: "View Customers in Admin",
+        ctaUrl: `${appUrl}/admin/customers`,
+      }),
+    });
+  }
+
+  return userRes;
 }
 
 export async function sendPasswordResetEmail(params: {

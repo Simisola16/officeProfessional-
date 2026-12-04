@@ -96,8 +96,13 @@ export async function POST(req: Request) {
   await sendWelcomeEmail({
     to: user.email,
     fullName: user.fullName,
+    phone: user.phone,
+    companyName: user.companyName,
+    supportEmail: bundle.brand.supportEmail,
     brandName: bundle.brand.companyName,
-  }).catch(() => {});
+  }).catch((err) => {
+    console.error("Registration notification email failed:", err);
+  });
 
   return NextResponse.json(
     {

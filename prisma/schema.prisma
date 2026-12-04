@@ -1,0 +1,507 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  SUPPORT_AGENT
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum BillingCycle {
+  MONTHLY
+  ANNUAL
+}
+
+enum PricingStatus {
+  UNCONFIGURED
+  CONFIGURED
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID_AWAITING_FULFILMENT
+  IN_PROVISIONING
+  COMPLETED
+  CANCELLED
+  REFUNDED
+  QUOTE_REQUESTED
+}
+
+enum PaymentStatus {
+  UNPAID
+  INITIATED
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  PAYSTACK
+  FLUTTERWAVE
+  MANUAL_INVOICE
+}
+
+enum SubscriptionStatus {
+  PENDING_ACTIVATION
+  ACTIVE
+  RENEWAL_DUE
+  SUSPENDED
+  CANCELLED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_KOBO
+}
+
+enum EnquiryType {
+  CONTACT
+  SUPPORT
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum EnquiryPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum QuoteStatus {
+  NEW
+  REVIEWING
+  QUOTED
+  WON
+  ARCHIVED
+}
+
+enum FaqCategory {
+  GENERAL
+  LICENSING
+  BILLING
+  DEPLOYMENT
+  SUPPORT
+}
+
+model User {
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  email           String    @unique
+  passwordHash    String
+  fullName        String
+  phone           String?
+  companyName     String?
+  role            Role      @default(CUSTOMER)
+  isActive        Boolean   @default(true)
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+  carts               Cart[]
+  orders              Order[]
+  orderEvents         OrderEvent[]
+  subscriptions       CustomerSubscription[]
+  enquiries           Enquiry[]
+  enquiryResponses    EnquiryResponse[]
+  quoteRequests       QuoteRequest[]
+  updatedSiteContents SiteContent[]
+  auditLogs           AuditLog[]
+
+  @@index([role])
+  @@index([createdAt])
+}
+
+model Session {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  tokenHash String   @unique
+  userId    String   @db.ObjectId
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  tokenHash String    @unique
+  userId    String    @db.ObjectId
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String   @unique
+  name        String
+  description String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products Product[]
+
+  @@index([sortOrder])
+}
+
+model Product {
+  id                  String        @id @default(auto()) @map("_id") @db.ObjectId
+  slug                String        @unique
+  sku                 String        @unique
+  name                String
+  shortDescription    String
+  fullDescription     String
+  targetAudience      String
+  badgeText           String?
+  categoryId          String        @db.ObjectId
+  pricingStatus       PricingStatus @default(UNCONFIGURED)
+  monthlyPriceKobo    BigInt?
+  annualPriceKobo     BigInt?
+  currency            String        @default("USD")
+  subscriptionTerms   String?
+  seatMinimum         Int           @default(1)
+  seatMaximum         Int?
+  userLimitLabel      String
+  mailboxSummary      String
+  storageSummary      String
+  securitySummary     String
+  deviceCompatibility String
+  includedApps        Json
+  keyFeatures         Json
+  securityFeatures    Json
+  comparisonSpecs     Json
+  productFaqs         Json
+  imageUrl            String?
+  isFeatured          Boolean       @default(false)
+  isActive            Boolean       @default(true)
+  sortOrder           Int           @default(0)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  category      Category               @relation(fields: [categoryId], references: [id], onDelete: NoAction)
+  cartItems     CartItem[]
+  orderItems    OrderItem[]
+  subscriptions CustomerSubscription[]
+
+  @@index([categoryId])
+  @@index([isActive, sortOrder])
+  @@index([pricingStatus])
+}
+
+model Cart {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  ownerKey  String   @unique
+  userId    String?  @db.ObjectId
+  promoCode String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CartItem[]
+
+  @@index([userId])
+}
+
+model CartItem {
+  id           String       @id @default(auto()) @map("_id") @db.ObjectId
+  cartId       String       @db.ObjectId
+  productId    String       @db.ObjectId
+  billingCycle BillingCycle
+  quantity     Int          @default(1)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, productId, billingCycle])
+  @@index([cartId])
+}
+
+model Promotion {
+  id              String       @id @default(auto()) @map("_id") @db.ObjectId
+  code            String       @unique
+  name            String
+  description     String?
+  discountType    DiscountType
+  discountValue   BigInt
+  minOrderKobo    BigInt?
+  maxDiscountKobo BigInt?
+  maxRedemptions  Int?
+  redemptionCount Int          @default(0)
+  showInBanner    Boolean      @default(false)
+  bannerText      String?
+  bannerLink      String?
+  startsAt        DateTime?
+  endsAt          DateTime?
+  isActive        Boolean      @default(true)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  orders Order[]
+
+  @@index([isActive, showInBanner])
+}
+
+model Order {
+  id                     String          @id @default(auto()) @map("_id") @db.ObjectId
+  orderNumber            String          @unique
+  accessTokenHash        String
+  userId                 String?         @db.ObjectId
+  customerName           String
+  customerEmail          String
+  customerPhone          String
+  companyName            String?
+  tenantDomain           String?
+  billingAddress         String?
+  billingCity            String?
+  billingState           String?
+  billingCountry         String          @default("United States")
+  customerNotes          String?
+  currency               String          @default("USD")
+  subtotalKobo           BigInt
+  discountKobo           BigInt          @default(0)
+  totalKobo              BigInt
+  promoCode              String?
+  promotionId            String?         @db.ObjectId
+  paymentProvider        PaymentProvider
+  paymentStatus          PaymentStatus   @default(UNPAID)
+  status                 OrderStatus     @default(PENDING_PAYMENT)
+  activationInstructions String?
+  adminNotes             String?
+  paidAt                 DateTime?
+  fulfilledAt            DateTime?
+  createdAt              DateTime        @default(now())
+  updatedAt              DateTime        @updatedAt
+
+  user          User?                  @relation(fields: [userId], references: [id], onDelete: SetNull)
+  promotion     Promotion?             @relation(fields: [promotionId], references: [id], onDelete: SetNull)
+  items         OrderItem[]
+  transactions  PaymentTransaction[]
+  events        OrderEvent[]
+  subscriptions CustomerSubscription[]
+
+  @@index([userId])
+  @@index([customerEmail])
+  @@index([status])
+  @@index([paymentStatus])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id                        String       @id @default(auto()) @map("_id") @db.ObjectId
+  orderId                   String       @db.ObjectId
+  productId                 String?      @db.ObjectId
+  productNameSnapshot       String
+  productSlugSnapshot       String
+  billingCycle              BillingCycle
+  unitPriceKobo             BigInt
+  quantity                  Int
+  lineTotalKobo             BigInt
+  subscriptionTermsSnapshot String?
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model PaymentTransaction {
+  id                    String          @id @default(auto()) @map("_id") @db.ObjectId
+  orderId               String          @db.ObjectId
+  provider              PaymentProvider
+  reference             String          @unique
+  providerTransactionId String?
+  amountKobo            BigInt
+  currency              String          @default("USD")
+  status                PaymentStatus   @default(INITIATED)
+  authorizationUrl      String?
+  gatewayResponse       Json?
+  verifiedAt            DateTime?
+  webhookReceivedAt     DateTime?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([status])
+}
+
+model OrderEvent {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderId     String   @db.ObjectId
+  actorUserId String?  @db.ObjectId
+  eventType   String
+  message     String
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actor User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+}
+
+model CustomerSubscription {
+  id              String             @id @default(auto()) @map("_id") @db.ObjectId
+  userId          String?            @db.ObjectId
+  orderId         String?            @db.ObjectId
+  customerEmail   String
+  productId       String?            @db.ObjectId
+  planName        String
+  seatCount       Int                @default(1)
+  billingCycle    BillingCycle
+  tenantDomain    String?
+  status          SubscriptionStatus @default(PENDING_ACTIVATION)
+  startsAt        DateTime?
+  renewsAt        DateTime?
+  activationNotes String?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  order   Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([customerEmail])
+  @@index([orderId])
+  @@index([status])
+}
+
+model Enquiry {
+  id          String          @id @default(auto()) @map("_id") @db.ObjectId
+  reference   String          @unique
+  type        EnquiryType     @default(CONTACT)
+  status      EnquiryStatus   @default(NEW)
+  priority    EnquiryPriority @default(NORMAL)
+  userId      String?         @db.ObjectId
+  name        String
+  email       String
+  phone       String?
+  companyName String?
+  orderNumber String?
+  subject     String
+  message     String
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  user      User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  responses EnquiryResponse[]
+
+  @@index([userId])
+  @@index([email])
+  @@index([status, type])
+  @@index([createdAt])
+}
+
+model EnquiryResponse {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  enquiryId    String   @db.ObjectId
+  authorUserId String?  @db.ObjectId
+  authorName   String
+  isStaff      Boolean  @default(false)
+  message      String
+  createdAt    DateTime @default(now())
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  author  User?   @relation(fields: [authorUserId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId, createdAt])
+}
+
+model QuoteRequest {
+  id                String      @id @default(auto()) @map("_id") @db.ObjectId
+  reference         String      @unique
+  status            QuoteStatus @default(NEW)
+  userId            String?     @db.ObjectId
+  companyName       String
+  contactName       String
+  email             String
+  phone             String
+  organizationSize  String
+  services          Json
+  interestedPlans   Json
+  estimatedSeats    Int?
+  billingPreference String?
+  currentDomain     String?
+  timeline          String?
+  requirements      String?
+  quotedAmountKobo  BigInt?
+  adminNotes        String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([email])
+  @@index([createdAt])
+}
+
+model Faq {
+  id             String      @id @default(auto()) @map("_id") @db.ObjectId
+  category       FaqCategory @default(GENERAL)
+  question       String
+  answer         String
+  showOnHomepage Boolean     @default(false)
+  sortOrder      Int         @default(0)
+  isActive       Boolean     @default(true)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([category, isActive, sortOrder])
+  @@index([showOnHomepage, isActive])
+}
+
+model SiteContent {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  key         String   @unique
+  value       Json
+  updatedById String?  @db.ObjectId
+  updatedAt   DateTime @updatedAt
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  actorUserId String?  @db.ObjectId
+  action      String
+  entityType  String
+  entityId    String
+  details     Json?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  actor User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

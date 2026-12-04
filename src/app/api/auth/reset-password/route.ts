@@ -45,7 +45,7 @@ export async function POST(req: Request) {
 
   if (
     !record ||
-    record.usedAt !== null ||
+    record.usedAt != null ||
     record.expiresAt < new Date() ||
     !record.user.isActive
   ) {

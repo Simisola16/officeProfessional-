@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { PricingStatus } from "@prisma/client";
-import { prisma } from "@/lib/db";
+import { getPrismaErrorCode, isValidObjectId, prisma } from "@/lib/db";
 import { ADMIN_ROLES, requireApiAdmin, STAFF_ROLES } from "@/lib/auth";
 import { productUpsertSchema } from "@/lib/validators";
 import { ngnToKobo } from "@/lib/money";
@@ -46,6 +46,23 @@ export async function POST(req: Request) {
   }
 
   const d = parsed.data;
+  if (!isValidObjectId(d.categoryId)) {
+    return NextResponse.json(
+      { error: "Selected category is invalid." },
+      { status: 400 }
+    );
+  }
+  const categoryExists = await prisma.category.findUnique({
+    where: { id: d.categoryId },
+    select: { id: true },
+  });
+  if (!categoryExists) {
+    return NextResponse.json(
+      { error: "Selected category does not exist." },
+      { status: 400 }
+    );
+  }
+
   if (d.seatMaximum !== null && d.seatMaximum !== undefined && d.seatMaximum < d.seatMinimum) {
     return NextResponse.json(
       { error: "Maximum seats cannot be less than minimum seats." },
@@ -108,7 +125,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ product: serializeProduct(product) }, { status: 201 });
   } catch (err: unknown) {
-    const code = (err as { code?: string })?.code;
+    const code = getPrismaErrorCode(err);
     if (code === "P2002") {
       return NextResponse.json(
         { error: "A product with this slug or SKU already exists." },

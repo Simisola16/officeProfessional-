@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { isValidObjectId, prisma } from "@/lib/db";
 import { ADMIN_ROLES, requireApiAdmin } from "@/lib/auth";
 import { promotionUpsertSchema } from "@/lib/validators";
 import { ngnToKobo } from "@/lib/money";
@@ -18,6 +18,9 @@ export async function PATCH(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Promotion not found." }, { status: 404 });
+  }
   const existing = await prisma.promotion.findUnique({ where: { id } });
   if (!existing) {
     return NextResponse.json({ error: "Promotion not found." }, { status: 404 });
@@ -114,6 +117,9 @@ export async function DELETE(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Promotion not found." }, { status: 404 });
+  }
   await prisma.promotion.delete({ where: { id } }).catch(() => null);
   await recordAuditLog({
     actorUserId: auth.user.id,

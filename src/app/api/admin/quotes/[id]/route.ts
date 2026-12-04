@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { getPrismaErrorCode, isValidObjectId, prisma } from "@/lib/db";
 import { requireApiAdmin, STAFF_ROLES } from "@/lib/auth";
 import { quoteUpdateSchema } from "@/lib/validators";
 import { ngnToKobo } from "@/lib/money";
@@ -17,6 +17,9 @@ export async function PATCH(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Quote request not found." }, { status: 404 });
+  }
   let body: unknown;
   try {
     body = await req.json();
@@ -41,16 +44,23 @@ export async function PATCH(
     }
   }
 
-  const updated = await prisma.quoteRequest.update({
-    where: { id },
-    data: {
-      ...(parsed.data.status !== undefined ? { status: parsed.data.status } : {}),
-      ...(quotedAmountKobo !== undefined ? { quotedAmountKobo } : {}),
-      ...(parsed.data.adminNotes !== undefined
-        ? { adminNotes: parsed.data.adminNotes || null }
-        : {}),
-    },
-  });
+  try {
+    const updated = await prisma.quoteRequest.update({
+      where: { id },
+      data: {
+        ...(parsed.data.status !== undefined ? { status: parsed.data.status } : {}),
+        ...(quotedAmountKobo !== undefined ? { quotedAmountKobo } : {}),
+        ...(parsed.data.adminNotes !== undefined
+          ? { adminNotes: parsed.data.adminNotes || null }
+          : {}),
+      },
+    });
 
-  return NextResponse.json({ quote: serializeQuote(updated) });
+    return NextResponse.json({ quote: serializeQuote(updated) });
+  } catch (err) {
+    if (getPrismaErrorCode(err) === "P2025") {
+      return NextResponse.json({ error: "Quote request not found." }, { status: 404 });
+    }
+    throw err;
+  }
 }

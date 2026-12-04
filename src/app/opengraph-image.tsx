@@ -30,16 +30,16 @@ export default function OpenGraphImage() {
             style={{
               width: "48px",
               height: "48px",
-              borderRadius: "10px",
-              backgroundColor: "#0078D4",
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "20px",
-              fontWeight: 800,
+              flexWrap: "wrap",
+              gap: "4px",
+              padding: "4px",
             }}
           >
-            OP
+            <div style={{ width: "18px", height: "18px", borderRadius: "4px", backgroundColor: "#0067B8" }} />
+            <div style={{ width: "18px", height: "18px", borderRadius: "4px", backgroundColor: "#2B88D8" }} />
+            <div style={{ width: "18px", height: "18px", borderRadius: "4px", backgroundColor: "#50E6FF" }} />
+            <div style={{ width: "18px", height: "18px", borderRadius: "4px", backgroundColor: "#106EBE" }} />
           </div>
           <div style={{ fontSize: "28px", fontWeight: 700, letterSpacing: "-0.02em" }}>
             {brandName}

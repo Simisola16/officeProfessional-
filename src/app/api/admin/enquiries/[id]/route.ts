@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { getPrismaErrorCode, isValidObjectId, prisma } from "@/lib/db";
 import { requireApiAdmin, STAFF_ROLES } from "@/lib/auth";
 import { enquiryUpdateSchema } from "@/lib/validators";
 import { serializeEnquiry } from "@/lib/serializers";
@@ -16,6 +16,9 @@ export async function PATCH(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
+  }
   let body: unknown;
   try {
     body = await req.json();
@@ -31,16 +34,23 @@ export async function PATCH(
     );
   }
 
-  const updated = await prisma.enquiry.update({
-    where: { id },
-    data: {
-      ...(parsed.data.status !== undefined ? { status: parsed.data.status } : {}),
-      ...(parsed.data.priority !== undefined
-        ? { priority: parsed.data.priority }
-        : {}),
-    },
-    include: { responses: { orderBy: { createdAt: "asc" } } },
-  });
+  try {
+    const updated = await prisma.enquiry.update({
+      where: { id },
+      data: {
+        ...(parsed.data.status !== undefined ? { status: parsed.data.status } : {}),
+        ...(parsed.data.priority !== undefined
+          ? { priority: parsed.data.priority }
+          : {}),
+      },
+      include: { responses: { orderBy: { createdAt: "asc" } } },
+    });
 
-  return NextResponse.json({ enquiry: serializeEnquiry(updated) });
+    return NextResponse.json({ enquiry: serializeEnquiry(updated) });
+  } catch (err) {
+    if (getPrismaErrorCode(err) === "P2025") {
+      return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
+    }
+    throw err;
+  }
 }

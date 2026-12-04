@@ -22,6 +22,7 @@ import { getAppUrl } from "@/lib/env";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { HeroWorkspaceComposition } from "@/components/marketing/hero-workspace-composition";
+import { AppGlyph } from "@/components/marketing/app-glyph";
 import { ProductShowcase } from "@/components/marketing/product-showcase";
 import { FaqAccordion } from "@/components/marketing/faq-accordion";
 import { RevealSection } from "@/components/marketing/reveal-section";
@@ -110,6 +111,32 @@ const HOW_IT_WORKS_STEPS = [
   },
 ];
 
+const HERO_ECOSYSTEM_APPS = [
+  { key: "teams", label: "Microsoft Teams", href: "/microsoft-365?q=teams" },
+  { key: "exchange", label: "Exchange Online", href: "/microsoft-365?q=exchange" },
+  { key: "sharepoint", label: "SharePoint", href: "/microsoft-365?q=sharepoint" },
+  { key: "onedrive", label: "OneDrive", href: "/microsoft-365?q=onedrive" },
+  { key: "copilot", label: "Microsoft Copilot", href: "/business-solutions" },
+  { key: "defender", label: "Microsoft Defender", href: "/microsoft-365/microsoft-365-business-premium" },
+];
+
+function renderHeroHeadline(headline: string) {
+  const token = "Microsoft 365";
+  const idx = headline.indexOf(token);
+  if (idx === -1) return headline;
+  const before = headline.slice(0, idx);
+  const after = headline.slice(idx + token.length);
+  return (
+    <>
+      {before}
+      <span className="bg-gradient-to-r from-[#60B4F7] via-[#7DD3FC] to-[#BAE6FD] bg-clip-text text-transparent">
+        {token}
+      </span>
+      {after}
+    </>
+  );
+}
+
 export default async function HomePage() {
   const [bundle, productsRaw, faqsRaw] = await Promise.all([
     getSiteBundle(),
@@ -162,31 +189,40 @@ export default async function HomePage() {
       />
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#DCE4EE] bg-white bg-enterprise-grid">
+      <section className="relative overflow-hidden border-b border-[#163155] bg-[#0B1F3A] bg-navy-grid text-white">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-[#EFF6FC]/80 to-transparent"
+          className="pointer-events-none absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#0078D4]/25 blur-3xl"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-36 right-0 h-[440px] w-[440px] rounded-full bg-[#38BDF8]/12 blur-3xl"
+        />
+
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex flex-wrap items-center gap-2">
-                <Badge variant="default" className="px-2.5 py-1 text-xs font-semibold">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#E2EEF9] backdrop-blur-xs">
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]"
+                  />
                   {hero.eyebrow}
-                </Badge>
+                </span>
                 {credentials.isVerifiedMicrosoftPartner &&
                 credentials.partnerBadgeText ? (
-                  <Badge variant="navy" className="px-2.5 py-1 text-xs">
+                  <Badge className="border-[#38BDF8]/40 bg-[#0078D4]/30 px-2.5 py-1 text-xs text-[#BAE6FD]">
                     {credentials.partnerBadgeText}
                   </Badge>
                 ) : null}
               </div>
 
-              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0B1F3A] sm:text-5xl lg:text-[54px]">
-                {hero.headline}
+              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[54px]">
+                {renderHeroHeadline(hero.headline)}
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-[#435568] sm:text-[17px]">
+              <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-[17px]">
                 {hero.supportingText}
               </p>
 
@@ -197,24 +233,33 @@ export default async function HomePage() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
-                <Button size="xl" variant="outline" asChild>
+                <Button
+                  size="xl"
+                  variant="outline"
+                  asChild
+                  className="border-white/25 bg-white/8 text-white hover:border-white/45 hover:bg-white/15 hover:text-white"
+                >
                   <Link href={hero.secondaryCtaHref}>{hero.secondaryCtaLabel}</Link>
                 </Button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#E2E8F0] pt-5 text-xs font-medium text-[#516275]">
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-[#0078D4]" />
-                  Business &amp; Personal Licensing
+              <div className="flex flex-wrap items-center gap-4 border-t border-white/12 pt-5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                  Ecosystem
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-[#0078D4]" />
-                  Email Setup &amp; Migration
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-[#0078D4]" />
-                  Guided Activation Support
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {HERO_ECOSYSTEM_APPS.map((app) => (
+                    <Link
+                      key={app.key}
+                      href={app.href}
+                      title={app.label}
+                      aria-label={app.label}
+                      className="group inline-flex items-center justify-center rounded-xl border border-white/12 bg-white/8 p-1.5 transition-all hover:-translate-y-0.5 hover:border-[#60B4F7]/50 hover:bg-white/15"
+                    >
+                      <AppGlyph appKey={app.key} size="sm" />
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
 

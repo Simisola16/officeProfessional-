@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { isValidObjectId, prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { buildCartDTO, getActiveCart } from "@/lib/cart";
 import { cartAddItemSchema } from "@/lib/validators";
@@ -26,6 +26,9 @@ export async function POST(req: Request) {
   }
 
   const { productId, billingCycle, quantity } = parsed.data;
+  if (!isValidObjectId(productId)) {
+    return NextResponse.json({ error: "Product is unavailable." }, { status: 404 });
+  }
 
   const product = await prisma.product.findFirst({
     where: { id: productId, isActive: true, category: { isActive: true } },

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { getPrismaErrorCode, isValidObjectId, prisma } from "@/lib/db";
 import {
   destroyAllUserSessions,
   requireApiAdmin,
@@ -23,6 +23,9 @@ export async function GET(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Customer not found." }, { status: 404 });
+  }
   const user = await prisma.user.findUnique({
     where: { id },
     select: {
@@ -72,6 +75,9 @@ export async function PATCH(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Customer not found." }, { status: 404 });
+  }
   if (id === auth.user.id) {
     return NextResponse.json(
       { error: "You cannot modify your own role or deactivate your own account." },
@@ -94,22 +100,30 @@ export async function PATCH(
     );
   }
 
-  const updated = await prisma.user.update({
-    where: { id },
-    data: {
-      ...(parsed.data.role !== undefined ? { role: parsed.data.role } : {}),
-      ...(parsed.data.isActive !== undefined
-        ? { isActive: parsed.data.isActive }
-        : {}),
-    },
-    select: {
-      id: true,
-      email: true,
-      fullName: true,
-      role: true,
-      isActive: true,
-    },
-  });
+  let updated;
+  try {
+    updated = await prisma.user.update({
+      where: { id },
+      data: {
+        ...(parsed.data.role !== undefined ? { role: parsed.data.role } : {}),
+        ...(parsed.data.isActive !== undefined
+          ? { isActive: parsed.data.isActive }
+          : {}),
+      },
+      select: {
+        id: true,
+        email: true,
+        fullName: true,
+        role: true,
+        isActive: true,
+      },
+    });
+  } catch (err) {
+    if (getPrismaErrorCode(err) === "P2025") {
+      return NextResponse.json({ error: "Customer not found." }, { status: 404 });
+    }
+    throw err;
+  }
 
   if (parsed.data.isActive === false) {
     await destroyAllUserSessions(id);

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { isValidObjectId, prisma } from "@/lib/db";
 import { ADMIN_ROLES, requireApiAdmin } from "@/lib/auth";
 import { categoryUpsertSchema } from "@/lib/validators";
 import { serializeCategory } from "@/lib/serializers";
@@ -17,6 +17,9 @@ export async function PATCH(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Category not found." }, { status: 404 });
+  }
   let body: unknown;
   try {
     body = await req.json();
@@ -86,6 +89,9 @@ export async function DELETE(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Category not found." }, { status: 404 });
+  }
   const count = await prisma.product.count({ where: { categoryId: id } });
   if (count > 0) {
     return NextResponse.json(

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { isValidObjectId, prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { buildCartDTO, getActiveCart } from "@/lib/cart";
 import { cartUpdateItemSchema } from "@/lib/validators";
@@ -14,6 +14,9 @@ export async function PATCH(
   }
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Cart item not found." }, { status: 404 });
+  }
   let body: unknown;
   try {
     body = await req.json();
@@ -120,6 +123,9 @@ export async function DELETE(
   }
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Cart item not found." }, { status: 404 });
+  }
   const user = await getCurrentUser();
   const cart = await getActiveCart(user?.id ?? null, false);
   if (!cart) {

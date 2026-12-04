@@ -25,6 +25,12 @@ import {
   verifyFlutterwaveTransaction,
   verifyFlutterwaveWebhookHash,
 } from "../src/lib/payments/flutterwave";
+import {
+  getPrismaErrorCode,
+  isReplicaSetRequiredError,
+  isValidObjectId,
+} from "../src/lib/db";
+import { getAppUrl } from "../src/lib/env";
 
 test("money: converts NGN strings and handles large enterprise BigInt totals safely", () => {
   assert.equal(ngnToKobo("12500.50"), 1_250_050n);
@@ -246,5 +252,52 @@ test("flutterwave verify: validates status, tx_ref, exact amount, and currency",
     assert.equal(mismatchAmt.verified, false);
   } finally {
     global.fetch = originalFetch;
+  }
+});
+
+test("db: validates MongoDB ObjectIds and detects P2031 replica set errors", () => {
+  assert.equal(isValidObjectId("507f1f77bcf86cd799439011"), true);
+  assert.equal(isValidObjectId("6750a1b2c3d4e5f678901234"), true);
+  assert.equal(isValidObjectId("invalid-id"), false);
+  assert.equal(isValidObjectId("507f1f77bcf86cd79943901"), false); // 23 chars
+  assert.equal(isValidObjectId("507f1f77bcf86cd799439011a"), false); // 25 chars
+  assert.equal(isValidObjectId(null), false);
+
+  assert.equal(getPrismaErrorCode({ code: "P2031" }), "P2031");
+  assert.equal(getPrismaErrorCode(new Error("generic")), undefined);
+  assert.equal(isReplicaSetRequiredError({ code: "P2031" }), true);
+  assert.equal(isReplicaSetRequiredError({ code: "P2002" }), false);
+});
+
+test("env: resolves canonical app URL with Vercel fallback", () => {
+  const prevApp = process.env.NEXT_PUBLIC_APP_URL;
+  const prevEnv = process.env.VERCEL_ENV;
+  const prevProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const prevUrl = process.env.VERCEL_URL;
+  try {
+    delete process.env.NEXT_PUBLIC_APP_URL;
+    delete process.env.VERCEL_ENV;
+    delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    delete process.env.VERCEL_URL;
+    assert.equal(getAppUrl(), "http://localhost:3000");
+
+    process.env.VERCEL_URL = "office-prof-git-main.vercel.app";
+    assert.equal(getAppUrl(), "https://office-prof-git-main.vercel.app");
+
+    process.env.VERCEL_ENV = "production";
+    process.env.VERCEL_PROJECT_PRODUCTION_URL = "officeprofessionals.example";
+    assert.equal(getAppUrl(), "https://officeprofessionals.example");
+
+    process.env.NEXT_PUBLIC_APP_URL = "https://custom.example/";
+    assert.equal(getAppUrl(), "https://custom.example");
+  } finally {
+    if (prevApp === undefined) delete process.env.NEXT_PUBLIC_APP_URL;
+    else process.env.NEXT_PUBLIC_APP_URL = prevApp;
+    if (prevEnv === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = prevEnv;
+    if (prevProd === undefined) delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    else process.env.VERCEL_PROJECT_PRODUCTION_URL = prevProd;
+    if (prevUrl === undefined) delete process.env.VERCEL_URL;
+    else process.env.VERCEL_URL = prevUrl;
   }
 });

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { prisma } from "@/lib/db";
+import { isValidObjectId, prisma } from "@/lib/db";
 import { canManageCatalogue, requireAdmin, STAFF_ROLES } from "@/lib/auth";
 import { serializeOrder } from "@/lib/serializers";
 import { AdminOrderDetailClient } from "@/components/admin/admin-order-detail-client";
@@ -13,6 +13,8 @@ export default async function AdminOrderDetailPage({
 }) {
   const user = await requireAdmin(STAFF_ROLES, "/admin/orders");
   const { id } = await params;
+
+  if (!isValidObjectId(id)) notFound();
 
   const order = await prisma.order.findUnique({
     where: { id },

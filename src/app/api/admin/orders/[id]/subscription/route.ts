@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { getPrismaErrorCode, isValidObjectId, prisma } from "@/lib/db";
 import { ADMIN_ROLES, requireApiAdmin } from "@/lib/auth";
 import { subscriptionUpsertSchema } from "@/lib/validators";
 import { serializeSubscription } from "@/lib/serializers";
@@ -17,6 +17,9 @@ export async function POST(
   if (auth.error) return auth.error;
 
   const { id: orderId } = await context.params;
+  if (!isValidObjectId(orderId)) {
+    return NextResponse.json({ error: "Order not found." }, { status: 404 });
+  }
   const order = await prisma.order.findUnique({ where: { id: orderId } });
   if (!order) {
     return NextResponse.json({ error: "Order not found." }, { status: 404 });
@@ -38,36 +41,53 @@ export async function POST(
   }
 
   const d = parsed.data;
-  const sub = d.id
-    ? await prisma.customerSubscription.update({
-        where: { id: d.id },
-        data: {
-          planName: d.planName,
-          seatCount: d.seatCount,
-          billingCycle: d.billingCycle,
-          tenantDomain: d.tenantDomain || null,
-          status: d.status,
-          startsAt: d.startsAt ? new Date(d.startsAt) : null,
-          renewsAt: d.renewsAt ? new Date(d.renewsAt) : null,
-          activationNotes: d.activationNotes || null,
-        },
-      })
-    : await prisma.customerSubscription.create({
-        data: {
-          userId: order.userId,
-          orderId: order.id,
-          customerEmail: order.customerEmail,
-          productId: d.productId || null,
-          planName: d.planName,
-          seatCount: d.seatCount,
-          billingCycle: d.billingCycle,
-          tenantDomain: d.tenantDomain || order.tenantDomain || null,
-          status: d.status,
-          startsAt: d.startsAt ? new Date(d.startsAt) : null,
-          renewsAt: d.renewsAt ? new Date(d.renewsAt) : null,
-          activationNotes: d.activationNotes || null,
-        },
-      });
+  if (d.id && !isValidObjectId(d.id)) {
+    return NextResponse.json({ error: "Subscription not found." }, { status: 404 });
+  }
+  if (d.productId && !isValidObjectId(d.productId)) {
+    return NextResponse.json({ error: "Invalid product reference." }, { status: 400 });
+  }
+  let sub;
+  try {
+    sub = d.id
+      ? await prisma.customerSubscription.update({
+          where: { id: d.id },
+          data: {
+            planName: d.planName,
+            seatCount: d.seatCount,
+            billingCycle: d.billingCycle,
+            tenantDomain: d.tenantDomain || null,
+            status: d.status,
+            startsAt: d.startsAt ? new Date(d.startsAt) : null,
+            renewsAt: d.renewsAt ? new Date(d.renewsAt) : null,
+            activationNotes: d.activationNotes || null,
+          },
+        })
+      : await prisma.customerSubscription.create({
+          data: {
+            userId: order.userId,
+            orderId: order.id,
+            customerEmail: order.customerEmail,
+            productId: d.productId || null,
+            planName: d.planName,
+            seatCount: d.seatCount,
+            billingCycle: d.billingCycle,
+            tenantDomain: d.tenantDomain || order.tenantDomain || null,
+            status: d.status,
+            startsAt: d.startsAt ? new Date(d.startsAt) : null,
+            renewsAt: d.renewsAt ? new Date(d.renewsAt) : null,
+            activationNotes: d.activationNotes || null,
+          },
+        });
+  } catch (err) {
+    if (getPrismaErrorCode(err) === "P2025") {
+      return NextResponse.json(
+        { error: "Subscription record not found." },
+        { status: 404 }
+      );
+    }
+    throw err;
+  }
 
   await prisma.orderEvent.create({
     data: {

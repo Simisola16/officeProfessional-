@@ -1,7 +1,21 @@
 export function getAppUrl(): string {
-  const raw =
-    process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000";
-  return raw.replace(/\/+$/, "");
+  const explicit = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (explicit) {
+    return explicit.replace(/\/+$/, "");
+  }
+  const vercelHost =
+    process.env.VERCEL_ENV === "production"
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+        process.env.VERCEL_URL?.trim()
+      : process.env.VERCEL_URL?.trim() ||
+        process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelHost) {
+    const withProto = vercelHost.startsWith("http")
+      ? vercelHost
+      : `https://${vercelHost}`;
+    return withProto.replace(/\/+$/, "");
+  }
+  return "http://localhost:3000";
 }
 
 export function getPaystackSecretKey(): string | null {

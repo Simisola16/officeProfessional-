@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { prisma } from "@/lib/db";
+import { isValidObjectId, prisma } from "@/lib/db";
 import { ADMIN_ROLES, requireAdmin } from "@/lib/auth";
 import { getCloudinaryConfig } from "@/lib/env";
 import { serializeCategory, serializeProduct } from "@/lib/serializers";
@@ -14,6 +14,8 @@ export default async function AdminEditProductPage({
 }) {
   await requireAdmin(ADMIN_ROLES, "/admin/products");
   const { id } = await params;
+
+  if (!isValidObjectId(id)) notFound();
 
   const [product, categories] = await Promise.all([
     prisma.product.findUnique({ where: { id }, include: { category: true } }),

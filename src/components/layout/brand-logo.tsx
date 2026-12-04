@@ -1,8 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Original Office Professionals geometric brand emblem.
- * Intentionally distinct from Microsoft's trademarked corporate logo.
+ * Office Professionals brand emblem matching assets/icons/logo.svg.
  */
 export function BrandLogo({
   companyName,
@@ -20,33 +19,22 @@ export function BrandLogo({
       <svg
         width="32"
         height="32"
-        viewBox="0 0 32 32"
+        viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="h-8 w-8 shrink-0"
       >
+        <rect x="4" y="4" width="18" height="18" rx="4" fill="#0067B8" />
+        <rect x="26" y="4" width="18" height="18" rx="4" fill="#2B88D8" />
+        <rect x="4" y="26" width="18" height="18" rx="4" fill="#50E6FF" />
         <rect
-          width="32"
-          height="32"
-          rx="7"
-          fill={inverted ? "#0078D4" : "#0B1F3A"}
-        />
-        <rect
-          x="7.5"
-          y="9.5"
-          width="8.5"
-          height="13"
-          rx="4.25"
-          stroke="#FFFFFF"
-          strokeWidth="2.2"
-        />
-        <path
-          d="M19.5 22.5V9.5H22.2C24.02 9.5 25.5 10.98 25.5 12.8C25.5 14.62 24.02 16.1 22.2 16.1H19.5"
-          stroke={inverted ? "#CBE6FA" : "#38BDF8"}
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          x="26"
+          y="26"
+          width="18"
+          height="18"
+          rx="4"
+          fill={inverted ? "#106EBE" : "#004E8C"}
         />
       </svg>
       <span className="flex flex-col leading-none">

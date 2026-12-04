@@ -1,26 +1,29 @@
+import Image from "next/image";
 import {
   BookOpen,
-  Cloud,
   FileSpreadsheet,
   FileText,
   Film,
-  FolderGit2,
   KeyRound,
   Layers,
+  Lock,
   Mail,
   Presentation,
-  Server,
   Shield,
-  Smartphone,
-  Users,
-  Lock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Clean, original geometric productivity capability badges inspired by modern
- * cloud workspace palettes. Does NOT copy official Microsoft trademark artwork.
- */
+const ASSET_ICONS: Record<string, { src: string; alt: string }> = {
+  teams: { src: "/assets/icons/teams.svg", alt: "Microsoft Teams" },
+  exchange: { src: "/assets/icons/exchange.svg", alt: "Exchange Online" },
+  sharepoint: { src: "/assets/icons/sharepoint.svg", alt: "SharePoint" },
+  onedrive: { src: "/assets/icons/onedrive.svg", alt: "OneDrive" },
+  copilot: { src: "/assets/icons/copilot.svg", alt: "Microsoft Copilot" },
+  defender: { src: "/assets/icons/defender.svg", alt: "Microsoft Defender" },
+  intune: { src: "/assets/icons/intune.svg", alt: "Microsoft Intune" },
+  "office-apps": { src: "/assets/icons/office-apps.svg", alt: "Microsoft 365 Apps" },
+};
+
 const APP_STYLES: Record<
   string,
   { bg: string; text: string; ring: string; Icon: React.ComponentType<{ className?: string }> }
@@ -29,13 +32,7 @@ const APP_STYLES: Record<
   excel: { bg: "bg-[#E9F5EE]", text: "text-[#107C41]", ring: "border-[#BFE3CE]", Icon: FileSpreadsheet },
   powerpoint: { bg: "bg-[#FCEEE9]", text: "text-[#C43E1C]", ring: "border-[#F5CFC2]", Icon: Presentation },
   outlook: { bg: "bg-[#E6F4FC]", text: "text-[#0078D4]", ring: "border-[#B9E0F7]", Icon: Mail },
-  teams: { bg: "bg-[#EEEEFC]", text: "text-[#4B53BC]", ring: "border-[#D1D3F5]", Icon: Users },
-  onedrive: { bg: "bg-[#E6F2FB]", text: "text-[#0364B8]", ring: "border-[#BCDCF5]", Icon: Cloud },
-  sharepoint: { bg: "bg-[#E6F5F5]", text: "text-[#038387]", ring: "border-[#BCE3E4]", Icon: FolderGit2 },
-  exchange: { bg: "bg-[#E6F3FA]", text: "text-[#0063B1]", ring: "border-[#B8DBF0]", Icon: Server },
   onenote: { bg: "bg-[#F3EBF8]", text: "text-[#7719AA]", ring: "border-[#DEC7EC]", Icon: BookOpen },
-  defender: { bg: "bg-[#E8EEF6]", text: "text-[#0B1F3A]", ring: "border-[#C3D2E5]", Icon: Shield },
-  intune: { bg: "bg-[#E9F1FA]", text: "text-[#0F5FA8]", ring: "border-[#C4DAF2]", Icon: Smartphone },
   entra: { bg: "bg-[#EAF4FD]", text: "text-[#0072C6]", ring: "border-[#C0DFF8]", Icon: KeyRound },
   purview: { bg: "bg-[#EDF2F7]", text: "text-[#1E3A5F]", ring: "border-[#CBD6E2]", Icon: Lock },
   loop: { bg: "bg-[#EEF0FB]", text: "text-[#4346B5]", ring: "border-[#CFD4F4]", Icon: Layers },
@@ -52,7 +49,39 @@ export function AppGlyph({
   size?: "sm" | "md" | "lg";
   className?: string;
 }) {
-  const cfg = APP_STYLES[appKey.toLowerCase()] ?? {
+  const normalized = appKey.toLowerCase();
+  const asset = ASSET_ICONS[normalized];
+
+  if (asset) {
+    const px = size === "sm" ? 20 : size === "lg" ? 28 : 24;
+    return (
+      <span
+        className={cn(
+          "inline-flex shrink-0 items-center justify-center rounded-lg border border-[#DCE4EE] bg-white",
+          size === "sm" && "h-7 w-7",
+          size === "md" && "h-9 w-9",
+          size === "lg" && "h-10 w-10",
+          className
+        )}
+      >
+        <Image
+          src={asset.src}
+          alt={asset.alt}
+          width={px}
+          height={px}
+          unoptimized
+          className={cn(
+            "object-contain",
+            size === "sm" && "h-5 w-5",
+            size === "md" && "h-6 w-6",
+            size === "lg" && "h-7 w-7"
+          )}
+        />
+      </span>
+    );
+  }
+
+  const cfg = APP_STYLES[normalized] ?? {
     bg: "bg-[#EFF6FC]",
     text: "text-[#0078D4]",
     ring: "border-[#C7E0F4]",

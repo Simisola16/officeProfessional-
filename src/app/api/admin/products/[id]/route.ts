@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { PricingStatus } from "@prisma/client";
-import { prisma } from "@/lib/db";
+import { getPrismaErrorCode, isValidObjectId, prisma } from "@/lib/db";
 import { ADMIN_ROLES, requireApiAdmin, STAFF_ROLES } from "@/lib/auth";
 import { productPatchSchema } from "@/lib/validators";
 import { ngnToKobo } from "@/lib/money";
@@ -16,6 +16,9 @@ export async function GET(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Product not found." }, { status: 404 });
+  }
   const product = await prisma.product.findUnique({
     where: { id },
     include: { category: true },
@@ -37,6 +40,9 @@ export async function PATCH(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Product not found." }, { status: 404 });
+  }
   const existing = await prisma.product.findUnique({ where: { id } });
   if (!existing) {
     return NextResponse.json({ error: "Product not found." }, { status: 404 });
@@ -61,6 +67,24 @@ export async function PATCH(
   }
 
   const d = parsed.data;
+  if (d.categoryId !== undefined) {
+    if (!isValidObjectId(d.categoryId)) {
+      return NextResponse.json(
+        { error: "Selected category is invalid." },
+        { status: 400 }
+      );
+    }
+    const categoryExists = await prisma.category.findUnique({
+      where: { id: d.categoryId },
+      select: { id: true },
+    });
+    if (!categoryExists) {
+      return NextResponse.json(
+        { error: "Selected category does not exist." },
+        { status: 400 }
+      );
+    }
+  }
   const nextMonthly =
     d.monthlyPriceNgn !== undefined
       ? (() => {
@@ -166,7 +190,7 @@ export async function PATCH(
 
     return NextResponse.json({ product: serializeProduct(updated) });
   } catch (err: unknown) {
-    const code = (err as { code?: string })?.code;
+    const code = getPrismaErrorCode(err);
     if (code === "P2002") {
       return NextResponse.json(
         { error: "Slug or SKU is already used by another product." },
@@ -188,6 +212,9 @@ export async function DELETE(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Product not found." }, { status: 404 });
+  }
   const existing = await prisma.product.findUnique({
     where: { id },
     select: { id: true, name: true },

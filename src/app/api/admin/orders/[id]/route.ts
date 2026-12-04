@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { OrderStatus, PaymentProvider, PaymentStatus } from "@prisma/client";
-import { prisma } from "@/lib/db";
+import { isValidObjectId, prisma } from "@/lib/db";
 import { ADMIN_ROLES, requireApiAdmin, STAFF_ROLES } from "@/lib/auth";
 import { adminOrderUpdateSchema } from "@/lib/validators";
 import { serializeOrder } from "@/lib/serializers";
@@ -18,6 +18,9 @@ export async function GET(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Order not found." }, { status: 404 });
+  }
   const order = await prisma.order.findUnique({
     where: { id },
     include: {
@@ -49,6 +52,9 @@ export async function PATCH(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Order not found." }, { status: 404 });
+  }
   const existing = await prisma.order.findUnique({ where: { id } });
   if (!existing) {
     return NextResponse.json({ error: "Order not found." }, { status: 404 });

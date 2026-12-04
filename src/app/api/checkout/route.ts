@@ -56,7 +56,7 @@ export async function POST(req: Request) {
   const data = parsed.data;
   const user = await getCurrentUser();
 
-  // Strictly compute prices, items, and promo discounts from PostgreSQL — NEVER trust client totals
+  // Strictly compute prices, items, and promo discounts from MongoDB — NEVER trust client totals
   const cartState = await buildCartDTO(user?.id ?? null);
   if (cartState.dto.items.length === 0) {
     return NextResponse.json(
@@ -109,7 +109,8 @@ export async function POST(req: Request) {
   if (cartState.dto.promoCode) {
     const check = await validatePromotionCode(
       cartState.dto.promoCode,
-      cartState.subtotalKobo
+      cartState.subtotalKobo,
+      cartState.dto.currency
     );
     if (check.valid && check.promotion) {
       validPromotionId = check.promotion.id;

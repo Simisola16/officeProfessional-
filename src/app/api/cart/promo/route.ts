@@ -40,7 +40,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
   }
 
-  const check = await validatePromotionCode(parsed.data.code, current.subtotalKobo);
+  const check = await validatePromotionCode(
+    parsed.data.code,
+    current.subtotalKobo,
+    current.dto.currency
+  );
   if (!check.valid || !check.promotion) {
     return NextResponse.json(
       { error: check.error || "Invalid promotional code." },

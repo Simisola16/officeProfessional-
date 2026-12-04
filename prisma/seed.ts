@@ -93,7 +93,7 @@ async function seedCategoriesAndProducts() {
 
   // IMPORTANT: Pricing and subscription terms are intentionally UNCONFIGURED (null)
   // so no fabricated prices or contract terms are ever published.
-  // Configure real NGN monthly/annual rates & terms inside Admin Dashboard -> Products.
+  // Configure real monthly/annual rates & terms inside Admin Dashboard -> Products.
   const products = [
     {
       slug: "microsoft-365-business-basic",
@@ -780,7 +780,19 @@ main()
     console.log("Database seed completed successfully.");
   })
   .catch(async (err) => {
-    console.error("Database seed failed:", err);
+    const code = (err as { code?: string })?.code;
+    if (code === "P2031") {
+      console.error(
+        "\nDatabase seed failed (P2031): Prisma requires MongoDB to run as a replica set (or MongoDB Atlas).\n" +
+          "Your current DATABASE_URL points to a standalone MongoDB instance.\n" +
+          "Options:\n" +
+          "  1. MongoDB Atlas: set DATABASE_URL=\"mongodb+srv://<user>:<password>@<cluster>.mongodb.net/office_professionals?retryWrites=true&w=majority\"\n" +
+          "  2. Docker Compose: run `docker compose up -d` (auto-initializes rs0) and set DATABASE_URL=\"mongodb://localhost:27017/office_professionals?replicaSet=rs0\"\n" +
+          "  3. Local MongoDB (v6/7/8/9): enable `replication.replSetName: rs0` in mongod.cfg, restart MongoDB, and run `mongosh --eval \"rs.initiate()\"`\n"
+      );
+    } else {
+      console.error("Database seed failed:", err);
+    }
     await prisma.$disconnect();
     process.exit(1);
   });

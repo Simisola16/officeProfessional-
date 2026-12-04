@@ -377,7 +377,10 @@ async function run() {
     });
     assert.equal(forgot.status, 200);
     const resetRow = await prisma.passwordResetToken.findFirst({
-      where: { userId: createdUserId, usedAt: null },
+      where: {
+        userId: createdUserId,
+        OR: [{ usedAt: null }, { usedAt: { isSet: false } }],
+      },
     });
     assert.ok(resetRow, "Hashed password reset token should be stored in DB");
     const rawResetToken = `e2e_reset_${crypto.randomBytes(18).toString("hex")}`;

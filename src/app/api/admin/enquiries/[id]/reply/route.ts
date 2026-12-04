@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { isValidObjectId, prisma } from "@/lib/db";
 import { requireApiAdmin, STAFF_ROLES } from "@/lib/auth";
 import { enquiryReplySchema } from "@/lib/validators";
 import { serializeEnquiry } from "@/lib/serializers";
@@ -18,6 +18,9 @@ export async function POST(
   if (auth.error) return auth.error;
 
   const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
+  }
   const existing = await prisma.enquiry.findUnique({ where: { id } });
   if (!existing) {
     return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });

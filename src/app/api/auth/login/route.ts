@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { createSession, verifyPassword } from "@/lib/auth";
+import { verifyPassword } from "@/lib/auth";
 import { loginSchema } from "@/lib/validators";
 import { getClientIp, verifySameOrigin } from "@/lib/security";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { mergeGuestCartIntoUser } from "@/lib/cart";
+import { issueLoginVerificationChallenge } from "@/lib/login-otp";
 
 export async function POST(req: Request) {
   if (!verifySameOrigin(req)) {
@@ -51,25 +51,20 @@ export async function POST(req: Request) {
     );
   }
 
-  await createSession({
+  const issued = await issueLoginVerificationChallenge({
     userId: user.id,
-    role: user.role,
-    ipAddress: ip,
-    userAgent: req.headers.get("user-agent"),
+    email: user.email,
+    fullName: user.fullName,
   });
 
-  await mergeGuestCartIntoUser(user.id).catch(() => {});
+  if (!issued.ok) {
+    return NextResponse.json({ error: issued.error }, { status: 502 });
+  }
 
   return NextResponse.json({
-    user: {
-      id: user.id,
-      email: user.email,
-      fullName: user.fullName,
-      phone: user.phone,
-      companyName: user.companyName,
-      role: user.role,
-      isActive: user.isActive,
-      createdAt: user.createdAt.toISOString(),
-    },
+    requiresVerification: true,
+    challengeToken: issued.challengeToken,
+    maskedEmail: issued.maskedEmail,
+    expiresInSeconds: issued.expiresInSeconds,
   });
 }

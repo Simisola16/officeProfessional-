@@ -22,6 +22,18 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required.").max(128),
 });
 
+export const loginVerifySchema = z.object({
+  challengeToken: z.string().trim().min(20, "Verification session is missing.").max(200),
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "Enter the 6-digit verification code."),
+});
+
+export const loginResendSchema = z.object({
+  challengeToken: z.string().trim().min(20, "Verification session is missing.").max(200),
+});
+
 export const forgotPasswordSchema = z.object({
   email: z.string().trim().email("Enter a valid email address.").toLowerCase(),
 });

@@ -115,9 +115,10 @@ model User {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
-  sessions            Session[]
-  passwordResetTokens PasswordResetToken[]
-  carts               Cart[]
+  sessions               Session[]
+  passwordResetTokens    PasswordResetToken[]
+  loginVerificationCodes LoginVerificationCode[]
+  carts                  Cart[]
   orders              Order[]
   orderEvents         OrderEvent[]
   subscriptions       CustomerSubscription[]
@@ -184,6 +185,22 @@ model PasswordResetToken {
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model LoginVerificationCode {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  challengeHash String    @unique
+  codeHash      String
+  userId        String    @db.ObjectId
+  attempts      Int       @default(0)
+  expiresAt     DateTime
+  usedAt        DateTime?
+  createdAt     DateTime  @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

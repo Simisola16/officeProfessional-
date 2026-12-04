@@ -138,6 +138,32 @@ export async function sendPasswordResetEmail(params: {
   });
 }
 
+export async function sendLoginVerificationCodeEmail(params: {
+  to: string;
+  fullName: string;
+  code: string;
+  expiresMinutes?: number;
+  brandName?: string;
+}) {
+  const brand = params.brandName || DEFAULT_BRAND_CONFIG.companyName;
+  const mins = params.expiresMinutes ?? 10;
+  return sendEmail({
+    to: params.to,
+    subject: `${params.code} is your ${brand} verification code`,
+    html: renderEmailShell({
+      brandName: brand,
+      heading: "Sign-in verification code",
+      bodyHtml: `<p>Hi ${escapeHtml(
+        params.fullName
+      )},</p><p>Enter this verification code to finish signing in to your ${escapeHtml(
+        brand
+      )} account:</p><div style="margin:22px 0;padding:18px 20px;background:#F3F7FB;border:1px solid #C7E0F4;border-radius:8px;text-align:center;"><span style="font-family:'Courier New',monospace;font-size:32px;font-weight:700;letter-spacing:8px;color:#0B1F3A;">${escapeHtml(
+        params.code
+      )}</span></div><p>This code expires in <strong>${mins} minutes</strong> and can only be used once. If you did not enter your password just now, we recommend resetting your password immediately.</p>`,
+    }),
+  });
+}
+
 export async function sendOrderConfirmedEmail(params: {
   to: string;
   customerName: string;

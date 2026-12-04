@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Microsoft 365 Admin Center — Cloned Live Left Navigation Sidebar (Fluent v9)
+   ========================================================================== */
+
+.ms-sidebar {
+  width: 248px;
+  background-color: #ebebeb;
+  border-right: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: width 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #242424;
+  user-select: none;
+  position: relative;
+  z-index: 40;
+}
+
+.ms-sidebar.collapsed {
+  width: 48px;
+}
+
+/* Top Hamburger Toggle Row */
+.nav-hamburger-btn {
+  height: 40px;
+  min-height: 40px;
+  width: 100%;
+  background: #ebebeb;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: #242424;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.1s ease;
+}
+
+.nav-hamburger-btn:hover {
+  background-color: #e0e0e0;
+}
+
+/* Scrollable Navigation Container */
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 0 16px 0;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* L1 Navigation Row */
+.nav-item {
+  height: 40px;
+  min-height: 40px;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0 12px 0 0;
+  color: #242424;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  font-family: inherit;
+  position: relative;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 0.1s ease;
+}
+
+.ms-sidebar.collapsed .nav-item {
+  padding: 0;
+  justify-content: center;
+}
+
+.nav-item:hover {
+  background-color: #e0e0e0;
+}
+
+.nav-item.active {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #242424;
+}
+
+.nav-item.active:hover {
+  background-color: #e6e6e6;
+}
+
+/* Thin vertical blue Fluent active pill indicator */
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  background-color: #0f6cbd;
+  border-radius: 2px;
+}
+
+/* 48px centered left icon column */
+.nav-icon {
+  width: 48px;
+  min-width: 48px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #242424;
+}
+
+.nav-item.active .nav-icon {
+  color: #0f6cbd;
+}
+
+.nav-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Pin / Unpin button shown on hover in Show all mode */
+.nav-pin-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #424242;
+  opacity: 0;
+  margin-right: 4px;
+  flex-shrink: 0;
+  transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.nav-item:hover .nav-pin-btn,
+.nav-item:focus-within .nav-pin-btn,
+.nav-pin-btn:focus {
+  opacity: 1;
+}
+
+.nav-pin-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #0f6cbd;
+}
+
+.nav-pin-btn.is-pinned {
+  color: #242424;
+}
+
+/* Right chevron on expandable groups */
+.nav-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #424242;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.nav-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* L2 Sub-Items (No icons, indented 48px directly beneath L1 label) */
+.nav-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-child-item {
+  height: 32px;
+  min-height: 32px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 16px 0 48px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: #242424;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  font-family: inherit;
+  position: relative;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.1s ease;
+}
+
+.nav-child-item:hover {
+  background-color: #e0e0e0;
+}
+
+.nav-child-item.active {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #242424;
+}
+
+.nav-child-item.active::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  background-color: #0f6cbd;
+  border-radius: 2px;
+}
+
+/* Divider & Admin centers Section Label */
+.nav-divider {
+  height: 1px;
+  background-color: #d1d1d1;
+  margin: 10px 14px;
+}
+
+.ms-sidebar.collapsed .nav-divider {
+  margin: 10px 10px;
+}
+
+.nav-section-header {
+  padding: 8px 16px 6px 16px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #5c5c5c;
+  letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Collapsed 48px Mini-Rail Flyout Menu
+   -------------------------------------------------------------------------- */
+.m365-rail-flyout {
+  position: fixed;
+  left: 52px;
+  min-width: 210px;
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.16), 0px 0px 2px rgba(0, 0, 0, 0.1);
+  padding: 6px 4px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+}
+
+.m365-rail-flyout-title {
+  padding: 6px 12px 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c5c5c;
+  border-bottom: 1px solid #edebe9;
+  margin-bottom: 4px;
+}
+
+.m365-rail-flyout-item {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-rail-flyout-item:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-rail-flyout-item.active {
+  background-color: #ebf3fc;
+  color: #0f6cbd;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Customize Navigation Slide-Over Panel
+   -------------------------------------------------------------------------- */
+.m365-customize-backdrop {
+  position: fixed;
+  inset: 48px 0 0 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1300;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.m365-customize-panel {
+  width: 360px;
+  max-width: 90vw;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: -4px 0 18px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+}
+
+.m365-customize-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.m365-customize-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.m365-customize-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  font-size: 20px;
+  color: #424242;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.m365-customize-close:hover {
+  background: #f3f2f1;
+}
+
+.m365-customize-desc {
+  font-size: 13px;
+  line-height: 18px;
+  color: #5c5c5c;
+  margin-bottom: 16px;
+}
+
+.m365-customize-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.m365-customize-subhead {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c5c5c;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #edebe9;
+}
+
+.m365-customize-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #242424;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.m365-customize-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0f6cbd;
+  cursor: pointer;
+}
+
+.m365-customize-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #edebe9;
+  margin-top: 12px;
+}
+
+.m365-customize-save {
+  background: #0f6cbd;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m365-customize-save:hover {
+  background: #115ea3;
+}
+
+.m365-customize-reset {
+  background: #ffffff;
+  color: #242424;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.m365-customize-reset:hover {
+  background: #f5f5f5;
+}

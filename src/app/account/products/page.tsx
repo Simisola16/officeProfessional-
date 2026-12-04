@@ -261,12 +261,12 @@ export default async function AccountProductsPage() {
                     >
                       Login to your Microsoft account
                     </a>
-                    <Link
-                      href="/auth/login"
+                    <a
+                      href="/ms-portal/login"
                       className="font-medium text-[#516275] hover:text-[#0B1F3A]"
                     >
                       Login from Office Professionals
-                    </Link>
+                    </a>
                   </div>
                 ) : !isOneDriveOrSharePoint ? (
                   <div className="flex items-center justify-between border-t border-[#E9EEF5] pt-3 text-xs">

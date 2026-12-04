@@ -1,0 +1,750 @@
+/* ============================================================================
+   Microsoft 365 Admin Center — Setup Section (All 5 Pages)
+   Guided setup, Onboarding health, Training resources,
+   Migration resources, Deployment assistance
+   ============================================================================ */
+
+.m365-setup-page {
+  margin: -24px -28px;
+  min-height: calc(100vh - 48px);
+  background: #ffffff;
+  padding: 16px 48px 80px 48px;
+  color: #242424;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+}
+
+.m365-setup-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.m365-setup-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #616161;
+}
+
+.m365-setup-breadcrumb a {
+  color: #115ea3;
+  text-decoration: none;
+}
+
+.m365-setup-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.m365-setup-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 8px 0;
+}
+
+.m365-setup-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: #424242;
+  margin: 0 0 18px 0;
+  max-width: 920px;
+}
+
+.m365-setup-h2 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #242424;
+  margin: 24px 0 6px 0;
+}
+
+.m365-setup-link {
+  color: #115ea3;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.m365-setup-link:hover {
+  text-decoration: underline;
+}
+
+/* Guided setup top KPI + Featured carousel row */
+.m365-setup-glance-row {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.m365-setup-license-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  font-family: inherit;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.m365-setup-license-card:hover {
+  border-color: #0f6cbd;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+}
+
+.m365-setup-license-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #424242;
+  margin-bottom: 10px;
+}
+
+.m365-setup-license-val {
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 600;
+  color: #242424;
+  margin: 4px 0;
+}
+
+.m365-setup-license-cap {
+  font-size: 12.5px;
+  color: #616161;
+}
+
+/* Featured Carousel */
+.m365-setup-carousel-card {
+  background: #f7f9fc;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m365-setup-carousel-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.m365-setup-carousel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #ebf3fc;
+  color: #0f6cbd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m365-setup-carousel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 4px 0;
+}
+
+.m365-setup-carousel-body {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: #424242;
+  margin: 0;
+}
+
+.m365-setup-carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m365-setup-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m365-setup-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: #c7c7c7;
+  cursor: pointer;
+}
+
+.m365-setup-dot.active {
+  background: #0f6cbd;
+  width: 20px;
+  border-radius: 4px;
+}
+
+.m365-setup-nav-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid #d1d1d1;
+  background: #ffffff;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-setup-nav-arrow:hover {
+  background: #f0f0f0;
+}
+
+/* Teaching Tip Callout */
+.m365-setup-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f0f6ff;
+  border: 1px solid #cfe4fa;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #242424;
+}
+
+/* Filter & Progress Bar */
+.m365-setup-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0 14px 0;
+  border-bottom: 1px solid #edebe9;
+  margin-bottom: 18px;
+}
+
+.m365-setup-toolbar-left,
+.m365-setup-toolbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.m365-setup-select {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-setup-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.m365-setup-search svg {
+  position: absolute;
+  left: 9px;
+  color: #616161;
+  pointer-events: none;
+}
+
+.m365-setup-search input {
+  height: 32px;
+  width: 220px;
+  padding: 0 10px 0 30px;
+  border: 1px solid #d1d1d1;
+  border-bottom-color: #616161;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+}
+
+.m365-setup-search input:focus {
+  outline: none;
+  border-color: #0f6cbd;
+  border-bottom-width: 2px;
+}
+
+.m365-setup-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #424242;
+}
+
+.m365-setup-progress-track {
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: #e6e6e6;
+  overflow: hidden;
+}
+
+.m365-setup-progress-fill {
+  height: 100%;
+  background: #0f6cbd;
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+/* Guide & Resource Card Grids */
+.m365-setup-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.m365-setup-card-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.m365-setup-guide-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.m365-setup-guide-card:hover {
+  border-color: #bdbdbd;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.m365-setup-guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m365-setup-guide-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.m365-setup-guide-desc {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: #424242;
+  margin: 8px 0 0 0;
+}
+
+.m365-setup-guide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m365-setup-star-btn {
+  background: transparent;
+  border: 0;
+  padding: 2px 4px;
+  font-size: 16px;
+  color: #616161;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.m365-setup-star-btn.active {
+  color: #d48c00;
+}
+
+.m365-setup-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.m365-setup-badge.not-started {
+  background: #f3f2f1;
+  color: #424242;
+}
+
+.m365-setup-badge.in-progress {
+  background: #ebf3fc;
+  color: #0f6cbd;
+}
+
+.m365-setup-badge.completed {
+  background: #dff6dd;
+  color: #107c10;
+}
+
+.m365-setup-badge.video {
+  background: #f3e8ff;
+  color: #5c2d91;
+}
+
+.m365-setup-badge.webinar {
+  background: #ebf3fc;
+  color: #0f6cbd;
+}
+
+.m365-setup-badge.article {
+  background: #f3f2f1;
+  color: #424242;
+}
+
+/* Tabs */
+.m365-setup-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 16px;
+}
+
+.m365-setup-tab {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-setup-tab:hover {
+  color: #242424;
+  background: #fafafa;
+}
+
+.m365-setup-tab.active {
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-setup-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2.5px;
+  background: #0f6cbd;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Expandable Table (Onboarding health) */
+.m365-setup-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.m365-setup-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.m365-setup-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #424242;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 13px;
+}
+
+.m365-setup-table td {
+  padding: 12px;
+  border-bottom: 1px solid #edebe9;
+  vertical-align: middle;
+}
+
+.m365-setup-table tr.parent-row:hover {
+  background: #f5f5f5;
+}
+
+.m365-setup-table tr.child-row {
+  background: #fafafa;
+}
+
+.m365-setup-table tr.child-row td:nth-child(2) {
+  padding-left: 36px;
+}
+
+.m365-setup-expand-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 0;
+  background: transparent;
+  color: #424242;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m365-setup-expand-btn:hover {
+  background: #e6e6e6;
+}
+
+/* Buttons */
+.m365-setup-btn-primary {
+  height: 32px;
+  padding: 0 14px;
+  background: #0f6cbd;
+  border: 1px solid #0f6cbd;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.m365-setup-btn-primary:hover {
+  background: #115ea3;
+  color: #ffffff;
+}
+
+.m365-setup-btn-secondary {
+  height: 32px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  color: #242424;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.m365-setup-btn-secondary:hover:not(:disabled) {
+  background: #f5f5f5;
+  color: #242424;
+}
+
+.m365-setup-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Hero Banner Card (Migration & Deployment) */
+.m365-setup-hero-card {
+  background: linear-gradient(135deg, #f0f6ff 0%, #f7f4ff 100%);
+  border: 1px solid #d6e4f7;
+  border-radius: 10px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 16px 0 24px 0;
+}
+
+.m365-setup-hero-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 6px 0;
+}
+
+.m365-setup-hero-card p {
+  font-size: 14px;
+  line-height: 20px;
+  color: #424242;
+  margin: 0;
+  max-width: 640px;
+}
+
+/* Toast */
+.m365-setup-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #dff6dd;
+  border: 1px solid #9fd89f;
+  color: #107c10;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.m365-setup-toast button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Slide-over Drawer (strictly below 48px header) */
+.m365-setup-drawer-backdrop {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: 1040;
+}
+
+.m365-setup-drawer {
+  position: fixed;
+  top: 48px;
+  right: 0;
+  width: 500px;
+  max-width: 100vw;
+  height: calc(100vh - 48px);
+  background: #ffffff;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.16);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+}
+
+.m365-setup-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px 24px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.m365-setup-drawer-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.m365-setup-drawer-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 20px;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-setup-drawer-close:hover {
+  background: #f5f5f5;
+}
+
+.m365-setup-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.m365-setup-drawer-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #edebe9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m365-setup-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.m365-setup-checklist-item:hover {
+  background: #fafafa;
+}
+
+.m365-setup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m365-setup-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-setup-field input,
+.m365-setup-field select,
+.m365-setup-field textarea {
+  padding: 7px 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #242424;
+}
+
+@media (max-width: 1024px) {
+  .m365-setup-glance-row {
+    grid-template-columns: 1fr;
+  }
+
+  .m365-setup-card-grid,
+  .m365-setup-card-grid--three {
+    grid-template-columns: 1fr;
+  }
+
+  .m365-setup-page {
+    padding: 16px 20px 64px 20px;
+  }
+}

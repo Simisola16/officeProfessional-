@@ -1,0 +1,1555 @@
+/* ==========================================================================
+   Microsoft 365 Admin Center — Cloned Billing > Your products
+   Matches live https://admin.cloud.microsoft/#/subscriptions & Details view
+   ========================================================================== */
+
+.yp-page {
+  position: relative;
+  min-height: calc(100vh - 48px);
+  background-color: #ffffff;
+  color: #242424;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 48px 96px;
+}
+
+.yp-inner {
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Floating top-right Copilot pill */
+.yp-copilot-pill {
+  position: fixed;
+  top: 60px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 60;
+}
+
+.yp-copilot-pill:hover {
+  background: #f5f5f5;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   Breadcrumb
+   -------------------------------------------------------------------------- */
+.yp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-top: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #616161;
+}
+
+.yp-crumb-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #616161;
+  cursor: pointer;
+}
+
+.yp-crumb-link:hover {
+  color: #242424;
+  text-decoration: underline;
+}
+
+.yp-crumb-sep {
+  color: #707070;
+  font-size: 12px;
+}
+
+.yp-crumb-current {
+  color: #242424;
+}
+
+/* --------------------------------------------------------------------------
+   Header & Pivot Tabs
+   -------------------------------------------------------------------------- */
+.yp-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.yp-page-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  color: #242424;
+  letter-spacing: -0.01em;
+}
+
+.yp-learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #242424;
+  cursor: pointer;
+}
+
+.yp-learn-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.yp-learn-btn--detail {
+  padding-left: 0;
+  margin-bottom: 24px;
+}
+
+.yp-learn-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #0f6cbd;
+}
+
+/* Pivot Tabs */
+.yp-pivot-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.yp-pivot-tab {
+  position: relative;
+  height: 44px;
+  padding: 0 8px;
+  margin-right: 8px;
+  background: transparent;
+  border: 0;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: inherit;
+  color: #242424;
+  cursor: pointer;
+}
+
+.yp-pivot-tab:hover {
+  color: #0f6cbd;
+}
+
+.yp-pivot-tab.is-selected {
+  font-weight: 600;
+  color: #242424;
+}
+
+.yp-pivot-tab.is-selected::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  background-color: #0f6cbd;
+}
+
+/* --------------------------------------------------------------------------
+   Intro, Billing Account View & MessageBars
+   -------------------------------------------------------------------------- */
+.yp-intro-copy {
+  max-width: 660px;
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #242424;
+}
+
+.yp-billing-block {
+  margin-bottom: 18px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #242424;
+}
+
+.yp-billing-heading {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #242424;
+}
+
+.yp-billing-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.yp-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: #0f6cbd;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.yp-inline-link:hover {
+  color: #115ea3;
+  text-decoration: underline;
+}
+
+/* MessageBars */
+.yp-msgbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #242424;
+  margin-bottom: 16px;
+}
+
+.yp-msgbar--warning {
+  background-color: #fff4ce;
+}
+
+.yp-msgbar--error {
+  background-color: #fde7e9;
+}
+
+.yp-msgbar--success {
+  background-color: #dff6dd;
+  color: #107c10;
+}
+
+.yp-msgbar-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #605e5c;
+  flex-shrink: 0;
+}
+
+.yp-msgbar--success .yp-msgbar-icon {
+  color: #107c10;
+}
+
+.yp-msgbar-text {
+  flex: 1;
+}
+
+.yp-msgbar-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  color: #115ea3;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.yp-msgbar-link:hover {
+  text-decoration: underline;
+}
+
+.yp-msgbar-close {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: #605e5c;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.yp-msgbar-close:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #242424;
+}
+
+/* --------------------------------------------------------------------------
+   CommandBar (.ms-CommandBar)
+   -------------------------------------------------------------------------- */
+.yp-command-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  border-top: 1px solid #e0e0e0;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.yp-command-bar--right-only {
+  justify-content: flex-end;
+}
+
+.yp-cmd-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.yp-cmd-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.yp-cmd-btn {
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #242424;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.yp-cmd-btn svg {
+  color: #0f6cbd;
+}
+
+.yp-cmd-btn:hover:not(:disabled) {
+  background-color: #f3f2f1;
+}
+
+.yp-cmd-btn.is-disabled,
+.yp-cmd-btn:disabled {
+  color: #a19f9d;
+  cursor: default;
+}
+
+.yp-cmd-btn.is-disabled svg,
+.yp-cmd-btn:disabled svg {
+  color: #a19f9d;
+}
+
+.yp-cmd-primary {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #0f6cbd;
+  border-radius: 4px;
+  background-color: #0f6cbd;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.yp-cmd-primary:hover {
+  background-color: #115ea3;
+  border-color: #115ea3;
+}
+
+.yp-items-count {
+  font-size: 13px;
+  color: #424242;
+  white-space: nowrap;
+}
+
+.yp-selected-chip {
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: #f3f2f1;
+  color: #242424;
+  font-family: inherit;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.yp-selected-chip:hover {
+  background: #e1dfdd;
+}
+
+.yp-search-box {
+  width: 200px;
+  height: 32px;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.yp-search-box--full {
+  width: 100%;
+}
+
+.yp-search-box:focus-within {
+  border-color: #0f6cbd;
+  box-shadow: inset 0 -1px 0 #0f6cbd;
+}
+
+.yp-search-icon {
+  display: inline-flex;
+  color: #0f6cbd;
+  flex-shrink: 0;
+}
+
+.yp-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-family: inherit;
+  color: #242424;
+}
+
+.yp-search-input::placeholder {
+  color: #616161;
+}
+
+.yp-search-clear {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: transparent;
+  color: #616161;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.yp-cmd-icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #0f6cbd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.yp-cmd-icon-btn:hover {
+  background-color: #f3f2f1;
+}
+
+.yp-spin-icon {
+  animation: ypSpin 0.6s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Filter Pill Bar & Popovers
+   -------------------------------------------------------------------------- */
+.yp-filters-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.yp-filters-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+  margin-right: 4px;
+}
+
+.yp-pill-wrap {
+  position: relative;
+}
+
+.yp-filter-pill {
+  height: 24px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background-color: #f0f0f0;
+  color: #242424;
+  font-family: inherit;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.yp-filter-pill:hover {
+  background-color: #e5e5e5;
+}
+
+.yp-filter-pill.is-active {
+  background-color: #cfe4fa;
+  color: #242424;
+}
+
+.yp-filter-pill.is-active:hover {
+  background-color: #b4d6fa;
+}
+
+.yp-pill-key {
+  font-weight: 400;
+}
+
+.yp-pill-val {
+  font-weight: 600;
+}
+
+.yp-add-filter-btn {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #242424;
+  font-family: inherit;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.yp-add-filter-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.yp-add-filter-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.yp-reset-all-btn {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #242424;
+  font-family: inherit;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.yp-reset-all-btn:hover {
+  color: #0f6cbd;
+  text-decoration: underline;
+}
+
+/* Filter Popover */
+.yp-filter-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 224px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  box-shadow: 0 6.4px 14.4px rgba(0, 0, 0, 0.14), 0 1.2px 3.6px rgba(0, 0, 0, 0.1);
+  padding: 12px 14px;
+  z-index: 140;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yp-popover-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #242424;
+  margin-bottom: 2px;
+}
+
+.yp-popover-scroll {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yp-popover-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #242424;
+  cursor: pointer;
+  user-select: none;
+}
+
+.yp-popover-check.is-disabled {
+  color: #a19f9d;
+  cursor: default;
+}
+
+.yp-popover-check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #0f6cbd;
+  cursor: pointer;
+}
+
+.yp-popover-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #edebe9;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Products DetailsList Table
+   -------------------------------------------------------------------------- */
+.yp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.yp-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.yp-table th {
+  height: 44px;
+  padding: 0 16px 0 10px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #242424;
+  border-bottom: 1px solid #d9d9d9;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.yp-th-radio {
+  width: 48px;
+  padding: 0 8px 0 12px !important;
+}
+
+.yp-th-product {
+  min-width: 340px;
+  max-width: 380px;
+}
+
+.yp-th-product .yp-th-sort-btn {
+  font-weight: 600;
+}
+
+.yp-th-action {
+  width: 44px;
+  padding: 0 4px !important;
+}
+
+.yp-th-sort-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  color: #242424;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.yp-th-sort-btn:hover {
+  color: #0f6cbd;
+}
+
+.yp-sort-arrow {
+  font-size: 11px;
+  color: #616161;
+}
+
+.yp-table tbody tr {
+  border-bottom: 1px solid #e6e6e6;
+  transition: background-color 0.08s ease;
+}
+
+.yp-table tbody tr:hover {
+  background-color: #f3f2f1;
+}
+
+.yp-table tbody tr.is-selected {
+  background-color: #ebf3fc;
+}
+
+.yp-table td {
+  padding: 15px 16px 15px 10px;
+  font-size: 13px;
+  line-height: 19px;
+  color: #424242;
+  vertical-align: middle;
+}
+
+.yp-table.is-compact td {
+  padding: 8px 14px 8px 10px;
+}
+
+.yp-td-radio {
+  width: 48px;
+  padding: 0 8px 0 14px !important;
+}
+
+.yp-row-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #8a8886;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.yp-row-radio:hover {
+  border-color: #242424;
+}
+
+.yp-row-radio.is-checked {
+  background-color: #0f6cbd;
+  border-color: #0f6cbd;
+}
+
+.yp-td-product {
+  min-width: 340px;
+  max-width: 380px;
+}
+
+.yp-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.yp-row-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.yp-product-name-text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #242424;
+}
+
+.yp-product-link:hover .yp-product-name-text {
+  color: #0f6cbd;
+  text-decoration: underline;
+}
+
+.yp-td-action {
+  width: 44px;
+  padding: 0 4px !important;
+  text-align: center;
+}
+
+.yp-td-plus {
+  width: 52px;
+}
+
+.yp-inline-plus-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #0f6cbd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.yp-inline-plus-btn:hover {
+  background-color: #e6effa;
+  color: #115ea3;
+}
+
+.yp-inline-icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #424242;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.yp-inline-icon-btn:hover:not(:disabled) {
+  background-color: #e6e6e6;
+  color: #242424;
+}
+
+.yp-inline-icon-btn.is-disabled,
+.yp-inline-icon-btn:disabled {
+  color: #616161;
+  opacity: 0.7;
+  cursor: default;
+}
+
+.yp-more-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.yp-row-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 196px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  box-shadow: 0 6.4px 14.4px rgba(0, 0, 0, 0.14), 0 1.2px 3.6px rgba(0, 0, 0, 0.1);
+  padding: 4px 0;
+  z-index: 150;
+  text-align: left;
+}
+
+.yp-row-menu--right {
+  left: auto;
+  right: 0;
+}
+
+.yp-row-menu-item {
+  width: 100%;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  text-align: left;
+  cursor: pointer;
+}
+
+.yp-row-menu-item:hover {
+  background-color: #f3f2f1;
+}
+
+.yp-td-col--assignedText {
+  min-width: 180px;
+  max-width: 195px;
+  color: #424242;
+}
+
+.yp-td-col--status {
+  min-width: 135px;
+  white-space: nowrap;
+}
+
+.yp-td-col--renewalDate {
+  min-width: 145px;
+  white-space: nowrap;
+}
+
+.yp-td-col--purchaseChannel,
+.yp-td-col--productType,
+.yp-td-col--pricingModel {
+  min-width: 125px;
+  white-space: nowrap;
+}
+
+.yp-status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.yp-status-svg {
+  flex-shrink: 0;
+}
+
+.yp-status-text {
+  font-size: 13px;
+  color: #424242;
+}
+
+/* --------------------------------------------------------------------------
+   Empty States & Inline Loader
+   -------------------------------------------------------------------------- */
+.yp-loader-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 0;
+  gap: 14px;
+}
+
+.yp-loader-text {
+  font-size: 18px;
+  color: #242424;
+}
+
+.yp-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #b4d6fa;
+  border-top-color: #0f6cbd;
+  border-radius: 50%;
+  animation: ypSpin 1.05s cubic-bezier(0.53, 0.21, 0.29, 0.67) infinite;
+}
+
+@keyframes ypSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.yp-empty-cell {
+  border-bottom: none !important;
+}
+
+.yp-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 36px 16px;
+}
+
+.yp-empty-state--padded {
+  padding: 60px 16px;
+}
+
+.yp-empty-state h4 {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.yp-empty-state p {
+  margin: 0;
+  max-width: 460px;
+  font-size: 13px;
+  line-height: 19px;
+  color: #616161;
+}
+
+/* --------------------------------------------------------------------------
+   Subscription Details In-Canvas View (exact 3-column live layout)
+   -------------------------------------------------------------------------- */
+.yp-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.yp-detail-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px;
+  margin-bottom: 44px;
+}
+
+.yp-detail-grid-3--row2 {
+  margin-bottom: 44px;
+}
+
+.yp-detail-single-col {
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.yp-detail-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.yp-detail-h2 {
+  width: 100%;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edebe9;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #242424;
+}
+
+.yp-detail-h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #242424;
+}
+
+.yp-detail-val {
+  font-size: 13px;
+  line-height: 19px;
+  color: #424242;
+  margin-bottom: 6px;
+}
+
+.yp-detail-body {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 19px;
+  color: #424242;
+}
+
+/* Licenses bar */
+.yp-lic-ratio-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #424242;
+  margin-bottom: 8px;
+}
+
+.yp-lic-ratio-row strong {
+  color: #242424;
+  font-weight: 600;
+}
+
+.yp-lic-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background-color: #e1dfdd;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.yp-lic-bar-fill {
+  height: 100%;
+  background-color: #8764b8;
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+.yp-detail-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.yp-primary-btn {
+  min-width: 80px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #0f6cbd;
+  border-radius: 4px;
+  background-color: #0f6cbd;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yp-primary-btn:hover:not(:disabled) {
+  background-color: #115ea3;
+  border-color: #115ea3;
+}
+
+.yp-primary-btn:disabled {
+  background-color: #f5f5f5;
+  border-color: #f5f5f5;
+  color: #c8c6c4;
+  cursor: not-allowed;
+}
+
+.yp-default-btn {
+  min-width: 80px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #242424;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yp-default-btn:hover:not(:disabled) {
+  background-color: #f5f5f5;
+}
+
+.yp-btn-sm {
+  height: 28px;
+  min-width: 64px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.yp-detail-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #115ea3;
+  cursor: pointer;
+  text-align: left;
+}
+
+.yp-detail-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.yp-detail-link.is-disabled,
+.yp-detail-link:disabled {
+  color: #bdbdbd;
+  cursor: not-allowed;
+}
+
+.yp-detail-link--inline {
+  display: inline;
+}
+
+.yp-settings-subgrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 18px;
+  margin-bottom: 14px;
+}
+
+.yp-setting-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.yp-link-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.yp-link-stack--spaced {
+  gap: 8px;
+}
+
+.yp-view-invoices-link {
+  margin-top: 4px;
+}
+
+.yp-address-block {
+  font-size: 13px;
+  line-height: 20px;
+  color: #424242;
+  margin-bottom: 12px;
+}
+
+/* Partner ID form */
+.yp-partner-assigned {
+  font-size: 13px;
+  color: #107c10;
+  margin-bottom: 10px;
+}
+
+.yp-partner-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.yp-partner-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.yp-partner-input {
+  width: 220px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #242424;
+  outline: none;
+}
+
+.yp-partner-input--full {
+  width: 100%;
+}
+
+.yp-partner-input:focus {
+  border-color: #0f6cbd;
+}
+
+.yp-partner-add-btn {
+  min-width: 72px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 4px;
+  border: 1px solid #0f6cbd;
+  background-color: #0f6cbd;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.yp-partner-add-btn:disabled {
+  background-color: #f5f5f5;
+  border-color: #f5f5f5;
+  color: #c8c6c4;
+  cursor: not-allowed;
+}
+
+/* History table */
+.yp-history-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.yp-history-table th,
+.yp-history-table td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid #edebe9;
+  text-align: left;
+}
+
+.yp-history-table th {
+  font-weight: 600;
+  color: #242424;
+}
+
+/* --------------------------------------------------------------------------
+   Docked Bottom-Right Compact Vertical Help & Feedback Widget
+   -------------------------------------------------------------------------- */
+.yp-dock-pills {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  z-index: 80;
+}
+
+.yp-dock-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.yp-dock-btn--help {
+  background-color: #1678d0;
+}
+
+.yp-dock-btn--help:hover {
+  background-color: #106ebe;
+}
+
+.yp-dock-btn--feedback {
+  background-color: #0d5da6;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.yp-dock-btn--feedback:hover {
+  background-color: #094a85;
+}
+
+/* --------------------------------------------------------------------------
+   Fluent Right-Hand Slide-Over Drawers
+   -------------------------------------------------------------------------- */
+.yp-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.32);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 2000;
+}
+
+.yp-drawer {
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.yp-drawer--wide {
+  max-width: 640px;
+}
+
+.yp-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.yp-drawer-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.yp-drawer-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #616161;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.yp-drawer-close:hover {
+  background: #f3f2f1;
+  color: #242424;
+}
+
+.yp-drawer-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.yp-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.yp-drawer-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: #424242;
+}
+
+.yp-drawer-sub-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.yp-drawer-search-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yp-drawer-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.yp-drawer-mini-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #edebe9;
+  padding-top: 8px;
+}
+
+.yp-table--drawer th,
+.yp-table--drawer td {
+  font-size: 12px;
+  padding: 10px 8px;
+}
+
+.yp-acct-name-cell strong {
+  font-weight: 600;
+  color: #242424;
+}
+
+.yp-opt-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yp-opt-h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.yp-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.yp-radio-label input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0f6cbd;
+}
+
+.yp-select-all-check {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.yp-col-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yp-included-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 22px;
+  color: #242424;
+}
+
+.yp-drawer-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #edebe9;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .yp-page {
+    padding: 0 24px 96px;
+  }
+
+  .yp-detail-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 720px) {
+  .yp-dock-pills {
+    display: none;
+  }
+}

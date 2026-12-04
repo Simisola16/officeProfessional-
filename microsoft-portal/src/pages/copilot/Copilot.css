@@ -1,0 +1,1610 @@
+/* ==========================================================================
+   Microsoft 365 Admin Center — Complete Copilot Section Styles
+   Matched against live admin.cloud.microsoft (#/copilot/*)
+   ========================================================================== */
+
+.m365-cp-page {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 48px);
+  background-color: #ffffff;
+  color: #242424;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont,
+    Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 16px 48px 80px 48px;
+  box-sizing: border-box;
+}
+
+.m365-cp-page--hero-gradient {
+  background-image:
+    radial-gradient(
+      120% 120% at 0% 0%,
+      rgba(247, 201, 168, 0.5) 0%,
+      rgba(246, 205, 229, 0.25) 40%,
+      rgba(0, 0, 0, 0) 75%
+    ),
+    radial-gradient(
+      120% 120% at 100% 0%,
+      rgba(148, 181, 255, 0.45) 0%,
+      rgba(200, 190, 240, 0.2) 40%,
+      rgba(0, 0, 0, 0) 75%
+    );
+  background-size: 100% 360px, 100% 360px;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.m365-cp-page *,
+.m365-cp-page *::before,
+.m365-cp-page *::after {
+  box-sizing: border-box;
+}
+
+/* Floating top-right Copilot assistant pill */
+.m365-cp-float-btn-wrap {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  z-index: 90;
+}
+
+.m365-cp-float-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px 0 0 6px;
+  border: 1px solid #e0e0e0;
+  border-right: none;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.m365-cp-float-btn:hover {
+  background-color: #f5f5f5;
+}
+
+/* Breadcrumb */
+.m365-cp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #616161;
+  margin-bottom: 12px;
+}
+
+.m365-cp-crumb-link {
+  color: #616161;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.m365-cp-crumb-link:hover {
+  color: #242424;
+  text-decoration: underline;
+}
+
+.m365-cp-crumb-sep {
+  display: inline-flex;
+  align-items: center;
+  color: #8a8886;
+}
+
+.m365-cp-crumb-current {
+  color: #242424;
+}
+
+/* Header */
+.m365-cp-h1 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #242424;
+  letter-spacing: -0.015em;
+}
+
+.m365-cp-subtitle {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #424242;
+  max-width: 880px;
+}
+
+.m365-cp-link {
+  color: #0f6cbd;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m365-cp-link:hover {
+  text-decoration: underline;
+  color: #115ea3;
+}
+
+/* Pivot Tabs */
+.m365-cp-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #e6e6e6;
+  margin-bottom: 22px;
+}
+
+.m365-cp-tab {
+  position: relative;
+  height: 44px;
+  line-height: 44px;
+  padding: 0 8px;
+  margin-right: 10px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: #424242;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.m365-cp-tab:hover {
+  color: #242424;
+}
+
+.m365-cp-tab.is-active {
+  color: #242424;
+  font-weight: 600;
+}
+
+.m365-cp-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  background-color: #0f6cbd;
+  border-radius: 2px;
+}
+
+/* Toast */
+.m365-cp-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background-color: #f0f6ff;
+  border: 1px solid #b4d6fa;
+  color: #242424;
+  font-size: 13px;
+}
+
+.m365-cp-toast-close {
+  background: transparent;
+  border: none;
+  color: #616161;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+/* Sections */
+.m365-cp-section {
+  margin-bottom: 30px;
+}
+
+.m365-cp-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  margin-bottom: 14px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-cp-section-heading {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-section-sub {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: #616161;
+}
+
+/* Filter + Sort toolbar */
+.m365-cp-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 16px 0;
+  flex-wrap: wrap;
+}
+
+.m365-cp-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.m365-cp-pill {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 10000px;
+  border: 1px solid #0f6cbd;
+  background-color: #ffffff;
+  color: #0f6cbd;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.12s ease;
+}
+
+.m365-cp-pill:hover {
+  background-color: #ebf3fc;
+}
+
+.m365-cp-pill.is-selected {
+  background-color: #0f6cbd;
+  color: #ffffff;
+}
+
+.m365-cp-sort-select {
+  height: 32px;
+  min-width: 112px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #242424;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.m365-cp-sort-select:hover {
+  background-color: #f5f5f5;
+}
+
+/* Cards & Grids */
+.m365-cp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.m365-cp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.m365-cp-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.m365-cp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 18px 20px;
+  min-height: 220px;
+  transition: box-shadow 0.15s ease;
+}
+
+.m365-cp-card:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.m365-cp-card--compact {
+  min-height: 160px;
+  max-width: 440px;
+}
+
+.m365-cp-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.m365-cp-card-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-card-category {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #616161;
+}
+
+.m365-cp-card-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.m365-cp-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.m365-cp-badge--warn {
+  background-color: #fdf3f4;
+  color: #a4262c;
+}
+
+.m365-cp-badge--amber {
+  background-color: #fff4ce;
+  color: #8a5700;
+}
+
+.m365-cp-badge--info {
+  background-color: #ebf3fc;
+  color: #0f6cbd;
+}
+
+.m365-cp-badge--ok {
+  background-color: #dff6dd;
+  color: #107c10;
+}
+
+.m365-cp-badge--neutral {
+  background-color: #f0f0f0;
+  color: #424242;
+}
+
+.m365-cp-dots-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #616161;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.m365-cp-dots-btn:hover {
+  background-color: #f5f5f5;
+  color: #242424;
+}
+
+.m365-cp-menu-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.m365-cp-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 170px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  padding: 4px 0;
+  z-index: 220;
+}
+
+.m365-cp-dropdown--left {
+  right: auto;
+  left: 0;
+}
+
+.m365-cp-dropdown-item {
+  width: 100%;
+  padding: 7px 14px;
+  border: 0;
+  background: transparent;
+  color: #242424;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m365-cp-dropdown-item:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-cp-dropdown-item.is-danger {
+  color: #c42b1c;
+}
+
+/* KPIs & Inline Horizontal Bars matching live Overview & Mobile cards */
+.m365-cp-kpi-big {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  color: #242424;
+  margin-bottom: 4px;
+}
+
+.m365-cp-kpi-sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: #616161;
+  margin-bottom: 14px;
+}
+
+.m365-cp-card-desc {
+  margin: 0 0 14px 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: #424242;
+}
+
+.m365-cp-hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 16px 0;
+}
+
+.m365-cp-hbar-row {
+  display: grid;
+  grid-template-columns: 146px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #424242;
+}
+
+.m365-cp-hbar-track {
+  height: 8px;
+  border-radius: 4px;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+}
+
+.m365-cp-hbar-fill {
+  height: 8px;
+  border-radius: 2px;
+}
+
+.m365-cp-hbar-fill--purple {
+  background-color: #881798;
+}
+
+.m365-cp-hbar-fill--blue {
+  background-color: #5b79e7;
+}
+
+.m365-cp-hbar-fill--teal {
+  background-color: #0099bc;
+}
+
+.m365-cp-hbar-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: #424242;
+  min-width: 18px;
+}
+
+/* Card Empty State */
+.m365-cp-card-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.m365-cp-card-empty-title {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-card-empty-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: #616161;
+}
+
+/* Connector mini list */
+.m365-cp-conn-list {
+  list-style: none;
+  margin: 0 0 16px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m365-cp-conn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: #fafafa;
+  border: 1px solid #f0f0f0;
+}
+
+.m365-cp-conn-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.m365-cp-conn-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.m365-cp-conn-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #242424;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m365-cp-conn-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #616161;
+  background-color: #f0f0f0;
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.m365-cp-conn-tag--rec {
+  background-color: #ebf3fc;
+  color: #0f6cbd;
+}
+
+/* Donut Chart */
+.m365-cp-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 6px 0 16px 0;
+}
+
+.m365-cp-donut-svg-box {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+.m365-cp-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.m365-cp-donut-num {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #242424;
+}
+
+.m365-cp-donut-lbl {
+  font-size: 11px;
+  line-height: 14px;
+  color: #616161;
+}
+
+.m365-cp-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m365-cp-legend-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.m365-cp-legend-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #424242;
+}
+
+.m365-cp-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.m365-cp-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  flex-wrap: wrap;
+}
+
+.m365-cp-btn {
+  height: 32px;
+  min-width: 88px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid #d1d1d1;
+  background-color: #ffffff;
+  color: #242424;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.m365-cp-btn:hover:not(:disabled) {
+  background-color: #f5f5f5;
+  border-color: #c7c7c7;
+}
+
+.m365-cp-btn:disabled {
+  background-color: #f5f5f5;
+  border-color: #e6e6e6;
+  color: #bdbdbd;
+  cursor: default;
+}
+
+.m365-cp-btn--primary {
+  background-color: #0f6cbd;
+  border-color: #0f6cbd;
+  color: #ffffff;
+}
+
+.m365-cp-btn--primary:hover:not(:disabled) {
+  background-color: #115ea3;
+  border-color: #115ea3;
+}
+
+/* ==================== SECURITY TAB STYLES ==================== */
+.m365-cp-purview-banner {
+  background-color: #f3f7fd;
+  border: 1px solid #d7e6fa;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+
+.m365-cp-purview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background-color: #e4effc;
+  color: #0f6cbd;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.m365-cp-info-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background-color: #fafafa;
+  border: 1px solid #e6e6e6;
+  font-size: 13px;
+  color: #424242;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.m365-cp-sec-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(380px, 1.55fr);
+  gap: 16px;
+}
+
+.m365-cp-prot-list {
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.m365-cp-prot-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #242424;
+}
+
+.m365-cp-prot-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.m365-cp-rec-inner {
+  margin-top: 12px;
+  border: 1px solid #ededed;
+  border-radius: 6px;
+  padding: 16px;
+  background-color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+}
+
+.m365-cp-stacked-bar {
+  display: flex;
+  height: 10px;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #ececec;
+  margin: 8px 0;
+}
+
+/* ==================== USAGE TAB STYLES ==================== */
+.m365-cp-usage-top {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.m365-cp-breakdown-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.m365-cp-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #424242;
+}
+
+.m365-cp-breakdown-row strong {
+  color: #242424;
+  font-weight: 600;
+}
+
+.m365-cp-usage-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.m365-cp-kpi-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin: 8px 0 12px 0;
+}
+
+.m365-cp-kpi-mini-label {
+  font-size: 12px;
+  color: #616161;
+}
+
+.m365-cp-kpi-mini-val {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  color: #242424;
+}
+
+.m365-cp-nodata-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 16px;
+  background-color: #fafafa;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.m365-cp-nodata-box img {
+  width: 104px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+/* ==================== COMMAND BAR & TABLES (Connectors / Prompts / Settings / Cost) ==================== */
+.m365-cp-cmdbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0 10px 0;
+  border-bottom: 1px solid #edebe9;
+  flex-wrap: wrap;
+}
+
+.m365-cp-cmd-left,
+.m365-cp-cmd-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.m365-cp-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #242424;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.m365-cp-cmd-btn:hover:not(:disabled) {
+  background-color: #f5f5f5;
+}
+
+.m365-cp-cmd-btn:disabled {
+  color: #bdbdbd;
+  cursor: default;
+}
+
+.m365-cp-cmd-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #0f6cbd;
+}
+
+.m365-cp-cmd-btn:disabled .m365-cp-cmd-icon {
+  color: #bdbdbd;
+}
+
+.m365-cp-search-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 240px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+.m365-cp-search-wrap:focus-within {
+  border-color: #0f6cbd;
+  box-shadow: inset 0 -1px 0 0 #0f6cbd;
+}
+
+.m365-cp-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font-size: 13px;
+  font-family: inherit;
+  color: #242424;
+  background: transparent;
+}
+
+.m365-cp-filters-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+
+.m365-cp-filter-chip {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 10000px;
+  border: 1px solid #c7c7c7;
+  background-color: #ffffff;
+  color: #242424;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.m365-cp-filter-chip:hover,
+.m365-cp-filter-chip.is-active {
+  border-color: #0f6cbd;
+  background-color: #ebf3fc;
+  color: #0f6cbd;
+}
+
+.m365-cp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.m365-cp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.m365-cp-table thead th {
+  height: 40px;
+  padding: 0 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #424242;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+}
+
+.m365-cp-table tbody tr {
+  border-bottom: 1px solid #edebe9;
+  transition: background-color 0.08s ease;
+}
+
+.m365-cp-table tbody tr:hover {
+  background-color: #f7f7f7;
+}
+
+.m365-cp-table tbody td {
+  padding: 12px 10px;
+  font-size: 13px;
+  color: #242424;
+  vertical-align: middle;
+}
+
+.m365-cp-state-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #242424;
+}
+
+.m365-cp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.m365-cp-dot--green {
+  background-color: #107c10;
+}
+
+.m365-cp-dot--red {
+  background-color: #c42b1c;
+}
+
+.m365-cp-dot--amber {
+  background-color: #d83b01;
+}
+
+/* ==================== CONNECTORS GALLERY LAYOUT ==================== */
+.m365-cp-gallery-shell {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.m365-cp-gallery-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.m365-cp-gallery-nav-btn {
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0 4px 4px 0;
+  background: transparent;
+  color: #424242;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m365-cp-gallery-nav-btn:hover {
+  background-color: #f5f5f5;
+  color: #242424;
+}
+
+.m365-cp-gallery-nav-btn.is-active {
+  border-left-color: #0f6cbd;
+  background-color: #f3f6fb;
+  color: #0f6cbd;
+  font-weight: 600;
+}
+
+.m365-cp-gallery-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 32px;
+  border-radius: 10px;
+  background: linear-gradient(125deg, #f0f3fc 0%, #e4eafb 55%, #ede6fb 100%);
+  margin-bottom: 26px;
+}
+
+.m365-cp-gallery-hero h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  color: #242424;
+  max-width: 340px;
+}
+
+.m365-cp-gallery-hero p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: #424242;
+  max-width: 360px;
+}
+
+.m365-cp-gallery-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.m365-cp-gallery-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.m365-cp-gallery-card:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border-color: #d1d1d1;
+}
+
+.m365-cp-gallery-card-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.m365-cp-gallery-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background-color: #f5f5f5;
+  border: 1px solid #ebebeb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f6cbd;
+  overflow: hidden;
+}
+
+.m365-cp-gallery-logo img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* ==================== SETTINGS OPTIMIZE CARDS & KPI FILTERS ==================== */
+.m365-cp-opt-card {
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  background-color: #ffffff;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m365-cp-opt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #616161;
+}
+
+.m365-cp-opt-pct {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background-color: #e6e6e6;
+  overflow: hidden;
+}
+
+.m365-cp-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  background-color: #0f6cbd;
+}
+
+.m365-cp-progress-fill--done {
+  background-color: #107c10;
+}
+
+.m365-cp-kpi-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 14px 0;
+}
+
+.m365-cp-kpi-tile {
+  min-width: 112px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.m365-cp-kpi-tile:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-cp-kpi-tile.is-active {
+  border-color: #0f6cbd;
+  background-color: #f5f9ff;
+}
+
+.m365-cp-kpi-tile-lbl {
+  display: block;
+  font-size: 12px;
+  color: #616161;
+}
+
+.m365-cp-kpi-tile-num {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: #242424;
+  margin-top: 2px;
+}
+
+.m365-cp-group-row {
+  background-color: #fafafa;
+  cursor: pointer;
+}
+
+.m365-cp-group-row td {
+  font-weight: 600;
+  padding: 11px 10px !important;
+}
+
+.m365-cp-applies-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.m365-cp-applies-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+  border: 1px solid #e6e6e6;
+  font-size: 12px;
+  color: #242424;
+}
+
+/* ==================== COST MANAGEMENT HERO & FEATURE CARDS ==================== */
+.m365-cp-cost-hero {
+  text-align: center;
+  padding: 26px 16px 32px 16px;
+}
+
+.m365-cp-cost-hero h2 {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-cost-card {
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  background-color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.15s ease;
+}
+
+.m365-cp-cost-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.m365-cp-cost-art {
+  height: 152px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.m365-cp-cost-card-body {
+  padding: 16px 18px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.m365-cp-cost-card-body h3 {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-cost-card-body p {
+  margin: 0 0 14px 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: #424242;
+  flex: 1;
+}
+
+/* ==================== EMPTY STATE (Prompts / Billing Policies) ==================== */
+.m365-cp-empty-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 72px 24px 64px 24px;
+}
+
+.m365-cp-empty-center img {
+  width: 120px;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.m365-cp-empty-center h4 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-empty-center p {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: #616161;
+  max-width: 440px;
+}
+
+/* ==================== SLIDE-OVER DRAWERS ==================== */
+.m365-cp-drawer-backdrop {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.32);
+  z-index: 1050;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.m365-cp-drawer {
+  width: 520px;
+  max-width: 96vw;
+  height: 100%;
+  background-color: #ffffff;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.m365-cp-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 12px 28px;
+}
+
+.m365-cp-drawer-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-drawer-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #424242;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.m365-cp-drawer-close:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-cp-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 28px 28px 28px;
+}
+
+.m365-cp-drawer-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-top: 1px solid #edebe9;
+}
+
+.m365-cp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.m365-cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.m365-cp-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-cp-field input,
+.m365-cp-field textarea,
+.m365-cp-field select {
+  width: 100%;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #242424;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.m365-cp-field input:focus,
+.m365-cp-field textarea:focus,
+.m365-cp-field select:focus {
+  border-color: #0f6cbd;
+  box-shadow: inset 0 -1px 0 0 #0f6cbd;
+}
+
+.m365-cp-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.m365-cp-radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.m365-cp-radio-option.is-selected {
+  border-color: #0f6cbd;
+  background-color: #f5f9ff;
+}
+
+.m365-cp-radio-option input {
+  margin-top: 3px;
+  accent-color: #0f6cbd;
+}
+
+.m365-cp-radio-title {
+  display: block;
+  font-weight: 600;
+  color: #242424;
+  margin-bottom: 2px;
+}
+
+.m365-cp-radio-desc {
+  display: block;
+  font-size: 13px;
+  color: #616161;
+}
+
+/* Docked bottom-right blue Help & support + Give Feedback buttons */
+.m365-cp-dock-buttons {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.m365-cp-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: none;
+  background-color: #0f6cbd;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+.m365-cp-dock-btn:hover {
+  background-color: #115ea3;
+}
+
+@media (max-width: 1120px) {
+  .m365-cp-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .m365-cp-sec-split,
+  .m365-cp-usage-top,
+  .m365-cp-rec-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .m365-cp-page {
+    padding: 16px 20px 80px 20px;
+  }
+
+  .m365-cp-grid-2,
+  .m365-cp-grid-3,
+  .m365-cp-grid-4,
+  .m365-cp-usage-card-grid,
+  .m365-cp-gallery-shell,
+  .m365-cp-gallery-cards {
+    grid-template-columns: 1fr;
+  }
+}

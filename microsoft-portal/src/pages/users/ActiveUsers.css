@@ -1,0 +1,1094 @@
+/* ==========================================================================
+   Microsoft 365 Admin Center — Cloned Live Active Users Page (Fluent UI v9)
+   ========================================================================== */
+
+.page-content:has(.m365-au-page) {
+  padding: 0;
+  background-color: #ffffff;
+}
+
+.m365-au-page {
+  min-height: 100%;
+  background-color: #ffffff;
+  color: #242424;
+  padding: 18px 64px 72px 48px;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Floating top-right Copilot button */
+.m365-au-copilot-float {
+  position: fixed;
+  top: 58px;
+  right: 12px;
+  z-index: 60;
+}
+
+.m365-au-copilot-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: none;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.m365-au-copilot-btn:hover {
+  background-color: #f5f5f5;
+}
+
+/* --------------------------------------------------------------------------
+   Breadcrumb & Page Title
+   -------------------------------------------------------------------------- */
+.m365-au-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #5c5c5c;
+  margin-bottom: 6px;
+}
+
+.m365-au-crumb-link {
+  color: #5c5c5c;
+  text-decoration: none;
+}
+
+.m365-au-crumb-link:hover {
+  color: #242424;
+  text-decoration: underline;
+}
+
+.m365-au-crumb-sep {
+  display: inline-flex;
+  align-items: center;
+  color: #616161;
+}
+
+.m365-au-crumb-current {
+  color: #242424;
+}
+
+.m365-au-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #242424;
+  margin: 6px 0 38px 0;
+}
+
+/* --------------------------------------------------------------------------
+   Command Bar
+   -------------------------------------------------------------------------- */
+.m365-au-cmdbar {
+  min-height: 44px;
+  padding: 4px 0;
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.m365-au-cmd-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+  min-width: 0;
+}
+
+.m365-au-cmd-btn {
+  height: 36px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  color: #242424;
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.m365-au-cmd-btn:hover,
+.m365-au-cmd-btn.is-open {
+  background-color: #f5f5f5;
+}
+
+.m365-au-cmd-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #424242;
+}
+
+.m365-au-cmd-chev {
+  display: inline-flex;
+  align-items: center;
+  color: #616161;
+  margin-left: -2px;
+}
+
+.m365-au-cmd-icon-btn {
+  width: 36px;
+  height: 38px;
+  border-radius: 4px;
+  background: transparent;
+  color: #242424;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.m365-au-cmd-icon-btn:hover,
+.m365-au-cmd-icon-btn.is-open {
+  background-color: #f5f5f5;
+}
+
+/* Underlined Search Box */
+.m365-au-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 210px;
+  min-width: 150px;
+  flex-shrink: 1;
+  height: 32px;
+  border-bottom: 1px solid #8a8886;
+  padding: 0 4px;
+  background: transparent;
+  margin-left: auto;
+  transition: border-color 0.12s ease;
+}
+
+.m365-au-search:focus-within {
+  border-bottom: 2px solid #0f6cbd;
+}
+
+.m365-au-search-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #424242;
+  flex-shrink: 0;
+}
+
+.m365-au-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #242424;
+  font-family: inherit;
+}
+
+.m365-au-search input::placeholder {
+  color: #605e5c;
+}
+
+.m365-au-search-clear {
+  font-size: 16px;
+  color: #616161;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+}
+
+.m365-au-search-clear:hover {
+  background: #f0f0f0;
+  color: #242424;
+}
+
+/* --------------------------------------------------------------------------
+   Filter Set & Rounded Filter Pill Chips
+   -------------------------------------------------------------------------- */
+.m365-au-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0 14px 0;
+}
+
+.m365-au-filter-label {
+  font-size: 14px;
+  color: #5c5c5c;
+  font-weight: 400;
+}
+
+.m365-au-filterset-btn {
+  height: 34px;
+  padding: 0 6px;
+  margin-right: 4px;
+  border-radius: 4px;
+  background: transparent;
+  color: #242424;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.m365-au-filterset-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-au-pill {
+  border-radius: 12px;
+  background-color: #f0f0f0;
+  color: #242424;
+  border: none;
+  padding: 0 12px;
+  min-height: 26px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.m365-au-pill:hover {
+  background-color: #e0e0e0;
+}
+
+.m365-au-pill.is-active {
+  background-color: #ebf3fc;
+  color: #0f6cbd;
+  font-weight: 600;
+}
+
+.m365-au-clear-filters {
+  font-size: 13px;
+  color: #0f6cbd;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+.m365-au-clear-filters:hover {
+  text-decoration: underline;
+}
+
+/* Shared Dropdowns */
+.m365-au-menu-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.m365-au-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 210px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.1);
+  padding: 4px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.m365-au-dropdown--right {
+  left: auto;
+  right: 0;
+}
+
+.m365-au-dropdown--row {
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 216px;
+  z-index: 150;
+}
+
+.m365-au-dropdown-item {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: transparent;
+  color: #242424;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.m365-au-dropdown-item:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-au-dropdown-item.is-selected {
+  background-color: #ebf3fc;
+  color: #0f6cbd;
+  font-weight: 600;
+}
+
+.m365-au-dropdown-item--between {
+  justify-content: space-between;
+}
+
+.m365-au-menu-plus {
+  font-size: 16px;
+  font-weight: 400;
+  color: #424242;
+}
+
+.m365-au-dd-icon {
+  width: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #424242;
+}
+
+/* Toast */
+.m365-au-toast {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  font-size: 13px;
+  color: #242424;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m365-au-toast button {
+  font-size: 18px;
+  color: #616161;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Users DetailsList Table
+   -------------------------------------------------------------------------- */
+.m365-au-table-wrap {
+  width: 100%;
+  overflow-x: visible;
+}
+
+.m365-au-loading,
+.m365-au-empty {
+  padding: 36px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #5c5c5c;
+}
+
+.m365-au-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+}
+
+.m365-au-table thead th {
+  height: 42px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #242424;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ebebeb;
+  vertical-align: middle;
+}
+
+.m365-au-col-check {
+  width: 42px;
+  padding-left: 8px !important;
+}
+
+.m365-au-col-name {
+  width: 30%;
+}
+
+.m365-au-col-username {
+  width: 29%;
+}
+
+.m365-au-col-licenses {
+  width: auto;
+}
+
+.m365-au-col-extra {
+  width: 14%;
+}
+
+.m365-au-col-choose {
+  width: 128px;
+  text-align: right;
+  padding-right: 4px !important;
+  white-space: nowrap;
+}
+
+.m365-au-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #242424;
+  background: transparent;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.m365-au-sort-btn:hover {
+  color: #0f6cbd;
+}
+
+.m365-au-sort-arrow {
+  font-size: 12px;
+  color: #616161;
+}
+
+.m365-au-choose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #242424;
+  padding: 6px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.m365-au-choose-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-au-cols-menu {
+  min-width: 185px;
+  padding: 8px 10px;
+}
+
+.m365-au-cols-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5c5c5c;
+  margin-bottom: 8px;
+}
+
+.m365-au-col-check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 2px;
+  font-size: 13px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-au-col-check-label input {
+  width: 15px;
+  height: 15px;
+  accent-color: #0f6cbd;
+}
+
+/* Custom Fluent Checkbox */
+.m365-au-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  border: 1px solid #8a8886;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+
+.m365-au-checkbox:hover {
+  border-color: #242424;
+}
+
+.m365-au-checkbox.is-checked {
+  background-color: #0f6cbd;
+  border-color: #0f6cbd;
+}
+
+/* Data Rows */
+.m365-au-row {
+  background-color: #ffffff;
+  border-bottom: 1px solid #edebe9;
+  transition: background-color 0.08s ease;
+}
+
+.m365-au-row:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-au-row.is-selected {
+  background-color: #ededed;
+}
+
+.m365-au-row td {
+  padding: 11px 8px;
+  vertical-align: middle;
+}
+
+.m365-au-name-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.m365-au-name-btn {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #242424;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m365-au-name-btn:hover {
+  text-decoration: underline;
+}
+
+.m365-au-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.m365-au-row-key-btn {
+  width: 0;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 4px;
+  color: #424242;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: width 0.1s ease, opacity 0.1s ease, background-color 0.1s ease;
+}
+
+.m365-au-row:hover .m365-au-row-key-btn,
+.m365-au-row.is-selected .m365-au-row-key-btn,
+.m365-au-row-key-btn:focus {
+  width: 26px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.m365-au-row-key-btn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #0f6cbd;
+}
+
+.m365-au-row-dots-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  color: #616161;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.m365-au-row-dots-btn:hover,
+.m365-au-row-dots-btn.is-open {
+  background-color: rgba(0, 0, 0, 0.07);
+  color: #242424;
+}
+
+.m365-au-cell-muted {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #5c5c5c;
+  overflow-wrap: anywhere;
+}
+
+.m365-au-cell-licenses {
+  padding-right: 16px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Right-Hand Slide-Over User Details Drawer
+   -------------------------------------------------------------------------- */
+.m365-au-drawer-backdrop {
+  position: fixed;
+  inset: 48px 0 0 0;
+  background-color: rgba(255, 255, 255, 0.45);
+  z-index: 1200;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.m365-au-drawer {
+  width: 660px;
+  max-width: 94vw;
+  height: 100%;
+  background-color: #ffffff;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.16), -1px 0 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  animation: auDrawerIn 0.16s ease-out;
+}
+
+.m365-au-drawer--narrow {
+  width: 480px;
+}
+
+@keyframes auDrawerIn {
+  from { transform: translateX(24px); opacity: 0.7; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.m365-au-drawer-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 12px 16px 4px 16px;
+}
+
+.m365-au-drawer-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  color: #424242;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.m365-au-drawer-icon-btn:hover {
+  background-color: #f5f5f5;
+  color: #242424;
+}
+
+.m365-au-drawer-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 2px 32px 16px 32px;
+}
+
+.m365-au-drawer-avatar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.m365-au-drawer-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #0f6cbd;
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+
+.m365-au-change-photo {
+  font-size: 12px !important;
+  margin-top: 6px;
+}
+
+.m365-au-drawer-title-col {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.m365-au-drawer-name {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.m365-au-drawer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.m365-au-drawer-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  margin-left: -8px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #242424;
+  background: transparent;
+  cursor: pointer;
+}
+
+.m365-au-drawer-action-btn:hover {
+  background-color: #f5f5f5;
+}
+
+/* Pivot Tabs */
+.m365-au-pivot {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 32px;
+  border-bottom: 1px solid #e0e0e0;
+  overflow-x: auto;
+}
+
+.m365-au-pivot-btn {
+  position: relative;
+  padding: 10px 2px;
+  font-size: 14px;
+  color: #424242;
+  background: transparent;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.m365-au-pivot-btn:hover {
+  color: #242424;
+}
+
+.m365-au-pivot-btn.is-active {
+  color: #242424;
+  font-weight: 600;
+}
+
+.m365-au-pivot-btn.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: #0f6cbd;
+}
+
+/* Drawer Body */
+.m365-au-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 32px 36px 32px;
+}
+
+.m365-au-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+}
+
+.m365-au-info-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.m365-au-info-label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-au-info-label--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m365-au-muted-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #616161;
+}
+
+.m365-au-info-val {
+  font-size: 13px;
+  line-height: 19px;
+  color: #383838;
+  overflow-wrap: anywhere;
+}
+
+.m365-au-blue-link {
+  font-size: 13px;
+  line-height: 19px;
+  color: #0f6cbd;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m365-au-blue-link:hover {
+  color: #115ea3;
+  text-decoration: underline;
+}
+
+.m365-au-drawer-divider {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 24px 0;
+}
+
+.m365-au-drawer-section-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 16px 0;
+}
+
+/* License checkboxes inside drawer */
+.m365-au-license-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m365-au-license-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-au-license-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0f6cbd;
+}
+
+/* Forms inside Add User / Reset Password Drawers */
+.m365-au-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.m365-au-form-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.m365-au-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-au-field input,
+.m365-au-field select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #242424;
+  background: #ffffff;
+  outline: none;
+}
+
+.m365-au-field input:focus,
+.m365-au-field select:focus {
+  border-color: #0f6cbd;
+  box-shadow: 0 0 0 1px #0f6cbd;
+}
+
+.m365-au-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.m365-au-btn-primary {
+  background-color: #0f6cbd;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0 14px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m365-au-btn-primary:hover {
+  background-color: #115ea3;
+}
+
+.m365-au-btn-secondary {
+  background-color: #ffffff;
+  color: #242424;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  padding: 0 14px;
+  min-height: 32px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.m365-au-btn-secondary:hover {
+  background-color: #f5f5f5;
+}
+
+/* --------------------------------------------------------------------------
+   Docked Bottom-Right Help & support / Give Feedback Pill
+   -------------------------------------------------------------------------- */
+.m365-au-dock-buttons {
+  position: fixed;
+  bottom: 20px;
+  right: 12px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.2));
+}
+
+.m365-au-dock-btn {
+  height: 48px;
+  width: 48px;
+  color: #ffffff;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0 14px;
+  gap: 10px;
+  transition: width 0.2s ease, background-color 0.15s ease;
+}
+
+.m365-au-dock-btn:hover {
+  width: 168px;
+}
+
+.m365-au-dock-btn--help {
+  background-color: #2886de;
+  border-radius: 16px 16px 0 0;
+}
+
+.m365-au-dock-btn--help:hover {
+  background-color: #1f74c4;
+  border-radius: 16px 16px 0 16px;
+}
+
+.m365-au-dock-btn--feedback {
+  background-color: #0f548c;
+  border-radius: 0 0 16px 16px;
+}
+
+.m365-au-dock-btn--feedback:hover {
+  background-color: #0c4472;
+  border-radius: 16px 0 16px 16px;
+}
+
+.m365-au-dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.m365-au-dock-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.m365-au-dock-btn:hover .m365-au-dock-label {
+  opacity: 1;
+}
+
+@media (max-width: 1120px) {
+  .m365-au-cmdbar {
+    flex-wrap: wrap;
+  }
+
+  .m365-au-cmd-left {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1024px) {
+  .m365-au-page {
+    padding: 16px 52px 64px 24px;
+  }
+
+  .m365-au-info-grid,
+  .m365-au-form-row2 {
+    grid-template-columns: 1fr;
+  }
+}

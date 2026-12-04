@@ -1,0 +1,660 @@
+/* Hide legacy per-page static dock buttons so the global SupportFeedbackDock is the single source */
+.m365-dock-buttons,
+.m365-au-dock-buttons,
+.m365-up-dock-buttons,
+.m365-ag-dock-buttons,
+.m365-cp-dock-buttons {
+  display: none !important;
+}
+
+/* Global Bottom-Right Docked Buttons (matching admin.cloud.microsoft) */
+.ms-sf-dock {
+  position: fixed;
+  right: 14px;
+  bottom: 18px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ms-sf-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, padding 0.16s ease;
+  overflow: hidden;
+}
+
+.ms-sf-dock-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28);
+  padding: 0 14px;
+}
+
+.ms-sf-dock-btn--support {
+  background-color: #03787c;
+}
+
+.ms-sf-dock-btn--support:hover {
+  background-color: #025e61;
+}
+
+.ms-sf-dock-btn--feedback {
+  background-color: #242424;
+}
+
+.ms-sf-dock-btn--feedback:hover {
+  background-color: #141414;
+}
+
+.ms-sf-dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ms-sf-dock-label {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.18s ease, opacity 0.14s ease;
+}
+
+.ms-sf-dock-btn:hover .ms-sf-dock-label,
+.ms-sf-dock-btn:focus-visible .ms-sf-dock-label {
+  max-width: 120px;
+  opacity: 1;
+}
+
+/* Slide-Over Panel */
+.ms-sf-backdrop {
+  position: fixed;
+  inset: 0;
+  top: 48px;
+  background: rgba(0, 0, 0, 0.22);
+  z-index: 1050;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ms-sf-panel {
+  width: 440px;
+  max-width: 100vw;
+  height: calc(100vh - 48px);
+  background: #ffffff;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #242424;
+  animation: msSfSlideIn 0.18s ease-out;
+}
+
+@keyframes msSfSlideIn {
+  from {
+    transform: translateX(36px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Panel Top Header & Tabs */
+.ms-sf-panel-head {
+  padding: 12px 16px 0;
+  border-bottom: 1px solid #edebe9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ms-sf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ms-sf-tab {
+  position: relative;
+  padding: 8px 2px 12px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 400;
+  color: #424242;
+  cursor: pointer;
+}
+
+.ms-sf-tab:hover {
+  color: #242424;
+}
+
+.ms-sf-tab.is-active {
+  font-weight: 600;
+  color: #242424;
+}
+
+.ms-sf-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: #0f6cbd;
+  border-radius: 2px;
+}
+
+.ms-sf-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  color: #424242;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.ms-sf-close-btn:hover {
+  background: #f3f2f1;
+}
+
+/* Support Assistant Toggle Bar */
+.ms-sf-toggle-bar {
+  padding: 10px 18px;
+  border-bottom: 1px solid #edebe9;
+  background: #faf9f8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.ms-sf-toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #242424;
+}
+
+.ms-sf-switch {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  border-radius: 12px;
+  background: #8a8886;
+  transition: background 0.15s ease;
+  display: inline-block;
+}
+
+.ms-sf-switch.is-on {
+  background: #0f6cbd;
+}
+
+.ms-sf-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.15s ease;
+}
+
+.ms-sf-switch.is-on .ms-sf-switch-knob {
+  transform: translateX(18px);
+}
+
+.ms-sf-panel-title-bar {
+  padding: 14px 18px 8px;
+}
+
+.ms-sf-panel-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #201f1e;
+}
+
+/* Chat Area */
+.ms-sf-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+}
+
+.ms-sf-chat-status {
+  font-size: 12px;
+  color: #605e5c;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.ms-sf-msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ms-sf-msg-row.is-user {
+  flex-direction: row-reverse;
+}
+
+.ms-sf-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #03787c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ms-sf-msg-row.is-user .ms-sf-avatar {
+  background: #0f6cbd;
+}
+
+.ms-sf-msg-col {
+  max-width: 82%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ms-sf-msg-meta {
+  font-size: 11px;
+  color: #605e5c;
+}
+
+.ms-sf-msg-row.is-user .ms-sf-msg-meta {
+  text-align: right;
+}
+
+.ms-sf-bubble {
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.48;
+  background: #f3f2f1;
+  color: #201f1e;
+  white-space: pre-wrap;
+}
+
+.ms-sf-msg-row.is-user .ms-sf-bubble {
+  background: #e8f3fc;
+  color: #201f1e;
+}
+
+.ms-sf-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ms-sf-quick-chip {
+  padding: 5px 10px;
+  border-radius: 14px;
+  border: 1px solid #0f6cbd;
+  background: #ffffff;
+  color: #0f6cbd;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms-sf-quick-chip:hover {
+  background: #eff6fc;
+}
+
+/* Connectivity + Composer */
+.ms-sf-conn-bar {
+  padding: 5px 18px;
+  font-size: 11px;
+  color: #107c10;
+  background: #faf9f8;
+  border-top: 1px solid #edebe9;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ms-sf-conn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #107c10;
+}
+
+.ms-sf-composer {
+  padding: 10px 16px;
+  border-top: 1px solid #edebe9;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ms-sf-composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ms-sf-textarea {
+  flex: 1;
+  min-height: 40px;
+  max-height: 110px;
+  padding: 8px 10px;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  font-size: 13px;
+  resize: none;
+  font-family: inherit;
+}
+
+.ms-sf-textarea:focus {
+  outline: none;
+  border-color: #0f6cbd;
+}
+
+.ms-sf-send-btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 4px;
+  border: none;
+  background: #0f6cbd;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms-sf-send-btn:hover {
+  background: #115ea3;
+}
+
+.ms-sf-send-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ms-sf-composer-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #605e5c;
+}
+
+.ms-sf-tool-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ms-sf-tool-btn {
+  background: none;
+  border: none;
+  color: #424242;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.ms-sf-tool-btn:hover {
+  background: #f3f2f1;
+  color: #0f6cbd;
+}
+
+.ms-sf-footer-links {
+  padding: 8px 18px 12px;
+  border-top: 1px solid #edebe9;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  background: #faf9f8;
+}
+
+.ms-sf-footer-links a {
+  color: #0f6cbd;
+  text-decoration: none;
+}
+
+.ms-sf-footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Classic Help & Service Request & Feedback Content */
+.ms-sf-scroll-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ms-sf-help-card {
+  padding: 12px 14px;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  background: #faf9f8;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.ms-sf-help-card:hover {
+  border-color: #0f6cbd;
+  background: #eff6fc;
+}
+
+.ms-sf-help-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f6cbd;
+  margin-bottom: 3px;
+}
+
+.ms-sf-help-card-desc {
+  font-size: 12px;
+  color: #605e5c;
+}
+
+.ms-sf-ticket-card {
+  padding: 12px 14px;
+  border: 1px solid #e1dfdd;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.ms-sf-ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ms-sf-ticket-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #201f1e;
+}
+
+.ms-sf-status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #e8f3fc;
+  color: #0f6cbd;
+}
+
+.ms-sf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ms-sf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.ms-sf-field input,
+.ms-sf-field select,
+.ms-sf-field textarea {
+  padding: 8px 10px;
+  border: 1px solid #8a8886;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: inherit;
+}
+
+.ms-sf-field input:focus,
+.ms-sf-field select:focus,
+.ms-sf-field textarea:focus {
+  outline: none;
+  border-color: #0f6cbd;
+}
+
+/* Feedback Categories & Stars */
+.ms-sf-fb-cats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.ms-sf-fb-cat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.ms-sf-fb-cat:hover {
+  background: #f5f5f5;
+}
+
+.ms-sf-fb-cat.is-selected {
+  border-color: #0f6cbd;
+  background: #eff6fc;
+  color: #0f6cbd;
+}
+
+.ms-sf-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ms-sf-star {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  border: 1px solid #d1d1d1;
+  background: #ffffff;
+  font-size: 18px;
+  color: #8a8886;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-sf-star.is-filled {
+  color: #ffb900;
+  border-color: #ffb900;
+  background: #fffdf5;
+}
+
+.ms-sf-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #323130;
+  cursor: pointer;
+}
+
+.ms-sf-success-box {
+  padding: 20px 16px;
+  border-radius: 6px;
+  background: #dff6dd;
+  border: 1px solid #bad80a;
+  color: #107c10;
+  text-align: center;
+}
+
+.ms-sf-btn-secondary {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 4px;
+  border: 1px solid #8a8886;
+  background: #ffffff;
+  color: #242424;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ms-sf-btn-secondary:hover {
+  background: #f3f2f1;
+}

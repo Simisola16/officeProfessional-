@@ -1,0 +1,655 @@
+/* ============================================================================
+   Microsoft 365 Admin Center — Teams & groups section
+   Active teams & groups, Policies, Deleted groups, Shared mailboxes
+   ============================================================================ */
+
+.m365-grp-page {
+  margin: -24px -28px;
+  min-height: calc(100vh - 48px);
+  background: #ffffff;
+  padding: 16px 48px 80px 48px;
+  color: #242424;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+}
+
+.m365-grp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #616161;
+  margin-bottom: 10px;
+}
+
+.m365-grp-breadcrumb a {
+  color: #115ea3;
+  text-decoration: none;
+}
+
+.m365-grp-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.m365-grp-header {
+  margin-bottom: 16px;
+}
+
+.m365-grp-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 8px 0;
+}
+
+.m365-grp-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: #424242;
+  margin: 0 0 6px 0;
+  max-width: 920px;
+}
+
+.m365-grp-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #115ea3;
+  text-decoration: none;
+}
+
+.m365-grp-ext-link:hover {
+  text-decoration: underline;
+}
+
+/* Quick-help links below Active teams and groups H1 */
+.m365-grp-quick-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.m365-grp-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  padding: 4px 2px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #115ea3;
+  cursor: pointer;
+}
+
+.m365-grp-quick-btn:hover {
+  text-decoration: underline;
+}
+
+/* Tabs + Shared Search Row */
+.m365-grp-pivot-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 10px;
+}
+
+.m365-grp-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m365-grp-tab {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-grp-tab:hover {
+  color: #242424;
+  background: #fafafa;
+}
+
+.m365-grp-tab.active {
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-grp-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2.5px;
+  background: #0f6cbd;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Command Bar */
+.m365-grp-cmdbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0 10px 0;
+  border-bottom: 1px solid #edebe9;
+  margin-bottom: 8px;
+}
+
+.m365-grp-cmd-left,
+.m365-grp-cmd-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.m365-grp-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-grp-cmd-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.m365-grp-cmd-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.m365-grp-cmd-btn svg {
+  color: #0f6cbd;
+}
+
+.m365-grp-cmd-btn.danger svg {
+  color: #c50f1f;
+}
+
+.m365-grp-count {
+  font-size: 12.5px;
+  color: #616161;
+  margin-right: 8px;
+}
+
+/* Filter Dropdown */
+.m365-grp-filter-wrap {
+  position: relative;
+}
+
+.m365-grp-filter-menu {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  width: 260px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  padding: 8px 0;
+  z-index: 60;
+}
+
+.m365-grp-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m365-grp-filter-item:hover {
+  background: #f5f5f5;
+}
+
+.m365-grp-filter-clear {
+  color: #115ea3;
+  font-weight: 600;
+  border-bottom: 1px solid #edebe9;
+  margin-bottom: 4px;
+}
+
+/* Search Input & Select */
+.m365-grp-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.m365-grp-search svg {
+  position: absolute;
+  left: 9px;
+  color: #616161;
+  pointer-events: none;
+}
+
+.m365-grp-search input {
+  height: 32px;
+  width: 240px;
+  padding: 0 10px 0 30px;
+  border: 1px solid #d1d1d1;
+  border-bottom-color: #616161;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  background: #ffffff;
+}
+
+.m365-grp-search input:focus {
+  outline: none;
+  border-color: #0f6cbd;
+  border-bottom-width: 2px;
+}
+
+.m365-grp-select {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  cursor: pointer;
+}
+
+/* Toast */
+.m365-grp-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #dff6dd;
+  border: 1px solid #9fd89f;
+  color: #107c10;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.m365-grp-toast button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Table */
+.m365-grp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.m365-grp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.m365-grp-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #424242;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.m365-grp-th-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m365-grp-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #edebe9;
+  vertical-align: middle;
+  color: #242424;
+}
+
+.m365-grp-table.compact td {
+  padding: 6px 12px;
+}
+
+.m365-grp-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.m365-grp-table tbody tr:hover {
+  background: #f5f5f5;
+}
+
+.m365-grp-table tbody tr.selected {
+  background: #ebf3fc;
+}
+
+.m365-grp-name-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m365-grp-name-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #242424;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m365-grp-name-link:hover {
+  color: #0f6cbd;
+  text-decoration: underline;
+}
+
+.m365-grp-muted {
+  color: #616161;
+  font-size: 13px;
+}
+
+.m365-grp-row-menu-wrap {
+  position: relative;
+}
+
+.m365-grp-more-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 0;
+  background: transparent;
+  color: #424242;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m365-grp-more-btn:hover {
+  background: #e8e8e8;
+}
+
+.m365-grp-row-dropdown {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  min-width: 190px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  padding: 4px 0;
+  z-index: 80;
+}
+
+.m365-grp-row-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m365-grp-row-dropdown button:hover {
+  background: #f5f5f5;
+}
+
+.m365-grp-row-dropdown button.danger {
+  color: #c50f1f;
+}
+
+/* Empty State */
+.m365-grp-empty {
+  text-align: center;
+  padding: 64px 24px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.m365-grp-empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 6px 0;
+}
+
+.m365-grp-empty-sub {
+  font-size: 13.5px;
+  color: #616161;
+  margin: 0;
+}
+
+/* Slide-over Drawer (strictly below 48px top header) */
+.m365-grp-drawer-backdrop {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: 1040;
+}
+
+.m365-grp-drawer {
+  position: fixed;
+  top: 48px;
+  right: 0;
+  width: 480px;
+  max-width: 100vw;
+  height: calc(100vh - 48px);
+  background: #ffffff;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.16);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+}
+
+.m365-grp-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px 24px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.m365-grp-drawer-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.m365-grp-drawer-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 20px;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-grp-drawer-close:hover {
+  background: #f5f5f5;
+}
+
+.m365-grp-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.m365-grp-drawer-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #edebe9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m365-grp-btn-primary {
+  height: 32px;
+  padding: 0 14px;
+  background: #0f6cbd;
+  border: 1px solid #0f6cbd;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m365-grp-btn-primary:hover {
+  background: #115ea3;
+  border-color: #115ea3;
+}
+
+.m365-grp-btn-secondary {
+  height: 32px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  color: #242424;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m365-grp-btn-secondary:hover {
+  background: #f5f5f5;
+}
+
+.m365-grp-btn-danger {
+  height: 32px;
+  padding: 0 14px;
+  background: #c50f1f;
+  border: 1px solid #c50f1f;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m365-grp-btn-danger:hover {
+  background: #a40c1a;
+}
+
+.m365-grp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m365-grp-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-grp-field input,
+.m365-grp-field select,
+.m365-grp-field textarea {
+  padding: 7px 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #242424;
+}
+
+.m365-grp-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background: #fafafa;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.m365-grp-meta-label {
+  font-size: 12px;
+  color: #616161;
+  margin-bottom: 2px;
+}
+
+.m365-grp-meta-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #242424;
+  word-break: break-word;
+}
+
+@media (max-width: 960px) {
+  .m365-grp-page {
+    padding: 16px 20px 64px 20px;
+  }
+}

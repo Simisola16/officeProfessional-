@@ -1,0 +1,291 @@
+.cs-container {
+  padding: 24px;
+  background: var(--ms-white);
+  min-height: 100%;
+  max-width: 800px;
+}
+
+.cs-breadcrumb {
+  font-size: 13px;
+  color: var(--ms-gray-600);
+  margin-bottom: 24px;
+}
+.cs-breadcrumb span {
+  color: var(--ms-gray-800);
+}
+
+.cs-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ms-gray-900);
+  margin-bottom: 8px;
+}
+
+.cs-subtitle {
+  font-size: 14px;
+  color: var(--ms-gray-800);
+  margin-bottom: 32px;
+}
+
+.cs-card {
+  border: 1px solid var(--ms-gray-300);
+  border-radius: 2px;
+  padding: 24px;
+  background: var(--ms-white);
+  box-shadow: 0 1.6px 3.6px 0 rgba(0,0,0,0.132), 0 0.3px 0.9px 0 rgba(0,0,0,0.108);
+}
+
+.cs-form-group {
+  margin-bottom: 20px;
+}
+
+.cs-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ms-gray-900);
+  margin-bottom: 8px;
+}
+.cs-label span {
+  color: #a4262c; /* MS Red for required */
+  margin-left: 4px;
+}
+
+.cs-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--ms-gray-400);
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ms-gray-900);
+}
+.cs-input:focus {
+  outline: none;
+  border-color: var(--ms-blue);
+}
+
+.cs-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--ms-gray-400);
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ms-gray-900);
+  resize: vertical;
+  min-height: 120px;
+}
+.cs-textarea:focus {
+  outline: none;
+  border-color: var(--ms-blue);
+}
+
+.cs-select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--ms-gray-400);
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ms-gray-900);
+  background: var(--ms-white);
+}
+
+.cs-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.cs-btn-submit {
+  background: var(--ms-blue);
+  color: white;
+  border: none;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.cs-btn-submit:hover {
+  background: #005a9e;
+}
+
+.cs-btn-cancel {
+  background: var(--ms-white);
+  color: var(--ms-gray-900);
+  border: 1px solid var(--ms-gray-400);
+  padding: 8px 24px;
+  font-size: 14px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.cs-btn-cancel:hover {
+  background: var(--ms-gray-100);
+}
+
+.cs-success-msg {
+  background: #dff6dd;
+  border-left: 4px solid #107c10;
+  padding: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #107c10;
+  font-weight: 600;
+}
+
+.cs-ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-ticket-card {
+  background: white;
+  border: 1px solid var(--ms-gray-300);
+  padding: 16px;
+  border-radius: 2px;
+  transition: box-shadow 0.2s;
+}
+
+.cs-ticket-card:hover {
+  box-shadow: 0 1.6px 3.6px rgba(0,0,0,0.1);
+}
+
+.cs-ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.cs-ticket-title {
+  font-weight: 600;
+  color: var(--ms-gray-900);
+  font-size: 15px;
+}
+
+.cs-status-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-open { background: #fde7e9; color: #a4262c; }
+.status-in-progress { background: #fff4ce; color: #856404; }
+.status-closed { background: #dff6dd; color: #107c10; }
+
+.cs-ticket-info {
+  font-size: 12px;
+  color: var(--ms-gray-600);
+  margin-bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.cs-ticket-desc {
+  font-size: 14px;
+  color: var(--ms-gray-800);
+  line-height: 1.4;
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+
+.cs-ticket-replies {
+  background: var(--ms-gray-100);
+  padding: 12px;
+  border-radius: 2px;
+  font-size: 13px;
+}
+
+.cs-replies-count {
+  font-weight: 600;
+  color: var(--ms-gray-700);
+  margin-bottom: 6px;
+}
+
+.cs-latest-reply {
+  color: var(--ms-gray-900);
+}
+
+.cs-replies-header {
+  font-weight: 600;
+  color: var(--ms-gray-700);
+  margin-bottom: 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cs-reply-item {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ms-gray-200);
+}
+
+.cs-reply-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.cs-reply-meta {
+  font-size: 12px;
+  color: var(--ms-gray-600);
+  margin-bottom: 4px;
+}
+
+.cs-reply-text {
+  font-size: 14px;
+  color: var(--ms-gray-900);
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+.cs-reply-item.support {
+  border-left: 3px solid var(--ms-blue);
+  padding-left: 12px;
+}
+
+.cs-user-reply-form {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-user-reply-form .cs-reply-input {
+  width: 100%;
+  min-height: 80px;
+  padding: 8px 12px;
+  border: 1px solid var(--ms-gray-300);
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.cs-user-reply-form .cs-reply-input:focus {
+  outline: none;
+  border-color: var(--ms-blue);
+}
+
+.cs-reply-send-btn {
+  align-self: flex-end;
+  background: var(--ms-blue);
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.cs-reply-send-btn:hover {
+  background: var(--ms-blue-dark);
+}

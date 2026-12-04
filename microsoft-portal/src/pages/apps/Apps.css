@@ -1,0 +1,951 @@
+/* ============================================================================
+   Microsoft 365 Admin Center — Apps > Overview & Settings > Integrated apps
+   Fluent UI v9 styling matching live admin.cloud.microsoft
+   ============================================================================ */
+
+/* ---------- 1. APPS > OVERVIEW (#/apps/overview) ---------- */
+.m365-apps-overview-page {
+  margin: -24px -28px;
+  min-height: calc(100vh - 48px);
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(120% 120% at 0% 0%, rgba(247, 201, 168, 0.5) 0%, rgba(246, 205, 229, 0.25) 40%, transparent 75%),
+    radial-gradient(120% 120% at 100% 0%, rgba(148, 181, 255, 0.45) 0%, rgba(200, 190, 240, 0.2) 40%, transparent 75%);
+  background-size: 100% 360px;
+  background-repeat: no-repeat;
+  padding: 56px 48px 96px 48px;
+  color: #242424;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+}
+
+.m365-apps-overview-container {
+  max-width: 1001px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Block */
+.m365-apps-hero {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.m365-apps-eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #424242;
+  margin-bottom: 8px;
+}
+
+.m365-apps-hero-title {
+  font-size: 40px;
+  line-height: 46px;
+  font-weight: 600;
+  color: #242424;
+  margin: 8px 0 20px 0;
+  letter-spacing: -0.015em;
+}
+
+.m365-apps-hero-subtitle {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  color: #424242;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.m365-apps-inline-link {
+  color: #115ea3;
+  text-decoration: none;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m365-apps-inline-link:hover {
+  color: #0f548c;
+  text-decoration: underline;
+}
+
+/* Section Headings */
+.m365-apps-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.m365-apps-section--surfaces {
+  margin-top: 80px;
+}
+
+.m365-apps-section-title {
+  font-size: 24px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #242424;
+  text-align: center;
+  margin: 16px 0 8px 0;
+}
+
+.m365-apps-section-subtitle {
+  font-size: 14px;
+  line-height: 22px;
+  color: #424242;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 0 28px 0;
+}
+
+/* Exclusive 3-item Fluent 2 Accordion */
+.m365-apps-accordion {
+  width: 100%;
+  border-top: 1px solid #e0e0e0;
+  margin-bottom: 24px;
+}
+
+.m365-apps-accordion-item {
+  border-bottom: 1px solid #e0e0e0;
+  background: transparent;
+}
+
+.m365-apps-accordion-trigger {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 12px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+  color: #242424;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.m365-apps-accordion-trigger:hover:not(:disabled) {
+  background-color: #f5f5f5;
+}
+
+.m365-apps-accordion-trigger:disabled {
+  cursor: default;
+  color: #242424;
+  opacity: 1;
+}
+
+.m365-apps-accordion-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #424242;
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+.m365-apps-accordion-chevron.open {
+  transform: rotate(180deg);
+}
+
+.m365-apps-accordion-panel {
+  padding: 0 12px 18px 12px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #424242;
+}
+
+.m365-apps-accordion-panel p {
+  margin: 0;
+}
+
+.m365-apps-accordion-panel .m365-apps-inline-link {
+  font-size: 16px;
+  line-height: 24px;
+  margin-left: 4px;
+}
+
+/* 2x2 Creation Surface Grid */
+.m365-apps-surfaces-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.m365-apps-surface-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 0 2px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.m365-apps-surface-card:hover {
+  border-color: #c7c7c7;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07), 0 0 2px rgba(0, 0, 0, 0.06);
+}
+
+.m365-apps-surface-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m365-apps-surface-title {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+  text-align: left;
+}
+
+.m365-apps-surface-desc {
+  font-size: 14px;
+  line-height: 20px;
+  color: #424242;
+  margin: 0;
+}
+
+/* Fluent 2 Outlined Secondary Link Button */
+.m365-apps-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 6px;
+  height: 32px;
+  min-width: 96px;
+  padding: 5px 12px;
+  background-color: transparent;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #242424;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.m365-apps-outline-btn:hover {
+  background-color: #f5f5f5;
+  border-color: #bdbdbd;
+  color: #242424;
+  text-decoration: none;
+}
+
+/* Permission Notice */
+.m365-apps-permission-notice {
+  font-size: 14px;
+  line-height: 20px;
+  color: #616161;
+  text-align: center;
+  margin: 4px 0 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- 2. SETTINGS > INTEGRATED APPS (/settings/apps) ---------- */
+.m365-ia-page {
+  margin: -24px -28px;
+  min-height: calc(100vh - 48px);
+  background: #ffffff;
+  padding: 16px 48px 80px 48px;
+  color: #242424;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+}
+
+.m365-ia-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #616161;
+  margin-bottom: 12px;
+}
+
+.m365-ia-breadcrumb a {
+  color: #115ea3;
+  text-decoration: none;
+}
+
+.m365-ia-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.m365-ia-header {
+  margin-bottom: 16px;
+}
+
+.m365-ia-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 8px 0;
+}
+
+.m365-ia-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: #424242;
+  margin: 0 0 4px 0;
+  max-width: 900px;
+}
+
+/* Top Agents Info Banner */
+.m365-ia-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #f0f6ff;
+  border: 1px solid #cfe4fa;
+  border-radius: 4px;
+  padding: 10px 16px;
+  margin: 16px 0 20px 0;
+}
+
+.m365-ia-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #242424;
+}
+
+.m365-ia-banner-icon {
+  color: #0f6cbd;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.m365-ia-banner-btn {
+  height: 30px;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.m365-ia-banner-btn:hover {
+  background: #f5f5f5;
+  border-color: #bdbdbd;
+}
+
+/* Tabs */
+.m365-ia-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 16px;
+}
+
+.m365-ia-tab {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-ia-tab:hover {
+  color: #242424;
+  background: #fafafa;
+}
+
+.m365-ia-tab.active {
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-ia-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2.5px;
+  background: #0f6cbd;
+  border-radius: 2px 2px 0 0;
+}
+
+.m365-ia-tab-intro {
+  font-size: 13px;
+  line-height: 20px;
+  color: #424242;
+  margin: 0 0 14px 0;
+}
+
+.m365-ia-tab-intro p {
+  margin: 0 0 6px 0;
+}
+
+/* Popular Apps Collapsible Carousel */
+.m365-ia-popular {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fafafa;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.m365-ia-popular-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m365-ia-popular-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #242424;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.m365-ia-popular-carousel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.m365-ia-carousel-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #d1d1d1;
+  background: #ffffff;
+  color: #242424;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.m365-ia-carousel-arrow:hover:not(:disabled) {
+  background: #f0f0f0;
+}
+
+.m365-ia-carousel-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.m365-ia-popular-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  flex: 1;
+}
+
+.m365-ia-pop-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m365-ia-pop-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.m365-ia-pop-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m365-ia-pop-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 2px 0;
+}
+
+.m365-ia-pop-hosts {
+  font-size: 11px;
+  color: #616161;
+}
+
+.m365-ia-pop-desc {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: #424242;
+  margin: 0;
+}
+
+.m365-ia-pop-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m365-ia-btn-primary {
+  height: 30px;
+  padding: 0 12px;
+  background: #0f6cbd;
+  border: 1px solid #0f6cbd;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m365-ia-btn-primary:hover {
+  background: #115ea3;
+  border-color: #115ea3;
+}
+
+.m365-ia-btn-secondary {
+  height: 30px;
+  padding: 0 12px;
+  background: #ffffff;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  color: #242424;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m365-ia-btn-secondary:hover {
+  background: #f5f5f5;
+}
+
+/* Command Bar */
+.m365-ia-cmdbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0 10px 0;
+  border-bottom: 1px solid #edebe9;
+  margin-bottom: 10px;
+}
+
+.m365-ia-cmd-left,
+.m365-ia-cmd-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.m365-ia-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-ia-cmd-btn:hover {
+  background: #f5f5f5;
+}
+
+.m365-ia-cmd-btn svg {
+  color: #0f6cbd;
+}
+
+.m365-ia-select {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-ia-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.m365-ia-search svg {
+  position: absolute;
+  left: 9px;
+  color: #616161;
+  pointer-events: none;
+}
+
+.m365-ia-search input {
+  height: 32px;
+  width: 220px;
+  padding: 0 10px 0 30px;
+  border: 1px solid #d1d1d1;
+  border-bottom-color: #616161;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  background: #ffffff;
+}
+
+.m365-ia-search input:focus {
+  outline: none;
+  border-color: #0f6cbd;
+  border-bottom-width: 2px;
+}
+
+.m365-ia-status-line {
+  font-size: 12.5px;
+  color: #616161;
+  margin-bottom: 10px;
+}
+
+/* Toast Notification */
+.m365-ia-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #dff6dd;
+  border: 1px solid #9fd89f;
+  color: #107c10;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.m365-ia-toast button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Table */
+.m365-ia-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.m365-ia-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.m365-ia-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #424242;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.m365-ia-th-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m365-ia-table td {
+  padding: 12px;
+  border-bottom: 1px solid #edebe9;
+  vertical-align: middle;
+  color: #242424;
+}
+
+.m365-ia-table.compact td {
+  padding: 7px 12px;
+}
+
+.m365-ia-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.m365-ia-table tbody tr:hover {
+  background: #f5f5f5;
+}
+
+.m365-ia-app-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.m365-ia-app-name {
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-ia-app-desc {
+  font-size: 12px;
+  color: #616161;
+  line-height: 16px;
+}
+
+.m365-ia-status-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #107c10;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.m365-ia-status-blocked {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c50f1f;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.m365-ia-row-action {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #0f6cbd;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.m365-ia-row-action:hover {
+  background: #ebf3fc;
+}
+
+/* Empty State */
+.m365-ia-empty {
+  text-align: center;
+  padding: 56px 24px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.m365-ia-empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 6px 0;
+}
+
+.m365-ia-empty-sub {
+  font-size: 13.5px;
+  color: #616161;
+  margin: 0;
+}
+
+/* Slide-over Drawer (strictly below 48px top header) */
+.m365-ia-drawer-backdrop {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: 1040;
+}
+
+.m365-ia-drawer {
+  position: fixed;
+  top: 48px;
+  right: 0;
+  width: 480px;
+  max-width: 100vw;
+  height: calc(100vh - 48px);
+  background: #ffffff;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.16);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+}
+
+.m365-ia-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px 24px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.m365-ia-drawer-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.m365-ia-drawer-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 20px;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-ia-drawer-close:hover {
+  background: #f5f5f5;
+}
+
+.m365-ia-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.m365-ia-drawer-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #edebe9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m365-ia-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m365-ia-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-ia-field input,
+.m365-ia-field select,
+.m365-ia-field textarea {
+  padding: 7px 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #242424;
+}
+
+.m365-ia-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background: #fafafa;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.m365-ia-meta-label {
+  font-size: 12px;
+  color: #616161;
+  margin-bottom: 2px;
+}
+
+.m365-ia-meta-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #242424;
+}
+
+@media (max-width: 960px) {
+  .m365-apps-overview-page {
+    padding: 36px 24px 64px 24px;
+  }
+
+  .m365-apps-surfaces-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .m365-ia-page {
+    padding: 16px 20px 64px 20px;
+  }
+
+  .m365-ia-popular-cards {
+    grid-template-columns: 1fr;
+  }
+}

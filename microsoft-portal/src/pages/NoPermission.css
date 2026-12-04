@@ -1,0 +1,83 @@
+.ms-noperm-page {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 56px 24px 64px;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #201f1e;
+  text-align: center;
+}
+
+.ms-noperm-container {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ms-noperm-illustration {
+  margin-bottom: 18px;
+}
+
+.ms-noperm-title {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #242424;
+  line-height: 1.3;
+}
+
+.ms-noperm-desc {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #323130;
+  max-width: 560px;
+}
+
+.ms-noperm-line {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #323130;
+}
+
+.ms-noperm-link {
+  color: #2b2478;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ms-noperm-link:hover {
+  color: #0078d4;
+}
+
+.ms-noperm-corr {
+  margin: 8px 0 24px;
+  font-size: 13px;
+  color: #323130;
+}
+
+.ms-noperm-btn {
+  background: #0078d4;
+  color: #ffffff;
+  border: none;
+  border-radius: 3px;
+  padding: 9px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.ms-noperm-btn:hover {
+  background: #106ebe;
+}

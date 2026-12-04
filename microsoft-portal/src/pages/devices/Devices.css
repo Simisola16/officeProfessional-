@@ -1,0 +1,545 @@
+/* ============================================================================
+   Microsoft 365 Admin Center — Devices (Active devices & Windows Autopilot)
+   Fluent UI v9 styling with Microsoft Intune handoff integration
+   ============================================================================ */
+
+.m365-dev-page {
+  margin: -24px -28px;
+  min-height: calc(100vh - 48px);
+  background: #ffffff;
+  padding: 16px 48px 80px 48px;
+  color: #242424;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+}
+
+.m365-dev-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #616161;
+  margin-bottom: 10px;
+}
+
+.m365-dev-breadcrumb a {
+  color: #115ea3;
+  text-decoration: none;
+}
+
+.m365-dev-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.m365-dev-header {
+  margin-bottom: 16px;
+}
+
+.m365-dev-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 8px 0;
+}
+
+.m365-dev-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: #424242;
+  margin: 0;
+  max-width: 900px;
+}
+
+/* Intune Info Banner */
+.m365-dev-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f0f6ff;
+  border: 1px solid #cfe4fa;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 16px 0 20px 0;
+}
+
+.m365-dev-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: #242424;
+}
+
+.m365-dev-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* KPI Strip */
+.m365-dev-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.m365-dev-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.m365-dev-kpi-label {
+  font-size: 13px;
+  color: #616161;
+  margin-bottom: 6px;
+}
+
+.m365-dev-kpi-value {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-dev-kpi-sub {
+  font-size: 12px;
+  color: #616161;
+  margin-top: 4px;
+}
+
+/* Tabs */
+.m365-dev-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 12px;
+}
+
+.m365-dev-tab {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-dev-tab:hover {
+  color: #242424;
+  background: #fafafa;
+}
+
+.m365-dev-tab.active {
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-dev-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2.5px;
+  background: #0f6cbd;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Command Bar */
+.m365-dev-cmdbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0 10px 0;
+  border-bottom: 1px solid #edebe9;
+  margin-bottom: 10px;
+}
+
+.m365-dev-cmd-left,
+.m365-dev-cmd-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.m365-dev-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-dev-cmd-btn:hover {
+  background: #f5f5f5;
+}
+
+.m365-dev-cmd-btn svg {
+  color: #0f6cbd;
+}
+
+.m365-dev-select {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  cursor: pointer;
+}
+
+.m365-dev-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.m365-dev-search svg {
+  position: absolute;
+  left: 9px;
+  color: #616161;
+  pointer-events: none;
+}
+
+.m365-dev-search input {
+  height: 32px;
+  width: 220px;
+  padding: 0 10px 0 30px;
+  border: 1px solid #d1d1d1;
+  border-bottom-color: #616161;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+}
+
+.m365-dev-search input:focus {
+  outline: none;
+  border-color: #0f6cbd;
+  border-bottom-width: 2px;
+}
+
+/* Toast */
+.m365-dev-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #dff6dd;
+  border: 1px solid #9fd89f;
+  color: #107c10;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.m365-dev-toast button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Table */
+.m365-dev-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.m365-dev-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.m365-dev-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #424242;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.m365-dev-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #edebe9;
+  vertical-align: middle;
+}
+
+.m365-dev-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.m365-dev-table tbody tr:hover {
+  background: #f5f5f5;
+}
+
+.m365-dev-name-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f6cbd;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m365-dev-name-link:hover {
+  text-decoration: underline;
+}
+
+.m365-dev-muted {
+  color: #616161;
+  font-size: 12.5px;
+}
+
+.m365-dev-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.m365-dev-pill.compliant {
+  background: #dff6dd;
+  color: #107c10;
+}
+
+.m365-dev-pill.noncompliant {
+  background: #fde7e9;
+  color: #c50f1f;
+}
+
+.m365-dev-pill.neutral {
+  background: #f3f2f1;
+  color: #424242;
+}
+
+/* Buttons */
+.m365-dev-btn-primary {
+  height: 32px;
+  padding: 0 14px;
+  background: #0f6cbd;
+  border: 1px solid #0f6cbd;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.m365-dev-btn-primary:hover {
+  background: #115ea3;
+  color: #ffffff;
+}
+
+.m365-dev-btn-secondary {
+  height: 32px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  color: #242424;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.m365-dev-btn-secondary:hover {
+  background: #f5f5f5;
+  color: #242424;
+}
+
+.m365-dev-btn-danger {
+  height: 32px;
+  padding: 0 14px;
+  background: #c50f1f;
+  border: 1px solid #c50f1f;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m365-dev-btn-danger:hover {
+  background: #a40c1a;
+}
+
+/* Slide-over Drawer (strictly below 48px top header) */
+.m365-dev-drawer-backdrop {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.28);
+  z-index: 1040;
+}
+
+.m365-dev-drawer {
+  position: fixed;
+  top: 48px;
+  right: 0;
+  width: 480px;
+  max-width: 100vw;
+  height: calc(100vh - 48px);
+  background: #ffffff;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.16);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+}
+
+.m365-dev-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px 24px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.m365-dev-drawer-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0;
+}
+
+.m365-dev-drawer-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+  font-size: 20px;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-dev-drawer-close:hover {
+  background: #f5f5f5;
+}
+
+.m365-dev-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.m365-dev-drawer-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #edebe9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m365-dev-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background: #fafafa;
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.m365-dev-meta-label {
+  font-size: 12px;
+  color: #616161;
+  margin-bottom: 2px;
+}
+
+.m365-dev-meta-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #242424;
+  word-break: break-word;
+}
+
+.m365-dev-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m365-dev-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-dev-field input,
+.m365-dev-field select,
+.m365-dev-field textarea {
+  padding: 7px 10px;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #242424;
+}
+
+.m365-dev-empty {
+  text-align: center;
+  padding: 56px 24px;
+  border-bottom: 1px solid #edebe9;
+}
+
+@media (max-width: 960px) {
+  .m365-dev-page {
+    padding: 16px 20px 64px 20px;
+  }
+
+  .m365-dev-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

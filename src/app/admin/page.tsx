@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   DollarSign,
+  ExternalLink,
   FileSpreadsheet,
   Inbox,
   MessageSquare,
@@ -13,6 +14,7 @@ import {
   ShoppingBag,
   Users,
 } from "lucide-react";
+import { MICROSOFT_ADMIN_CENTER_URL } from "@/config/brand";
 import { prisma } from "@/lib/db";
 import { formatKobo, koboToNumber } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
@@ -181,6 +183,21 @@ export default async function AdminOverviewPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              className="border-white/25 bg-white/10 text-white hover:border-white/45 hover:bg-white/18 hover:text-white"
+            >
+              <a
+                href={MICROSOFT_ADMIN_CENTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Go to Microsoft Admin Center
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </Button>
             <Button
               variant="outline"
               size="sm"

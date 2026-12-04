@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import type { SafeUser } from "@/lib/auth";
 import { ROLE_LABELS } from "@/lib/status-labels";
+import { MICROSOFT_ADMIN_CENTER_URL } from "@/config/brand";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -186,7 +187,7 @@ export function AdminShell({
   return (
     <div className="flex min-h-screen bg-[#F4F7FB]">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#163155] bg-gradient-to-b from-[#07142B] via-[#0B1F3A] to-[#08162C] text-white lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[#163155] bg-gradient-to-b from-[#07142B] via-[#0B1F3A] to-[#08162C] text-white lg:flex">
         <div className="flex h-16 items-center border-b border-white/10 px-5">
           <Link href="/admin">
             <BrandLogo companyName={companyName} inverted compact />
@@ -302,6 +303,15 @@ export function AdminShell({
                 New Product
               </Link>
             ) : null}
+            <a
+              href={MICROSOFT_ADMIN_CENTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-lg border border-[#C7E0F4] bg-[#EFF6FC] px-3 py-1.5 text-xs font-semibold text-[#005A9E] transition-colors hover:border-[#0078D4] hover:bg-[#E1EFFB]"
+            >
+              Go to Microsoft Admin Center
+              <ExternalLink className="h-3 w-3" />
+            </a>
             <Link
               href="/"
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE4EE] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] transition-colors hover:border-[#0078D4]/40 hover:bg-[#EFF6FC] hover:text-[#0078D4]"

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  ExternalLink,
   Inbox,
   KeyRound,
   LifeBuoy,
   Package,
   Search,
 } from "lucide-react";
+import { MICROSOFT_ADMIN_CENTER_URL } from "@/config/brand";
 import { prisma } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { formatKobo } from "@/lib/money";
@@ -137,6 +139,21 @@ export default async function AccountOverviewPage({
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
+            <Button
+              variant="outline"
+              size="sm"
+              asChild
+              className="border-white/25 bg-white/10 text-white hover:border-white/45 hover:bg-white/18 hover:text-white"
+            >
+              <a
+                href={MICROSOFT_ADMIN_CENTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Go to Microsoft Admin Center
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </Button>
             <Button
               variant="outline"
               size="sm"

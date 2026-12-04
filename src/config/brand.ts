@@ -205,6 +205,10 @@ export const DEFAULT_SITE_BUNDLE: SiteBundle = {
   closingCta: DEFAULT_CLOSING_CTA,
 };
 
+export const MICROSOFT_ADMIN_CENTER_URL =
+  process.env.NEXT_PUBLIC_MICROSOFT_ADMIN_CENTER_URL?.trim() ||
+  "https://admin.microsoft.com";
+
 export const SITE_CONTENT_KEYS = {
   BRAND: "brand",
   CREDENTIALS: "credentials",

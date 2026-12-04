@@ -19,6 +19,9 @@ import {
 import { serializePromotion, type PromotionDTO } from "@/lib/serializers";
 
 export async function getSiteBundle(): Promise<SiteBundle> {
+  if (!process.env.DATABASE_URL?.trim()) {
+    return DEFAULT_SITE_BUNDLE;
+  }
   try {
     const rows = await prisma.siteContent.findMany();
     const map = new Map<string, unknown>();
@@ -71,6 +74,9 @@ export async function getSiteBundle(): Promise<SiteBundle> {
 }
 
 export async function getActiveBannerPromotion(): Promise<PromotionDTO | null> {
+  if (!process.env.DATABASE_URL?.trim()) {
+    return null;
+  }
   try {
     const now = new Date();
     const promo = await prisma.promotion.findFirst({

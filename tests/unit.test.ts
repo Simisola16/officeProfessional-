@@ -290,6 +290,9 @@ test("env: resolves canonical app URL with Vercel fallback", () => {
 
     process.env.NEXT_PUBLIC_APP_URL = "https://custom.example/";
     assert.equal(getAppUrl(), "https://custom.example");
+
+    process.env.NEXT_PUBLIC_APP_URL = "officeprofessionals.com";
+    assert.equal(getAppUrl(), "https://officeprofessionals.com");
   } finally {
     if (prevApp === undefined) delete process.env.NEXT_PUBLIC_APP_URL;
     else process.env.NEXT_PUBLIC_APP_URL = prevApp;

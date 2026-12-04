@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Building2,
@@ -22,7 +23,7 @@ import { getAppUrl } from "@/lib/env";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { HeroWorkspaceComposition } from "@/components/marketing/hero-workspace-composition";
-import { AppGlyph } from "@/components/marketing/app-glyph";
+import { InteractiveGradientSurface } from "@/components/marketing/interactive-gradient-surface";
 import { ProductShowcase } from "@/components/marketing/product-showcase";
 import { FaqAccordion } from "@/components/marketing/faq-accordion";
 import { RevealSection } from "@/components/marketing/reveal-section";
@@ -112,12 +113,12 @@ const HOW_IT_WORKS_STEPS = [
 ];
 
 const HERO_ECOSYSTEM_APPS = [
-  { key: "teams", label: "Microsoft Teams", href: "/microsoft-365?q=teams" },
-  { key: "exchange", label: "Exchange Online", href: "/microsoft-365?q=exchange" },
-  { key: "sharepoint", label: "SharePoint", href: "/microsoft-365?q=sharepoint" },
-  { key: "onedrive", label: "OneDrive", href: "/microsoft-365?q=onedrive" },
-  { key: "copilot", label: "Microsoft Copilot", href: "/business-solutions" },
-  { key: "defender", label: "Microsoft Defender", href: "/microsoft-365/microsoft-365-business-premium" },
+  { key: "teams", icon: "/assets/icons/teams.svg", label: "Microsoft Teams", href: "/microsoft-365?q=teams" },
+  { key: "exchange", icon: "/assets/icons/exchange.svg", label: "Exchange Online", href: "/microsoft-365?q=exchange" },
+  { key: "sharepoint", icon: "/assets/icons/sharepoint.svg", label: "SharePoint", href: "/microsoft-365?q=sharepoint" },
+  { key: "onedrive", icon: "/assets/icons/onedrive.svg", label: "OneDrive", href: "/microsoft-365?q=onedrive" },
+  { key: "copilot", icon: "/assets/icons/copilot.svg", label: "Microsoft Copilot", href: "/business-solutions" },
+  { key: "defender", icon: "/assets/icons/defender.svg", label: "Microsoft Defender", href: "/microsoft-365/microsoft-365-business-premium" },
 ];
 
 function renderHeroHeadline(headline: string) {
@@ -189,17 +190,11 @@ export default async function HomePage() {
       />
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#163155] bg-[#0B1F3A] bg-navy-grid text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#0078D4]/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-36 right-0 h-[440px] w-[440px] rounded-full bg-[#38BDF8]/12 blur-3xl"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <InteractiveGradientSurface
+        as="section"
+        className="border-b border-[#163155]"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex flex-wrap items-center gap-2">
@@ -254,9 +249,16 @@ export default async function HomePage() {
                       href={app.href}
                       title={app.label}
                       aria-label={app.label}
-                      className="group inline-flex items-center justify-center rounded-xl border border-white/12 bg-white/8 p-1.5 transition-all hover:-translate-y-0.5 hover:border-[#60B4F7]/50 hover:bg-white/15"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:border-[#60B4F7]/60 hover:bg-white/18"
                     >
-                      <AppGlyph appKey={app.key} size="sm" />
+                      <Image
+                        src={app.icon}
+                        alt={app.label}
+                        width={22}
+                        height={22}
+                        unoptimized
+                        className="h-[22px] w-[22px] object-contain"
+                      />
                     </Link>
                   ))}
                 </div>
@@ -268,7 +270,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </InteractiveGradientSurface>
 
       {/* 2. TRUST PILLARS SECTION */}
       <section className="border-b border-[#DCE4EE] bg-[#F7F9FC] py-12 sm:py-14">
@@ -541,12 +543,11 @@ export default async function HomePage() {
 
       {/* 8. CLOSING CTA */}
       <section className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#0B1F3A] bg-navy-grid px-6 py-14 text-white shadow-[0_20px_50px_-20px_rgba(11,31,58,0.45)] sm:px-12 sm:py-16 lg:px-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#0078D4]/25 blur-3xl"
-          />
-          <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+        <InteractiveGradientSurface
+          as="div"
+          className="mx-auto max-w-7xl rounded-2xl px-6 py-14 shadow-[0_20px_50px_-20px_rgba(11,31,58,0.45)] sm:px-12 sm:py-16 lg:px-16"
+        >
+          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7DD3FC]">
                 Get Started with {brand.companyName}
@@ -577,7 +578,7 @@ export default async function HomePage() {
               </Button>
             </div>
           </div>
-        </div>
+        </InteractiveGradientSurface>
       </section>
     </>
   );

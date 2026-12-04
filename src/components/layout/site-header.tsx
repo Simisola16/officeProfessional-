@@ -193,23 +193,24 @@ export function SiteHeader({
               </DropdownMenu>
             </div>
           ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="hidden sm:inline-flex h-9 px-3 text-[13px]"
-            >
-              <Link href="/auth/login">Sign In</Link>
-            </Button>
+            <div className="hidden sm:inline-flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                asChild
+                className="h-9 px-3 text-[13px]"
+              >
+                <Link href="/auth/login">Sign In</Link>
+              </Button>
+              <Button
+                size="sm"
+                asChild
+                className="h-9 px-3.5 text-[13px]"
+              >
+                <Link href="/auth/register">Register</Link>
+              </Button>
+            </div>
           )}
-
-          <Button
-            size="sm"
-            asChild
-            className="hidden sm:inline-flex h-9 px-3.5 text-[13px]"
-          >
-            <Link href="/business-solutions#quote-form">Get a Quote</Link>
-          </Button>
 
           {/* Mobile slide-over navigation */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -275,16 +276,6 @@ export function SiteHeader({
                 </nav>
 
                 <div className="mt-6 space-y-2.5 border-t border-[#E2E8F0] pt-4">
-                  <Button
-                    asChild
-                    className="w-full h-11"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    <Link href="/business-solutions#quote-form">
-                      Get a Quote
-                    </Link>
-                  </Button>
-
                   {user ? (
                     <>
                       {isStaff ? (
@@ -325,7 +316,6 @@ export function SiteHeader({
                         <Link href="/auth/login">Sign In</Link>
                       </Button>
                       <Button
-                        variant="secondary"
                         asChild
                         className="h-10"
                         onClick={() => setMobileOpen(false)}

@@ -1,7 +1,23 @@
+function normalizeOriginUrl(raw: string): string | null {
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  if (!trimmed) return null;
+  const withProto = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : trimmed.startsWith("localhost") || trimmed.startsWith("127.0.0.1")
+      ? `http://${trimmed}`
+      : `https://${trimmed}`;
+  try {
+    return new URL(withProto).toString().replace(/\/+$/, "");
+  } catch {
+    return null;
+  }
+}
+
 export function getAppUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_APP_URL?.trim();
   if (explicit) {
-    return explicit.replace(/\/+$/, "");
+    const normalized = normalizeOriginUrl(explicit);
+    if (normalized) return normalized;
   }
   const vercelHost =
     process.env.VERCEL_ENV === "production"
@@ -10,10 +26,8 @@ export function getAppUrl(): string {
       : process.env.VERCEL_URL?.trim() ||
         process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelHost) {
-    const withProto = vercelHost.startsWith("http")
-      ? vercelHost
-      : `https://${vercelHost}`;
-    return withProto.replace(/\/+$/, "");
+    const normalized = normalizeOriginUrl(vercelHost);
+    if (normalized) return normalized;
   }
   return "http://localhost:3000";
 }

@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Layers } from "lucide-react";
-import { AppGlyph } from "@/components/marketing/app-glyph";
 import { cn } from "@/lib/utils";
 
 type ScenarioKey = "collaboration" | "migration" | "ai" | "security";
@@ -12,136 +12,90 @@ type ScenarioKey = "collaboration" | "migration" | "ai" | "security";
 interface SolutionScenario {
   key: ScenarioKey;
   tabLabel: string;
-  tag: string;
+  apps: { name: string; icon: string }[];
   title: string;
-  recommendedTier: string;
-  recommendedHref: string;
-  recommendedLabel: string;
-  workloads: {
-    appKey: string;
-    name: string;
-    detail: string;
-    badge: string;
-  }[];
+  desc: string;
+  stat1Val: string;
+  stat1Label: string;
+  stat2Val: string;
+  stat2Label: string;
+  footerText: string;
+  footerLink: string;
+  footerCta: string;
 }
 
 const SCENARIOS: SolutionScenario[] = [
   {
     key: "collaboration",
     tabLabel: "Collaboration",
-    tag: "Modern Workplace",
-    title: "Connected Teams, Files & Business Email",
-    recommendedTier: "Business Basic / Standard",
-    recommendedHref: "/microsoft-365/microsoft-365-business-standard",
-    recommendedLabel: "Explore Plan",
-    workloads: [
-      {
-        appKey: "teams",
-        name: "Microsoft Teams",
-        detail: "Channels, HD meetings, chat & webinars",
-        badge: "Core Hub",
-      },
-      {
-        appKey: "exchange",
-        name: "Exchange Online",
-        detail: "50 GB custom-domain business mailbox",
-        badge: "Email",
-      },
-      {
-        appKey: "sharepoint",
-        name: "SharePoint & OneDrive",
-        detail: "1 TB cloud storage + governed team sites",
-        badge: "1 TB / user",
-      },
+    apps: [
+      { name: "Microsoft Teams", icon: "/assets/icons/teams.svg" },
+      { name: "SharePoint", icon: "/assets/icons/sharepoint.svg" },
+      { name: "OneDrive", icon: "/assets/icons/onedrive.svg" },
     ],
+    title: "Unified Hybrid Collaboration",
+    desc: "Connect distributed teams with structured Teams channels, SharePoint intranets, and secure real-time co-authoring across every department.",
+    stat1Val: "1 TB",
+    stat1Label: "OneDrive cloud storage included per user",
+    stat2Val: "300",
+    stat2Label: "Users supported per Business tier suite",
+    footerText: "Includes governance & user adoption",
+    footerLink: "/microsoft-365",
+    footerCta: "Explore plans",
   },
   {
     key: "migration",
     tabLabel: "Migration",
-    tag: "Zero-Disruption Cutover",
-    title: "Email, Domain & Cloud Data Migration",
-    recommendedTier: "Guided Deployment",
-    recommendedHref: "/business-solutions#quote-form",
-    recommendedLabel: "Request Quote",
-    workloads: [
-      {
-        appKey: "exchange",
-        name: "Mailbox Migration",
-        detail: "Staged IMAP, Google & Exchange cutovers",
-        badge: "Verified",
-      },
-      {
-        appKey: "outlook",
-        name: "Domain & DNS Setup",
-        detail: "MX, SPF, DKIM & DMARC authentication",
-        badge: "Deliverability",
-      },
-      {
-        appKey: "onedrive",
-        name: "File Transfer",
-        detail: "Structured SharePoint & OneDrive permissions",
-        badge: "Governed",
-      },
+    apps: [
+      { name: "Exchange Online", icon: "/assets/icons/exchange.svg" },
+      { name: "OneDrive", icon: "/assets/icons/onedrive.svg" },
+      { name: "Microsoft 365", icon: "/assets/icons/office-apps.svg" },
     ],
+    title: "Zero-Disruption Cloud Migration",
+    desc: "Securely transfer mailboxes, archives, and legacy file servers to Microsoft 365 with verified DNS and minimal operational disruption.",
+    stat1Val: "50 GB",
+    stat1Label: "Exchange Online mailbox per licensed user",
+    stat2Val: "Staged",
+    stat2Label: "Cutover planning for Exchange, Google & IMAP",
+    footerText: "From Exchange, Google Workspace & IMAP",
+    footerLink: "/business-solutions#quote-form",
+    footerCta: "Scope migration",
   },
   {
     key: "ai",
     tabLabel: "AI & Copilot",
-    tag: "AI Readiness",
-    title: "Copilot & Workspace Productivity Readiness",
-    recommendedTier: "Business Standard / Premium",
-    recommendedHref:
-      "/business-solutions?plan=microsoft-365-business-premium#quote-form",
-    recommendedLabel: "Plan Readiness",
-    workloads: [
-      {
-        appKey: "copilot",
-        name: "Copilot Licensing",
-        detail: "Prerequisite plan mapping & seat planning",
-        badge: "Add-on Ready",
-      },
-      {
-        appKey: "sharepoint",
-        name: "Permission Hygiene",
-        detail: "Governed SharePoint & OneDrive access",
-        badge: "Governance",
-      },
-      {
-        appKey: "office-apps",
-        name: "Office & Teams AI",
-        detail: "Drafting, analysis & meeting recaps",
-        badge: "Productivity",
-      },
+    apps: [
+      { name: "Microsoft Copilot", icon: "/assets/icons/copilot.svg" },
+      { name: "Microsoft 365", icon: "/assets/icons/office-apps.svg" },
+      { name: "Microsoft Teams", icon: "/assets/icons/teams.svg" },
     ],
+    title: "AI-Powered Workplace Readiness",
+    desc: "Prepare SharePoint permissions, align prerequisite Microsoft 365 plans, and ready your tenant for Microsoft Copilot workflows.",
+    stat1Val: "Base",
+    stat1Label: "Eligible Business Standard & Premium plans",
+    stat2Val: "Tenant",
+    stat2Label: "Commercial data protection inside your org",
+    footerText: "Readiness assessment & license mapping",
+    footerLink: "/business-solutions?plan=microsoft-365-business-premium#quote-form",
+    footerCta: "Book readiness review",
   },
   {
     key: "security",
     tabLabel: "Security",
-    tag: "Zero-Trust Defence",
-    title: "Defender, Intune & Conditional Access",
-    recommendedTier: "Business Premium",
-    recommendedHref: "/microsoft-365/microsoft-365-business-premium",
-    recommendedLabel: "Inspect Plan",
-    workloads: [
-      {
-        appKey: "defender",
-        name: "Defender for Business",
-        detail: "Anti-ransomware, Safe Links & attachments",
-        badge: "Threat Defence",
-      },
-      {
-        appKey: "intune",
-        name: "Microsoft Intune",
-        detail: "Device compliance & remote selective wipe",
-        badge: "MDM / MAM",
-      },
-      {
-        appKey: "entra",
-        name: "Entra ID P1 & Purview",
-        detail: "Conditional Access, MFA & encryption",
-        badge: "Identity & DLP",
-      },
+    apps: [
+      { name: "Defender", icon: "/assets/icons/defender.svg" },
+      { name: "Intune", icon: "/assets/icons/intune.svg" },
+      { name: "Exchange Online", icon: "/assets/icons/exchange.svg" },
     ],
+    title: "Zero-Trust Endpoint & Data Protection",
+    desc: "Harden identities, mobile devices, and business email with Conditional Access, Defender threat protection, and Intune management.",
+    stat1Val: "MFA + CA",
+    stat1Label: "Entra ID P1 identity & access controls",
+    stat2Val: "MDM",
+    stat2Label: "Remote device compliance & selective wipe",
+    footerText: "Included in Microsoft 365 Business Premium",
+    footerLink: "/microsoft-365/microsoft-365-business-premium",
+    footerCta: "Inspect Business Premium",
   },
 ];
 
@@ -156,16 +110,10 @@ export function HeroWorkspaceComposition() {
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="relative mx-auto w-full max-w-[560px]"
     >
-      {/* Ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#0078D4]/25 via-[#38BDF8]/10 to-transparent blur-2xl"
-      />
-
       {/* Interactive Cloud Command Console */}
       <div
         aria-label="Interactive Microsoft 365 Solution Explorer"
-        className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0F2544]/95 text-white shadow-[0_24px_60px_-15px_rgba(3,10,24,0.65)] backdrop-blur-md"
+        className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0F2544]/90 text-white shadow-[0_24px_60px_-15px_rgba(3,10,24,0.65)] backdrop-blur-md"
       >
         {/* Console topbar */}
         <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#091830]/90 px-4 py-3 sm:px-5">
@@ -215,54 +163,64 @@ export function HeroWorkspaceComposition() {
         </div>
 
         {/* Console body */}
-        <div role="tabpanel" className="p-4 sm:p-5 space-y-3.5">
-          <div>
-            <span className="inline-flex rounded-md border border-[#38BDF8]/30 bg-[#0078D4]/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#7DD3FC]">
-              {current.tag}
-            </span>
-            <h2 className="mt-1.5 font-display text-base font-bold leading-snug text-white sm:text-[17px]">
-              {current.title}
-            </h2>
+        <div key={current.key} role="tabpanel" className="p-4 sm:p-5 space-y-4">
+          {/* App chips row */}
+          <div className="flex flex-wrap gap-2">
+            {current.apps.map((app) => (
+              <span
+                key={app.name}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/8 px-2.5 py-1.5 text-xs font-medium text-slate-100"
+              >
+                <Image
+                  src={app.icon}
+                  alt={app.name}
+                  width={18}
+                  height={18}
+                  unoptimized
+                  className="h-[18px] w-[18px] shrink-0 object-contain"
+                />
+                <span>{app.name}</span>
+              </span>
+            ))}
           </div>
 
-          {/* Workload stack */}
-          <div className="space-y-2">
-            {current.workloads.map((w) => (
-              <div
-                key={w.name}
-                className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 transition-colors hover:border-[#60B4F7]/35 hover:bg-white/[0.07]"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <AppGlyph appKey={w.appKey} size="sm" />
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-white">
-                      {w.name}
-                    </p>
-                    <p className="truncate text-[11px] text-slate-300">
-                      {w.detail}
-                    </p>
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-md border border-white/12 bg-white/8 px-2 py-0.5 font-mono text-[10px] font-medium text-[#BAE6FD]">
-                  {w.badge}
-                </span>
-              </div>
-            ))}
+          <div className="space-y-1.5">
+            <h2 className="font-display text-lg font-bold leading-snug text-white">
+              {current.title}
+            </h2>
+            <p className="text-xs leading-relaxed text-slate-300">
+              {current.desc}
+            </p>
+          </div>
+
+          {/* Two concise stat cards */}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3">
+              <strong className="block font-display text-xl font-extrabold tracking-tight text-[#7DD3FC]">
+                {current.stat1Val}
+              </strong>
+              <span className="mt-0.5 block text-[11.5px] leading-snug text-slate-300">
+                {current.stat1Label}
+              </span>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-3">
+              <strong className="block font-display text-xl font-extrabold tracking-tight text-[#7DD3FC]">
+                {current.stat2Val}
+              </strong>
+              <span className="mt-0.5 block text-[11.5px] leading-snug text-slate-300">
+                {current.stat2Label}
+              </span>
+            </div>
           </div>
 
           {/* Clean footer strip */}
           <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-3">
-            <span className="text-xs text-slate-300">
-              Best fit:{" "}
-              <strong className="font-semibold text-white">
-                {current.recommendedTier}
-              </strong>
-            </span>
+            <span className="text-xs text-slate-300">{current.footerText}</span>
             <Link
-              href={current.recommendedHref}
+              href={current.footerLink}
               className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#7DD3FC] transition-colors hover:text-white"
             >
-              {current.recommendedLabel}
+              {current.footerCta}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

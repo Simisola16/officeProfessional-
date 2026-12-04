@@ -16,6 +16,7 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { getSiteBundle } from "@/lib/content";
 import { QuoteRequestForm } from "@/components/forms/quote-request-form";
+import { InteractiveGradientSurface } from "@/components/marketing/interactive-gradient-surface";
 import { TrademarkDisclaimer } from "@/components/layout/trademark-disclaimer";
 import { Button } from "@/components/ui/button";
 
@@ -155,7 +156,10 @@ export default async function BusinessSolutionsPage() {
   return (
     <div className="pb-20">
       {/* Hero header */}
-      <section className="border-b border-[#DCE4EE] bg-[#0B1F3A] bg-navy-grid py-14 text-white sm:py-20">
+      <InteractiveGradientSurface
+        as="section"
+        className="border-b border-[#DCE4EE] py-14 sm:py-20"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7DD3FC]">
@@ -188,7 +192,7 @@ export default async function BusinessSolutionsPage() {
             </div>
           </div>
         </div>
-      </section>
+      </InteractiveGradientSurface>
 
       {/* 8 core solutions */}
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">

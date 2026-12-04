@@ -543,3 +543,144 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Clean Active devices layout matching Microsoft 365 Admin Center */
+.m365-dev-clean-page .m365-dev-header {
+  margin-bottom: 10px;
+}
+
+.m365-dev-clean-page .m365-dev-tabs {
+  margin-bottom: 16px;
+}
+
+.m365-dev-description {
+  margin: 0 0 28px 0;
+  max-width: 880px;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: #323130;
+}
+
+.m365-dev-learn-link {
+  color: #0078d4;
+  text-decoration: none;
+}
+
+.m365-dev-learn-link:hover {
+  text-decoration: underline;
+}
+
+.m365-dev-cmdbar-clean {
+  border-top: 1px solid #edebe9;
+  border-bottom: 0;
+  padding: 10px 0 8px 0;
+  margin-bottom: 0;
+}
+
+.m365-dev-cmd-btn:disabled {
+  color: #a19f9d;
+  cursor: default;
+}
+
+.m365-dev-cmd-btn:disabled:hover {
+  background: transparent;
+}
+
+.m365-dev-cmd-btn:disabled svg {
+  color: #a19f9d;
+}
+
+.m365-dev-count {
+  font-size: 13px;
+  color: #323130;
+  margin-right: 6px;
+}
+
+.m365-dev-search-clean input {
+  width: 190px;
+  height: 32px;
+  border: 1px solid #8a8886;
+  border-radius: 3px;
+}
+
+.m365-dev-filter-wrap {
+  position: relative;
+}
+
+.m365-dev-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #0078d4;
+  cursor: pointer;
+}
+
+.m365-dev-filter-btn:hover {
+  background: #f3f2f1;
+}
+
+.m365-dev-filter-menu {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  z-index: 20;
+  min-width: 140px;
+  background: #ffffff;
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  padding: 4px 0;
+}
+
+.m365-dev-filter-option {
+  display: block;
+  width: 100%;
+  padding: 7px 14px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  color: #323130;
+  cursor: pointer;
+}
+
+.m365-dev-filter-option:hover,
+.m365-dev-filter-option.active {
+  background: #f3f2f1;
+  font-weight: 600;
+}
+
+.m365-dev-table-clean th {
+  font-weight: 400;
+  font-size: 12.5px;
+  color: #323130;
+  padding: 10px 14px;
+  border-bottom: 1px solid #edebe9;
+}
+
+.m365-dev-table-clean th.m365-dev-col-check {
+  width: 44px;
+  text-align: center;
+  padding: 10px 8px;
+}
+
+.m365-dev-table-clean th.m365-dev-col-sorted {
+  background: #f5f5f5;
+}
+
+.m365-dev-table-clean input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0078d4;
+  cursor: pointer;
+}
+
+.m365-dev-table-clean input[type="checkbox"]:disabled {
+  cursor: default;
+}

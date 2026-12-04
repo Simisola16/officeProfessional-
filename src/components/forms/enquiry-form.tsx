@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle2, Send } from "lucide-react";
+import type { EnquiryDTO } from "@/lib/serializers";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -28,7 +29,7 @@ export function EnquiryForm({
     phone: string | null;
     companyName: string | null;
   } | null;
-  onSubmitted?: (reference: string) => void;
+  onSubmitted?: (reference: string, enquiry?: EnquiryDTO) => void;
 }) {
   const [name, setName] = React.useState(defaultUser?.fullName || "");
   const [email, setEmail] = React.useState(defaultUser?.email || "");
@@ -68,7 +69,7 @@ export function EnquiryForm({
         }),
       });
       const data = (await res.json()) as {
-        enquiry?: { reference: string };
+        enquiry?: EnquiryDTO;
         error?: string;
       };
       if (!res.ok || !data.enquiry) {
@@ -76,7 +77,7 @@ export function EnquiryForm({
         return;
       }
       setReference(data.enquiry.reference);
-      onSubmitted?.(data.enquiry.reference);
+      onSubmitted?.(data.enquiry.reference, data.enquiry);
     } catch {
       setError("Network error while sending your message. Please try again.");
     } finally {

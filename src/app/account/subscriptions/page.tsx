@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KeyRound } from "lucide-react";
-import { prisma } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
+import { getOrganizationSubscriptionsForUser } from "@/lib/organizations";
 import { serializeSubscription } from "@/lib/serializers";
 import { SUBSCRIPTION_STATUS_META } from "@/lib/status-labels";
 import { formatDate } from "@/lib/utils";
@@ -18,15 +18,7 @@ export const metadata: Metadata = {
 export default async function AccountSubscriptionsPage() {
   const user = await requireAuth("/account/subscriptions");
 
-  const rows = await prisma.customerSubscription.findMany({
-    where: {
-      OR: [
-        { userId: user.id },
-        { customerEmail: { equals: user.email, mode: "insensitive" } },
-      ],
-    },
-    orderBy: { createdAt: "desc" },
-  });
+  const rows = await getOrganizationSubscriptionsForUser(user.id, user.email);
   const subscriptions = rows.map(serializeSubscription);
 
   return (

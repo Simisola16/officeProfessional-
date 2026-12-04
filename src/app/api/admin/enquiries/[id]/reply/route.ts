@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { isValidObjectId, prisma } from "@/lib/db";
 import { requireApiAdmin, STAFF_ROLES } from "@/lib/auth";
-import { enquiryReplySchema } from "@/lib/validators";
+import {
+  enquiryReplySchema,
+  enquiryResponseRenameSchema,
+} from "@/lib/validators";
 import { serializeEnquiry } from "@/lib/serializers";
 import { verifySameOrigin } from "@/lib/security";
 import { sendEnquiryReplyEmail } from "@/lib/email";
@@ -41,12 +44,15 @@ export async function POST(
     );
   }
 
+  const displayAuthorName =
+    parsed.data.authorName?.trim() || auth.user.fullName;
+
   const updated = await prisma.$transaction(async (db) => {
     await db.enquiryResponse.create({
       data: {
         enquiryId: id,
         authorUserId: auth.user.id,
-        authorName: auth.user.fullName,
+        authorName: displayAuthorName,
         isStaff: true,
         message: parsed.data.message,
       },
@@ -75,4 +81,70 @@ export async function POST(
   }
 
   return NextResponse.json({ enquiry: serializeEnquiry(updated) }, { status: 201 });
+}
+
+export async function PATCH(
+  req: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  if (!verifySameOrigin(req)) {
+    return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  }
+  const auth = await requireApiAdmin(STAFF_ROLES);
+  if (auth.error) return auth.error;
+
+  const { id } = await context.params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
+  }
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  }
+
+  const parsed = enquiryResponseRenameSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || "Invalid display name." },
+      { status: 400 }
+    );
+  }
+
+  if (!isValidObjectId(parsed.data.responseId)) {
+    return NextResponse.json({ error: "Response not found." }, { status: 404 });
+  }
+
+  const response = await prisma.enquiryResponse.findFirst({
+    where: {
+      id: parsed.data.responseId,
+      enquiryId: id,
+      isStaff: true,
+    },
+  });
+
+  if (!response) {
+    return NextResponse.json(
+      { error: "Staff response not found." },
+      { status: 404 }
+    );
+  }
+
+  await prisma.enquiryResponse.update({
+    where: { id: response.id },
+    data: { authorName: parsed.data.authorName },
+  });
+
+  const updated = await prisma.enquiry.findUnique({
+    where: { id },
+    include: { responses: { orderBy: { createdAt: "asc" } } },
+  });
+
+  if (!updated) {
+    return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
+  }
+
+  return NextResponse.json({ enquiry: serializeEnquiry(updated) });
 }

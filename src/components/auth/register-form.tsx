@@ -6,12 +6,12 @@ import { Check, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useCart } from "@/components/providers/cart-provider";
+import { useOptionalCart } from "@/components/providers/cart-provider";
 import { cn } from "@/lib/utils";
 
 export function RegisterForm() {
   const router = useRouter();
-  const { refreshCart } = useCart();
+  const cartCtx = useOptionalCart();
 
   const [fullName, setFullName] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -54,7 +54,7 @@ export function RegisterForm() {
         setError(data.error || "Unable to create account.");
         return;
       }
-      await refreshCart();
+      await cartCtx?.refreshCart();
       router.push("/account");
       router.refresh();
     } catch {

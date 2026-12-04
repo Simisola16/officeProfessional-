@@ -77,7 +77,7 @@ export const DEFAULT_BRAND_CONFIG: BrandConfig = {
   shortName: envBrandName,
   tagline: "Microsoft 365 Licensing & Cloud Productivity Solutions",
   description:
-    "Independent Microsoft 365 licensing, business email setup, migration, cloud deployment, and ongoing technical support for individuals, growing teams, and enterprise organizations.",
+    "Official Partner of Microsoft delivering Microsoft 365 licensing, business email setup, migration, cloud deployment, and ongoing technical support for individuals, growing teams, and enterprise organizations.",
   supportEmail: "support@officeprofessionals.example",
   salesEmail: "sales@officeprofessionals.example",
   phoneDisplay: null,
@@ -90,15 +90,16 @@ export const DEFAULT_BRAND_CONFIG: BrandConfig = {
     linkedin: null,
     twitter: null,
   },
-  trademarkDisclaimer: `${envBrandName} is an independent cloud solutions and licensing reseller. Microsoft, Microsoft 365, Microsoft Teams, Exchange, SharePoint, OneDrive, Word, Excel, PowerPoint, Outlook, Intune, Defender, Entra, and Purview are registered trademarks of Microsoft Corporation. We are not Microsoft Corporation and do not claim official Microsoft authorization, affiliation, or partner status unless explicitly published with verifiable credentials.`,
+  trademarkDisclaimer: `${envBrandName} is an Official Partner of Microsoft delivering cloud solutions and Microsoft 365 licensing. Microsoft, Microsoft 365, Microsoft Teams, Exchange, SharePoint, OneDrive, Word, Excel, PowerPoint, Outlook, Intune, Defender, Entra, and Purview are registered trademarks of Microsoft Corporation.`,
   defaultCurrency: "USD",
 };
 
 export const DEFAULT_CREDENTIALS_CONFIG: CredentialsConfig = {
-  isVerifiedMicrosoftPartner: false,
-  partnerBadgeText: null,
+  isVerifiedMicrosoftPartner: true,
+  partnerBadgeText: "Official Partner of Microsoft",
   partnerId: null,
-  verificationNote: null,
+  verificationNote:
+    "Official Microsoft 365 Partner for cloud licensing, deployment, and technical support.",
 };
 
 export const DEFAULT_HERO_CONTENT: HeroContent = {

@@ -50,6 +50,10 @@ export function useCart() {
   return ctx;
 }
 
+export function useOptionalCart() {
+  return React.useContext(CartContext);
+}
+
 export function CartProvider({
   initialCart,
   children,

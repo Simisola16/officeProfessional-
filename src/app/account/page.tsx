@@ -12,6 +12,7 @@ import {
 import { MICROSOFT_ADMIN_CENTER_URL } from "@/config/brand";
 import { prisma } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
+import { getOrganizationSubscriptionsForUser } from "@/lib/organizations";
 import { formatKobo } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
 import {
@@ -36,7 +37,7 @@ export default async function AccountOverviewPage({
   const sp = await searchParams;
   const user = await requireAuth("/account");
 
-  const [ordersCount, activeSubsCount, openTicketsCount, recentOrdersRaw] =
+  const [ordersCount, orgSubscriptions, openTicketsCount, recentOrdersRaw] =
     await Promise.all([
       prisma.order.count({
         where: {
@@ -46,15 +47,7 @@ export default async function AccountOverviewPage({
           ],
         },
       }),
-      prisma.customerSubscription.count({
-        where: {
-          OR: [
-            { userId: user.id },
-            { customerEmail: { equals: user.email, mode: "insensitive" } },
-          ],
-          status: { in: ["ACTIVE", "PENDING_ACTIVATION", "RENEWAL_DUE"] },
-        },
-      }),
+      getOrganizationSubscriptionsForUser(user.id, user.email),
       prisma.enquiry.count({
         where: {
           OR: [
@@ -77,6 +70,9 @@ export default async function AccountOverviewPage({
       }),
     ]);
 
+  const activeSubsCount = orgSubscriptions.filter((s) =>
+    ["ACTIVE", "PENDING_ACTIVATION", "RENEWAL_DUE"].includes(s.status)
+  ).length;
   const recentOrders = recentOrdersRaw.map((o) => serializeOrder(o, false));
 
   const kpis = [

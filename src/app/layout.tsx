@@ -65,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className="min-h-screen bg-[#F7F9FC] text-[#263445] font-sans antialiased">
         <MotionProvider>
           <ToastProvider>{children}</ToastProvider>

@@ -1,17 +1,38 @@
 import { cn } from "@/lib/utils";
 
+function MicrosoftMark({ className }: { className?: string }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={cn("h-5 w-5 shrink-0", className)}
+    >
+      <rect x="2" y="2" width="9" height="9" fill="#F25022" />
+      <rect x="13" y="2" width="9" height="9" fill="#7FBA00" />
+      <rect x="2" y="13" width="9" height="9" fill="#00A4EF" />
+      <rect x="13" y="13" width="9" height="9" fill="#FFB900" />
+    </svg>
+  );
+}
+
 /**
- * Office Professionals brand emblem matching assets/icons/logo.svg.
+ * Office Professionals brand emblem with optional Microsoft Partner lockup.
  */
 export function BrandLogo({
   companyName,
   inverted = false,
   compact = false,
+  showMicrosoftPartner = false,
   className,
 }: {
   companyName: string;
   inverted?: boolean;
   compact?: boolean;
+  showMicrosoftPartner?: boolean;
   className?: string;
 }) {
   return (
@@ -40,7 +61,8 @@ export function BrandLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-[15px] font-bold tracking-tight",
+            "font-display font-bold tracking-tight whitespace-nowrap",
+            compact ? "text-[13.5px]" : "text-[15px]",
             inverted ? "text-white" : "text-[#0B1F3A]"
           )}
         >
@@ -49,14 +71,58 @@ export function BrandLogo({
         {!compact ? (
           <span
             className={cn(
-              "mt-0.5 text-[10px] font-medium uppercase tracking-[0.11em]",
+              "mt-0.5 text-[10px] font-medium uppercase tracking-[0.11em] whitespace-nowrap",
               inverted ? "text-slate-300" : "text-[#516275]"
             )}
           >
-            Cloud Licensing
+            Microsoft 365 Partner
           </span>
         ) : null}
       </span>
+
+      {showMicrosoftPartner ? (
+        <>
+          <span
+            aria-hidden="true"
+            className={cn(
+              "mx-0.5 h-6 w-px shrink-0",
+              inverted ? "bg-white/20" : "bg-[#CBD5E1]"
+            )}
+          />
+          <span className="inline-flex items-center gap-1.5 shrink-0">
+            <MicrosoftMark className={compact ? "h-4 w-4" : "h-5 w-5"} />
+            {!compact ? (
+              <span className="flex flex-col leading-none">
+                <span
+                  className={cn(
+                    "font-display text-[12px] font-semibold tracking-tight whitespace-nowrap",
+                    inverted ? "text-white" : "text-[#0B1F3A]"
+                  )}
+                >
+                  Microsoft
+                </span>
+                <span
+                  className={cn(
+                    "mt-0.5 text-[9.5px] font-medium uppercase tracking-[0.09em] whitespace-nowrap",
+                    inverted ? "text-[#7DD3FC]" : "text-[#0078D4]"
+                  )}
+                >
+                  Official Partner
+                </span>
+              </span>
+            ) : (
+              <span
+                className={cn(
+                  "text-[11px] font-semibold tracking-tight whitespace-nowrap",
+                  inverted ? "text-slate-200" : "text-[#263445]"
+                )}
+              >
+                Microsoft
+              </span>
+            )}
+          </span>
+        </>
+      ) : null}
     </span>
   );
 }

@@ -6,7 +6,7 @@ import { AdminEnquiriesClient } from "@/components/admin/admin-enquiries-client"
 export const dynamic = "force-dynamic";
 
 export default async function AdminEnquiriesPage() {
-  await requireAdmin(STAFF_ROLES, "/admin/enquiries");
+  const user = await requireAdmin(STAFF_ROLES, "/admin/enquiries");
   const rows = await prisma.enquiry.findMany({
     include: { responses: { orderBy: { createdAt: "asc" } } },
     orderBy: { createdAt: "desc" },
@@ -14,6 +14,9 @@ export default async function AdminEnquiriesPage() {
   });
 
   return (
-    <AdminEnquiriesClient initialEnquiries={rows.map(serializeEnquiry)} />
+    <AdminEnquiriesClient
+      initialEnquiries={rows.map(serializeEnquiry)}
+      defaultAuthorName={user.fullName}
+    />
   );
 }

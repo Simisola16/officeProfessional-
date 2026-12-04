@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  Boxes,
   ChevronRight,
   ExternalLink,
   KeyRound,
@@ -16,6 +17,7 @@ import {
   Settings,
   ShoppingBag,
   User,
+  Users,
 } from "lucide-react";
 import type { SafeUser } from "@/lib/auth";
 import { MICROSOFT_ADMIN_CENTER_URL } from "@/config/brand";
@@ -46,12 +48,14 @@ const ACCOUNT_NAV_GROUPS: NavGroup[] = [
     title: "Workspace",
     items: [
       { href: "/account", label: "Overview", icon: User, exact: true },
+      { href: "/account/products", label: "Products", icon: Boxes },
       { href: "/account/orders", label: "My Orders", icon: Package },
       {
         href: "/account/subscriptions",
         label: "Subscriptions",
         icon: KeyRound,
       },
+      { href: "/account/team", label: "Team & Users", icon: Users },
       { href: "/account/support", label: "Support Tickets", icon: LifeBuoy },
     ],
   },
@@ -164,10 +168,15 @@ export function AccountShell({
   return (
     <div className="flex min-h-screen bg-[#F4F7FB]">
       {/* Full-height static desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-[#163155] bg-gradient-to-b from-[#07142B] via-[#0B1F3A] to-[#08162C] text-white lg:flex">
-        <div className="flex h-16 items-center border-b border-white/10 px-5">
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r border-[#163155] bg-gradient-to-b from-[#07142B] via-[#0B1F3A] to-[#08162C] text-white lg:flex">
+        <div className="flex h-16 items-center border-b border-white/10 px-4">
           <Link href="/account">
-            <BrandLogo companyName={companyName} inverted compact />
+            <BrandLogo
+              companyName={companyName}
+              inverted
+              compact
+              showMicrosoftPartner
+            />
           </Link>
         </div>
 
@@ -231,7 +240,12 @@ export function AccountShell({
               >
                 <SheetHeader className="border-b-white/10">
                   <SheetTitle>
-                    <BrandLogo companyName={companyName} inverted compact />
+                    <BrandLogo
+                      companyName={companyName}
+                      inverted
+                      compact
+                      showMicrosoftPartner
+                    />
                   </SheetTitle>
                 </SheetHeader>
                 <div className="flex-1 overflow-y-auto px-3 py-4">

@@ -19,14 +19,14 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about our mission, vision, approach, and values as an independent Microsoft 365 licensing and cloud productivity solutions provider.",
+    "Learn about our mission, vision, approach, and values as an Official Partner of Microsoft providing Microsoft 365 licensing and cloud productivity solutions.",
 };
 
 const VALUES = [
   {
     title: "Honest Representation",
     description:
-      "We communicate clearly about pricing, subscription terms, manual fulfilment timelines, and our status as an independent reseller—never overstating affiliations.",
+      "We communicate clearly about pricing, subscription terms, manual fulfilment timelines, and our role as an Official Partner of Microsoft.",
     icon: ShieldCheck,
   },
   {

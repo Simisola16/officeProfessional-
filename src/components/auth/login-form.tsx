@@ -7,7 +7,7 @@ import { LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useCart } from "@/components/providers/cart-provider";
+import { useOptionalCart } from "@/components/providers/cart-provider";
 
 function getClientSafeNext(raw: string | null): string | null {
   if (!raw) return null;
@@ -20,7 +20,7 @@ function getClientSafeNext(raw: string | null): string | null {
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { refreshCart } = useCart();
+  const cartCtx = useOptionalCart();
 
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -45,7 +45,7 @@ export function LoginForm() {
         setError(data.error || "Invalid email address or password.");
         return;
       }
-      await refreshCart();
+      await cartCtx?.refreshCart();
       const requested = getClientSafeNext(searchParams.get("next"));
       const isStaff = ["SUPPORT_AGENT", "ADMIN", "SUPER_ADMIN"].includes(
         data.user.role

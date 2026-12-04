@@ -86,7 +86,10 @@ export function SiteHeader({
           aria-label={`${companyName} homepage`}
           className="shrink-0 focus-visible:rounded-md"
         >
-          <BrandLogo companyName={companyName} />
+          <BrandLogo
+            companyName={companyName}
+            showMicrosoftPartner={Boolean(user)}
+          />
         </Link>
 
         {/* Desktop navigation */}
@@ -207,7 +210,7 @@ export function SiteHeader({
                 asChild
                 className="h-9 px-3.5 text-[13px]"
               >
-                <Link href="/auth/register">Register</Link>
+                <Link href="/auth/register">Become a Customer</Link>
               </Button>
             </div>
           )}
@@ -226,7 +229,11 @@ export function SiteHeader({
             <SheetContent side="right" className="w-[86vw] max-w-sm p-0">
               <SheetHeader>
                 <SheetTitle>
-                  <BrandLogo companyName={companyName} compact />
+                  <BrandLogo
+                    companyName={companyName}
+                    compact
+                    showMicrosoftPartner={Boolean(user)}
+                  />
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-1 flex-col justify-between overflow-y-auto p-4">
@@ -320,7 +327,7 @@ export function SiteHeader({
                         className="h-10"
                         onClick={() => setMobileOpen(false)}
                       >
-                        <Link href="/auth/register">Register</Link>
+                        <Link href="/auth/register">Become a Customer</Link>
                       </Button>
                     </div>
                   )}

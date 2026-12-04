@@ -15,6 +15,11 @@ enum Role {
   SUPER_ADMIN
 }
 
+enum OrgMemberRole {
+  OWNER
+  MEMBER
+}
+
 enum BillingCycle {
   MONTHLY
   ANNUAL
@@ -121,9 +126,40 @@ model User {
   quoteRequests       QuoteRequest[]
   updatedSiteContents SiteContent[]
   auditLogs           AuditLog[]
+  orgMemberships      OrganizationMember[]
 
   @@index([role])
   @@index([createdAt])
+}
+
+model Organization {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  slug         String   @unique
+  tenantDomain String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  members       OrganizationMember[]
+  subscriptions CustomerSubscription[]
+
+  @@index([tenantDomain])
+}
+
+model OrganizationMember {
+  id             String        @id @default(auto()) @map("_id") @db.ObjectId
+  organizationId String        @db.ObjectId
+  userId         String        @db.ObjectId
+  role           OrgMemberRole @default(MEMBER)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@index([organizationId, role])
 }
 
 model Session {
@@ -372,6 +408,7 @@ model OrderEvent {
 model CustomerSubscription {
   id              String             @id @default(auto()) @map("_id") @db.ObjectId
   userId          String?            @db.ObjectId
+  organizationId  String?            @db.ObjectId
   orderId         String?            @db.ObjectId
   customerEmail   String
   productId       String?            @db.ObjectId
@@ -386,11 +423,13 @@ model CustomerSubscription {
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
 
-  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
-  order   Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
-  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  order        Order?        @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  product      Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@index([userId])
+  @@index([organizationId])
   @@index([customerEmail])
   @@index([orderId])
   @@index([status])

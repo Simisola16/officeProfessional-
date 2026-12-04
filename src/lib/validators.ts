@@ -37,6 +37,36 @@ export const profileUpdateSchema = z.object({
   companyName: z.string().trim().max(140).optional().nullable(),
 });
 
+export const orgMemberAddSchema = z.object({
+  fullName: z.string().trim().min(2, "Full name is required.").max(120),
+  email: z
+    .string()
+    .trim()
+    .email("Enter a valid email address.")
+    .max(180)
+    .toLowerCase(),
+  role: z.enum(["OWNER", "MEMBER"]).default("MEMBER"),
+  password: z
+    .string()
+    .min(6, "Initial password must be at least 6 characters.")
+    .max(128)
+    .optional(),
+});
+
+export const orgMemberUpdateSchema = z.object({
+  role: z.enum(["OWNER", "MEMBER"]).optional(),
+  isActive: z.boolean().optional(),
+});
+
+export const orgMemberResetPasswordSchema = z.object({
+  mode: z.enum(["set_password", "send_reset_link"]).default("set_password"),
+  newPassword: z
+    .string()
+    .min(6, "New password must be at least 6 characters.")
+    .max(128)
+    .optional(),
+});
+
 export const passwordChangeSchema = z.object({
   currentPassword: z.string().min(1, "Current password is required."),
   newPassword: passwordSchema,
@@ -113,7 +143,26 @@ export const enquiryUpdateSchema = z.object({
 export const enquiryReplySchema = z.object({
   message: z.string().trim().min(2, "Reply message cannot be empty.").max(4000),
   status: z.enum(["NEW", "IN_PROGRESS", "RESOLVED", "CLOSED"]).optional(),
+  authorName: z
+    .string()
+    .trim()
+    .min(2, "Display name must be at least 2 characters.")
+    .max(80)
+    .optional(),
   sendEmail: z.boolean().default(true),
+});
+
+export const enquiryResponseRenameSchema = z.object({
+  responseId: z.string().trim().min(1),
+  authorName: z
+    .string()
+    .trim()
+    .min(2, "Display name must be at least 2 characters.")
+    .max(80),
+});
+
+export const customerEnquiryReplySchema = z.object({
+  message: z.string().trim().min(2, "Reply message cannot be empty.").max(4000),
 });
 
 export const quoteCreateSchema = z.object({

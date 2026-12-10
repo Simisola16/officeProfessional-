@@ -1,15 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import API_URL from '../../config';
+import PaginationBar from '../admin/PaginationBar';
 import './AdminTickets.css';
 
 export default function AdminTickets() {
   const [tickets, setTickets] = useState([]);
   const [selectedTicket, setSelectedTicket] = useState(null);
+  const [mobileShowDetail, setMobileShowDetail] = useState(false);
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
   const [replyMessage, setReplyMessage] = useState('');
   const [loading, setLoading] = useState(true);
 
-  const fetchTickets = async () => {
-    const auth = JSON.parse(localStorage.getItem('ms_admin_auth'));
+  const fetchTickets = useCallback(async () => {
+    const auth = JSON.parse(localStorage.getItem('ms_admin_auth') || 'null');
     const token = auth?.token;
 
     try {
@@ -28,11 +32,14 @@ export default function AdminTickets() {
       console.error('Error fetching tickets:', err);
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchTickets();
-  }, []);
+    const t = setTimeout(() => {
+      fetchTickets();
+    }, 0);
+    return () => clearTimeout(t);
+  }, [fetchTickets]);
 
   const handleSendReply = async (e) => {
     e.preventDefault();
@@ -89,21 +96,31 @@ export default function AdminTickets() {
     }
   };
 
+  const totalPages = Math.max(1, Math.ceil(tickets.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const paginatedTickets = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return tickets.slice(start, start + pageSize);
+  }, [tickets, safePage]);
+
   if (loading) return <div className="at-loading">Loading support tickets...</div>;
 
   return (
-    <div className="at-container">
+    <div className={`at-container ${mobileShowDetail && selectedTicket ? 'is-mobile-detail' : ''}`}>
       <div className="at-sidebar">
         <div className="at-sidebar-header">
-          <h2>Support Tickets</h2>
+          <h2>Support Tickets ({tickets.length})</h2>
           <button className="at-refresh-btn" onClick={fetchTickets}>Refresh</button>
         </div>
         <div className="at-ticket-list">
-          {tickets.map(ticket => (
+          {paginatedTickets.map(ticket => (
             <div 
               key={ticket.id} 
               className={`at-ticket-item ${selectedTicket?.id === ticket.id ? 'active' : ''}`}
-              onClick={() => setSelectedTicket(ticket)}
+              onClick={() => {
+                setSelectedTicket(ticket);
+                setMobileShowDetail(true);
+              }}
             >
               <div className="at-item-header">
                 <span className={`at-severity severity-${(ticket.severity || 'Normal').toLowerCase()}`}>
@@ -116,12 +133,31 @@ export default function AdminTickets() {
             </div>
           ))}
         </div>
+        {tickets.length > pageSize && (
+          <PaginationBar
+            page={safePage}
+            totalItems={tickets.length}
+            pageSize={pageSize}
+            onPageChange={setPage}
+            itemLabel="tickets"
+            compact
+          />
+        )}
       </div>
 
       <div className="at-main">
         {selectedTicket ? (
           <div className="at-details">
             <div className="at-details-header">
+              <div className="at-mobile-back-row">
+                <button
+                  type="button"
+                  className="at-mobile-back-btn"
+                  onClick={() => setMobileShowDetail(false)}
+                >
+                  &larr; All tickets
+                </button>
+              </div>
               <div className="at-details-title-wrap">
                 <h1>{selectedTicket.title}</h1>
                 <span className={`at-badge severity-${(selectedTicket.severity || 'Normal').toLowerCase()}`}>

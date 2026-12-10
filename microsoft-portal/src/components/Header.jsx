@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { notifyPresenceLogout } from '../utils/presence';
 import './Header.css';
 
 const WaffleIcon = () => (
@@ -160,6 +161,7 @@ export default function Header({ user }) {
   };
 
   const handleLogout = () => {
+    notifyPresenceLogout();
     localStorage.removeItem('ms_admin_auth');
     navigate('/login');
   };

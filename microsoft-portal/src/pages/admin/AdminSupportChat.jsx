@@ -1,10 +1,14 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import API_URL from '../../config';
+import PaginationBar from './PaginationBar';
 import './AdminSupportChat.css';
 
 export default function AdminSupportChat({ onUnreadChange }) {
   const [chats, setChats] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
+  const [mobileShowThread, setMobileShowThread] = useState(false);
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
   const [loading, setLoading] = useState(true);
   const [senderName, setSenderName] = useState('');
   const [replyText, setReplyText] = useState('');
@@ -51,6 +55,12 @@ export default function AdminSupportChat({ onUnreadChange }) {
   }, [fetchChats]);
 
   const selectedChat = chats.find((c) => c.id === selectedId) || null;
+  const totalPages = Math.max(1, Math.ceil(chats.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const paginatedChats = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return chats.slice(start, start + pageSize);
+  }, [chats, safePage]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -58,6 +68,7 @@ export default function AdminSupportChat({ onUnreadChange }) {
 
   const handleSelectChat = async (chat) => {
     setSelectedId(chat.id);
+    setMobileShowThread(true);
     setError('');
     if (chat.unreadByAdmin > 0) {
       setChats((prev) =>
@@ -143,7 +154,7 @@ export default function AdminSupportChat({ onUnreadChange }) {
   };
 
   return (
-    <div className="asc-wrap">
+    <div className={`asc-wrap ${mobileShowThread ? 'is-mobile-thread' : ''}`}>
       <aside className="asc-sidebar">
         <div className="asc-sidebar-head">
           <h2>Live Support Chats ({chats.length})</h2>
@@ -164,7 +175,7 @@ export default function AdminSupportChat({ onUnreadChange }) {
               No support chat messages yet. When a user sends a message in Help &amp; support, it will appear here in real time.
             </div>
           ) : (
-            chats.map((chat) => {
+            paginatedChats.map((chat) => {
               const lastMsg = chat.messages?.[chat.messages.length - 1];
               return (
                 <div
@@ -189,6 +200,17 @@ export default function AdminSupportChat({ onUnreadChange }) {
             })
           )}
         </div>
+
+        {chats.length > pageSize && (
+          <PaginationBar
+            page={safePage}
+            totalItems={chats.length}
+            pageSize={pageSize}
+            onPageChange={setPage}
+            itemLabel="chats"
+            compact
+          />
+        )}
       </aside>
 
       <section className="asc-main">
@@ -199,10 +221,19 @@ export default function AdminSupportChat({ onUnreadChange }) {
         ) : (
           <>
             <div className="asc-chat-head">
-              <div>
-                <h3 className="asc-chat-user-name">{selectedChat.userName || 'User'}</h3>
-                <div className="asc-chat-user-email">
-                  {selectedChat.userEmail} • Status: <strong>{selectedChat.status || 'Open'}</strong>
+              <div className="asc-chat-head-left">
+                <button
+                  type="button"
+                  className="asc-mobile-back-btn"
+                  onClick={() => setMobileShowThread(false)}
+                >
+                  &larr; All chats
+                </button>
+                <div>
+                  <h3 className="asc-chat-user-name">{selectedChat.userName || 'User'}</h3>
+                  <div className="asc-chat-user-email">
+                    {selectedChat.userEmail} &bull; Status: <strong>{selectedChat.status || 'Open'}</strong>
+                  </div>
                 </div>
               </div>
               <button

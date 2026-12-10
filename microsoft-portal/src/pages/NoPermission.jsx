@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { notifyPresenceLogout } from '../utils/presence';
 import './NoPermission.css';
 
 function generateCorrelationId() {
@@ -18,6 +19,7 @@ export default function NoPermission({ email }) {
   const [correlationId] = useState(() => generateCorrelationId());
 
   const handleSignOutAndSwitch = () => {
+    notifyPresenceLogout();
     localStorage.removeItem('ms_admin_auth');
     navigate('/login', { replace: true });
   };

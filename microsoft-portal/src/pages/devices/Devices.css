@@ -544,143 +544,371 @@
   }
 }
 
-/* Clean Active devices layout matching Microsoft 365 Admin Center */
-.m365-dev-clean-page .m365-dev-header {
-  margin-bottom: 10px;
+/* ============================================================================
+   Active devices (Microsoft 365 Business Premium empty MDM view)
+   ============================================================================ */
+
+.page-content:has(.m365-ad-page) {
+  padding: 0;
+  background-color: #ffffff;
 }
 
-.m365-dev-clean-page .m365-dev-tabs {
-  margin-bottom: 16px;
-}
-
-.m365-dev-description {
-  margin: 0 0 28px 0;
-  max-width: 880px;
-  font-size: 13.5px;
-  line-height: 20px;
-  color: #323130;
-}
-
-.m365-dev-learn-link {
-  color: #0078d4;
-  text-decoration: none;
-}
-
-.m365-dev-learn-link:hover {
-  text-decoration: underline;
-}
-
-.m365-dev-cmdbar-clean {
-  border-top: 1px solid #edebe9;
-  border-bottom: 0;
-  padding: 10px 0 8px 0;
-  margin-bottom: 0;
-}
-
-.m365-dev-cmd-btn:disabled {
-  color: #a19f9d;
-  cursor: default;
-}
-
-.m365-dev-cmd-btn:disabled:hover {
-  background: transparent;
-}
-
-.m365-dev-cmd-btn:disabled svg {
-  color: #a19f9d;
-}
-
-.m365-dev-count {
-  font-size: 13px;
-  color: #323130;
-  margin-right: 6px;
-}
-
-.m365-dev-search-clean input {
-  width: 190px;
-  height: 32px;
-  border: 1px solid #8a8886;
-  border-radius: 3px;
-}
-
-.m365-dev-filter-wrap {
+.m365-ad-page {
+  min-height: 100%;
+  background-color: #ffffff;
+  color: #242424;
+  padding: 18px 64px 72px 48px;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
   position: relative;
 }
 
-.m365-dev-filter-btn {
-  display: inline-flex;
+.m365-ad-copilot-float {
+  position: fixed;
+  top: 58px;
+  right: 12px;
+  z-index: 60;
+}
+
+.m365-ad-copilot-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: none;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
+  cursor: pointer;
+}
+
+.m365-ad-copilot-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.m365-ad-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #616161;
+  margin-bottom: 10px;
+}
+
+.m365-ad-crumb-link {
+  color: #616161;
+  text-decoration: none;
+}
+
+.m365-ad-crumb-link:hover {
+  color: #0f6cbd;
+  text-decoration: underline;
+}
+
+.m365-ad-crumb-sep {
+  color: #616161;
+  font-size: 12px;
+}
+
+.m365-ad-crumb-current {
+  color: #242424;
+}
+
+.m365-ad-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  color: #242424;
+  margin: 0 0 18px 0;
+  letter-spacing: -0.01em;
+}
+
+.m365-ad-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.m365-ad-tab {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 8px 2px 10px 2px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #424242;
+  cursor: pointer;
+}
+
+.m365-ad-tab:hover {
+  color: #242424;
+}
+
+.m365-ad-tab.active {
+  font-weight: 600;
+  color: #242424;
+}
+
+.m365-ad-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: #0f6cbd;
+  border-radius: 1px;
+}
+
+.m365-ad-description {
+  margin: 0 0 36px 0;
+  max-width: 780px;
+  font-size: 14px;
+  line-height: 21px;
+  color: #323130;
+}
+
+.m365-ad-learn-link {
+  color: #0f6cbd;
+  text-decoration: none;
+}
+
+.m365-ad-learn-link:hover {
+  text-decoration: underline;
+}
+
+.m365-ad-list-section {
+  border-top: 1px solid #edebe9;
+  padding-top: 8px;
+}
+
+.m365-ad-cmdbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 6px 0 12px 0;
+}
+
+.m365-ad-cmd-left,
+.m365-ad-cmd-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m365-ad-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   height: 32px;
+  padding: 0 10px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 4px;
-  color: #0078d4;
-  cursor: pointer;
-}
-
-.m365-dev-filter-btn:hover {
-  background: #f3f2f1;
-}
-
-.m365-dev-filter-menu {
-  position: absolute;
-  right: 0;
-  top: 36px;
-  z-index: 20;
-  min-width: 140px;
-  background: #ffffff;
-  border: 1px solid #edebe9;
-  border-radius: 4px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-  padding: 4px 0;
-}
-
-.m365-dev-filter-option {
-  display: block;
-  width: 100%;
-  padding: 7px 14px;
-  background: transparent;
-  border: 0;
-  text-align: left;
   font-family: inherit;
-  font-size: 13px;
-  color: #323130;
+  font-size: 14px;
+  color: #242424;
   cursor: pointer;
 }
 
-.m365-dev-filter-option:hover,
-.m365-dev-filter-option.active {
-  background: #f3f2f1;
-  font-weight: 600;
-}
-
-.m365-dev-table-clean th {
-  font-weight: 400;
-  font-size: 12.5px;
-  color: #323130;
-  padding: 10px 14px;
-  border-bottom: 1px solid #edebe9;
-}
-
-.m365-dev-table-clean th.m365-dev-col-check {
-  width: 44px;
-  text-align: center;
-  padding: 10px 8px;
-}
-
-.m365-dev-table-clean th.m365-dev-col-sorted {
+.m365-ad-cmd-btn:hover:not(:disabled) {
   background: #f5f5f5;
 }
 
-.m365-dev-table-clean input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  accent-color: #0078d4;
+.m365-ad-cmd-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #0f6cbd;
+}
+
+.m365-ad-cmd-btn:disabled {
+  color: #a19f9d;
+  cursor: default;
+}
+
+.m365-ad-cmd-btn:disabled .m365-ad-cmd-icon {
+  color: #c8c6c4;
+}
+
+.m365-ad-spin {
+  animation: m365AdSpin 0.55s linear infinite;
+}
+
+@keyframes m365AdSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.m365-ad-count {
+  font-size: 13px;
+  color: #616161;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.m365-ad-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.m365-ad-search svg {
+  position: absolute;
+  left: 10px;
+  color: #616161;
+  pointer-events: none;
+}
+
+.m365-ad-search input {
+  height: 32px;
+  width: 176px;
+  padding: 0 10px 0 32px;
+  border: 1px solid #8a8886;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #242424;
+  background: #ffffff;
+}
+
+.m365-ad-search input::placeholder {
+  color: #616161;
+}
+
+.m365-ad-search input:focus {
+  outline: none;
+  border-color: #0f6cbd;
+}
+
+.m365-ad-filter-wrap {
+  position: relative;
+}
+
+.m365-ad-filter-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #0f6cbd;
   cursor: pointer;
 }
 
-.m365-dev-table-clean input[type="checkbox"]:disabled {
+.m365-ad-filter-btn:hover,
+.m365-ad-filter-btn.has-filter {
+  background: #f5f5f5;
+}
+
+.m365-ad-filter-menu {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  min-width: 180px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  padding: 6px 0;
+  z-index: 40;
+}
+
+.m365-ad-filter-title {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #616161;
+}
+
+.m365-ad-filter-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #242424;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m365-ad-filter-item:hover {
+  background: #f5f5f5;
+}
+
+.m365-ad-filter-item.selected {
+  font-weight: 600;
+  color: #0f6cbd;
+}
+
+.m365-ad-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.m365-ad-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.m365-ad-table thead th {
+  text-align: left;
+  font-weight: 400;
+  color: #424242;
+  padding: 12px 14px;
+  border-bottom: 1px solid #edebe9;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+.m365-ad-table thead th.m365-ad-col-highlight {
+  background: #f5f5f5;
+  min-width: 150px;
+}
+
+.m365-ad-table th.m365-ad-col-check,
+.m365-ad-table td.m365-ad-col-check {
+  width: 44px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.m365-ad-table th.m365-ad-col-check input[type="checkbox"],
+.m365-ad-table td.m365-ad-col-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  accent-color: #0f6cbd;
+  cursor: pointer;
+}
+
+.m365-ad-table th.m365-ad-col-check input[type="checkbox"]:disabled {
   cursor: default;
+  opacity: 0.55;
+}
+
+.m365-ad-table tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #edebe9;
+  color: #242424;
+}
+
+@media (max-width: 960px) {
+  .m365-ad-page {
+    padding: 16px 20px 64px 20px;
+  }
 }

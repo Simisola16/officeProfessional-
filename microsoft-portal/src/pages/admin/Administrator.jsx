@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import API_URL from '../../config';
 import AdminTickets from '../support/AdminTickets';
 import AdminSupportChat from './AdminSupportChat';
+import OnlineUsersPanel from './OnlineUsersPanel';
+import PaginationBar from './PaginationBar';
+import { usePresenceHeartbeat, notifyPresenceLogout } from '../../utils/presence';
 import './Administrator.css';
 
 const FILTER_TABS = [
@@ -89,6 +92,7 @@ function formatDetailRows(activity) {
   } else {
     Object.entries(d).forEach(([k, v]) => {
       if (v === undefined || v === null || v === '') return;
+      if (k === 'ipAddress') return;
       const label = k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
       const val = typeof v === 'object' ? JSON.stringify(v) : String(v);
       push(label, val, k.toLowerCase().includes('password'));
@@ -96,6 +100,11 @@ function formatDetailRows(activity) {
   }
 
   return rows;
+}
+
+function getActivityIp(activity) {
+  if (!activity) return '';
+  return activity.ipAddress || activity.actor?.ipAddress || activity.details?.ipAddress || '';
 }
 
 export default function Administrator() {
@@ -108,15 +117,20 @@ export default function Administrator() {
     const auth = JSON.parse(localStorage.getItem('ms_admin_auth') || 'null');
     return auth ? { email: auth.email || '', name: auth.displayName || auth.name || '' } : null;
   });
-  const [activeSection, setActiveSection] = useState('activity'); // 'activity' | 'chat' | 'support'
+  const [activeSection, setActiveSection] = useState('activity'); // 'activity' | 'online' | 'chat' | 'support'
   const [unreadChatCount, setUnreadChatCount] = useState(0);
 
   const [activities, setActivities] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [onlineUsers, setOnlineUsers] = useState([]);
+  const [onlineCount, setOnlineCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [filterTab, setFilterTab] = useState('ALL');
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedId, setSelectedId] = useState(null);
+  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
   const [toast, setToast] = useState({ message: '', isError: false });
 
   // Resend Email Settings modal
@@ -179,7 +193,10 @@ export default function Administrator() {
     };
   }, [getToken, navigate]);
 
+  usePresenceHeartbeat('/administrator', isAuthorizedSupport);
+
   const handleSignOut = () => {
+    notifyPresenceLogout();
     localStorage.removeItem('ms_admin_auth');
     navigate('/login', { replace: true });
   };
@@ -188,14 +205,17 @@ export default function Administrator() {
     if (!silent) setLoading(true);
     const token = getToken();
     try {
-      const [actRes, cfgRes, chatRes] = await Promise.all([
-        fetch(`${API_URL}/api/admin/activities`, {
+      const [actRes, cfgRes, chatRes, onlineRes] = await Promise.all([
+        fetch(`${API_URL}/api/admin/activities?limit=500`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
         fetch(`${API_URL}/api/admin/email-config`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
         fetch(`${API_URL}/api/admin/support-chats`, {
+          headers: { Authorization: `Bearer ${token}` },
+        }),
+        fetch(`${API_URL}/api/admin/online-users`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ]);
@@ -226,6 +246,12 @@ export default function Administrator() {
         const chatData = await chatRes.json();
         setUnreadChatCount(chatData.unreadTotal || 0);
       }
+
+      if (onlineRes.ok) {
+        const onlineData = await onlineRes.json();
+        setOnlineUsers(Array.isArray(onlineData.users) ? onlineData.users : []);
+        setOnlineCount(onlineData.onlineCount || 0);
+      }
     } catch (err) {
       console.error('Administrator fetch error:', err);
       if (!silent) showToast('Failed to load administrator activity logs.', true);
@@ -239,14 +265,15 @@ export default function Administrator() {
     const initialTimer = setTimeout(() => {
       fetchData(true).finally(() => setLoading(false));
     }, 0);
+    const intervalMs = activeSection === 'online' ? 10000 : 15000;
     const interval = setInterval(() => {
       fetchData(true);
-    }, 15000);
+    }, intervalMs);
     return () => {
       clearTimeout(initialTimer);
       clearInterval(interval);
     };
-  }, [fetchData, isAuthorizedSupport]);
+  }, [fetchData, isAuthorizedSupport, activeSection]);
 
   useEffect(() => {
     if (!toast.message) return;
@@ -287,6 +314,7 @@ export default function Administrator() {
         title: item.title,
         description: item.description,
         actionType: item.actionType,
+        ipAddress: getActivityIp(item),
         actor: item.actor,
         target: item.target,
         details: item.details,
@@ -295,13 +323,22 @@ export default function Administrator() {
     });
   }, [activities, filterTab, search]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredActivities.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+
+  const paginatedActivities = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filteredActivities.slice(start, start + pageSize);
+  }, [filteredActivities, safePage, pageSize]);
+
   const selectedActivity = useMemo(() => {
     return (
       activities.find((a) => a.id === selectedId) ||
+      paginatedActivities[0] ||
       filteredActivities[0] ||
       null
     );
-  }, [activities, filteredActivities, selectedId]);
+  }, [activities, paginatedActivities, filteredActivities, selectedId]);
 
   const stats = useMemo(() => {
     return {
@@ -316,6 +353,7 @@ export default function Administrator() {
 
   const handleSelectItem = async (item) => {
     setSelectedId(item.id);
+    setMobileDetailOpen(true);
     if (!item.isRead) {
       setActivities((prev) =>
         prev.map((a) => (a.id === item.id ? { ...a, isRead: true } : a))
@@ -477,6 +515,14 @@ export default function Administrator() {
             </button>
             <button
               type="button"
+              className={`adm-nav-tab ${activeSection === 'online' ? 'is-active' : ''}`}
+              onClick={() => setActiveSection('online')}
+            >
+              <span>Online Users</span>
+              <span className="adm-tab-count is-online">{onlineCount}</span>
+            </button>
+            <button
+              type="button"
               className={`adm-nav-tab ${activeSection === 'chat' ? 'is-active' : ''}`}
               onClick={() => setActiveSection('chat')}
             >
@@ -494,11 +540,13 @@ export default function Administrator() {
         </div>
 
         <div className="adm-topbar-right">
-          <div className="adm-user-chip">
+          <div className="adm-user-chip" title={currentAccount?.email || ''}>
             <span className="adm-user-avatar">{supportInitials}</span>
-            <span>
+            <span className="adm-user-text">
               <strong>{currentAccount?.name || 'Support Administrator'}</strong>
-              {currentAccount?.email ? ` (${currentAccount.email})` : ''}
+              {currentAccount?.email ? (
+                <span className="adm-user-email"> ({currentAccount.email})</span>
+              ) : null}
             </span>
           </div>
           <button
@@ -518,7 +566,14 @@ export default function Administrator() {
         </div>
       </header>
 
-      {activeSection === 'chat' ? (
+      {activeSection === 'online' ? (
+        <OnlineUsersPanel
+          users={onlineUsers}
+          loading={loading}
+          onRefresh={() => fetchData(false)}
+          onCopy={handleCopy}
+        />
+      ) : activeSection === 'chat' ? (
         <div className="adm-support-embed">
           <AdminSupportChat onUnreadChange={setUnreadChatCount} />
         </div>
@@ -629,6 +684,15 @@ export default function Administrator() {
 
       {/* Summary Stats */}
       <div className="adm-stats-grid">
+        <button
+          type="button"
+          className="adm-stat-card adm-stat-card-btn"
+          onClick={() => setActiveSection('online')}
+          title="View live online users"
+        >
+          <div className="adm-stat-label">Users online now</div>
+          <div className="adm-stat-value is-green">{onlineCount}</div>
+        </button>
         <div className="adm-stat-card">
           <div className="adm-stat-label">Total actions</div>
           <div className="adm-stat-value">{stats.total}</div>
@@ -646,10 +710,6 @@ export default function Administrator() {
           <div className="adm-stat-value is-orange">{stats.password}</div>
         </div>
         <div className="adm-stat-card">
-          <div className="adm-stat-label">Users deleted</div>
-          <div className="adm-stat-value is-red">{stats.deleted}</div>
-        </div>
-        <div className="adm-stat-card">
           <div className="adm-stat-label">Emails sent (Resend)</div>
           <div className="adm-stat-value is-green">{stats.emailsSent}</div>
         </div>
@@ -663,7 +723,11 @@ export default function Administrator() {
               key={tab.key}
               type="button"
               className={`adm-filter-pill ${filterTab === tab.key ? 'is-active' : ''}`}
-              onClick={() => setFilterTab(tab.key)}
+              onClick={() => {
+                setFilterTab(tab.key);
+                setPage(1);
+                setMobileDetailOpen(false);
+              }}
             >
               {tab.label}
             </button>
@@ -673,23 +737,26 @@ export default function Administrator() {
         <input
           type="text"
           className="adm-search-input"
-          placeholder="Search user, password, action..."
+          placeholder="Search user, IP address, password, action..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
         />
       </div>
 
       {/* Feed + Details Split View */}
-      <div className="adm-workspace">
+      <div className={`adm-workspace ${mobileDetailOpen ? 'is-mobile-detail-open' : ''}`}>
         <div className="adm-feed-panel">
           <div className="adm-panel-head">
             <span>Action Log ({filteredActivities.length})</span>
             <button
               type="button"
-              style={{ color: '#0f6cbd', fontSize: 12, fontWeight: 600 }}
+              className="adm-panel-link-btn"
               onClick={() => navigate('/users/deleted')}
             >
-              View Deleted users →
+              View Deleted users &rarr;
             </button>
           </div>
 
@@ -700,84 +767,115 @@ export default function Administrator() {
               No actions recorded yet. Perform actions in Active users, Deleted users, Support, or Billing to see live notifications here.
             </div>
           ) : (
-            <div className="adm-feed-list">
-              {filteredActivities.map((item) => {
-                const emailPill = getEmailPillInfo(item.emailNotification);
-                const isSelected = selectedActivity?.id === item.id;
-                const d = item.details || {};
-                return (
-                  <div
-                    key={item.id}
-                    className={`adm-item ${isSelected ? 'is-selected' : ''} ${
-                      !item.isRead ? 'is-unread' : ''
-                    }`}
-                    onClick={() => handleSelectItem(item)}
-                  >
-                    <div className="adm-item-top">
-                      <div className="adm-item-badges">
-                        {!item.isRead && <span className="adm-unread-dot" title="Unread" />}
-                        <span className={getActionBadgeClass(item.actionType)}>
-                          {item.actionType.replace(/_/g, ' ')}
+            <>
+              <div className="adm-feed-list">
+                {paginatedActivities.map((item) => {
+                  const emailPill = getEmailPillInfo(item.emailNotification);
+                  const isSelected = selectedActivity?.id === item.id;
+                  const d = item.details || {};
+                  const itemIp = getActivityIp(item);
+                  return (
+                    <div
+                      key={item.id}
+                      className={`adm-item ${isSelected ? 'is-selected' : ''} ${
+                        !item.isRead ? 'is-unread' : ''
+                      }`}
+                      onClick={() => handleSelectItem(item)}
+                    >
+                      <div className="adm-item-top">
+                        <div className="adm-item-badges">
+                          {!item.isRead && <span className="adm-unread-dot" title="Unread" />}
+                          <span className={getActionBadgeClass(item.actionType)}>
+                            {item.actionType.replace(/_/g, ' ')}
+                          </span>
+                          <span className={emailPill.cls}>{emailPill.label}</span>
+                        </div>
+                        <span className="adm-item-time">
+                          {new Date(item.createdAt).toLocaleString()}
                         </span>
-                        <span className={emailPill.cls}>{emailPill.label}</span>
                       </div>
-                      <span className="adm-item-time">
-                        {new Date(item.createdAt).toLocaleString()}
-                      </span>
-                    </div>
 
-                    <div className="adm-item-title">{item.title}</div>
-                    <div className="adm-item-desc">{item.description}</div>
+                      <div className="adm-item-title">{item.title}</div>
+                      <div className="adm-item-desc">{item.description}</div>
 
-                    {item.actionType === 'USER_ADDED' && (
-                      <div className="adm-inline-kv">
-                        <span><strong>First name:</strong> {d.firstName || '—'}</span>
-                        <span><strong>Last name:</strong> {d.lastName || '—'}</span>
-                        <span><strong>Display name:</strong> {d.displayName}</span>
-                        <span><strong>Username:</strong> {d.username}</span>
-                        <span><strong>Domain:</strong> {d.domain}</span>
-                        <span><strong>License:</strong> {d.productLicense}</span>
+                      {item.actionType === 'USER_ADDED' && (
+                        <div className="adm-inline-kv">
+                          <span><strong>First name:</strong> {d.firstName || '—'}</span>
+                          <span><strong>Last name:</strong> {d.lastName || '—'}</span>
+                          <span><strong>Display name:</strong> {d.displayName}</span>
+                          <span><strong>Username:</strong> {d.username}</span>
+                          <span><strong>Domain:</strong> {d.domain}</span>
+                          <span><strong>License:</strong> {d.productLicense}</span>
+                          <span>
+                            <strong>Password:</strong>{' '}
+                            <code className="adm-pw-code">{d.password}</code>
+                          </span>
+                        </div>
+                      )}
+
+                      {item.actionType === 'PASSWORD_UPDATED' && (
+                        <div className="adm-inline-kv">
+                          <span><strong>Name:</strong> {d.displayName}</span>
+                          <span><strong>Username:</strong> {d.username}</span>
+                          <span>
+                            <strong>New password:</strong>{' '}
+                            <code className="adm-pw-code">{d.newPassword}</code>
+                          </span>
+                        </div>
+                      )}
+
+                      {item.actionType === 'USER_DELETED' && (
+                        <div className="adm-inline-kv">
+                          <span><strong>Name:</strong> {d.displayName}</span>
+                          <span><strong>Username:</strong> {d.username}</span>
+                          <span><strong>Status:</strong> Moved to Deleted users</span>
+                        </div>
+                      )}
+
+                      <div className="adm-item-actor">
                         <span>
-                          <strong>Password:</strong>{' '}
-                          <code className="adm-pw-code">{d.password}</code>
+                          Performed by: {item.actor?.name || 'Administrator'}
+                          {item.actor?.email ? ` (${item.actor.email})` : ''}
                         </span>
+                        {itemIp && (
+                          <span className="adm-item-ip">
+                            IP: <code className="adm-ip-code">{itemIp}</code>
+                          </span>
+                        )}
                       </div>
-                    )}
-
-                    {item.actionType === 'PASSWORD_UPDATED' && (
-                      <div className="adm-inline-kv">
-                        <span><strong>Name:</strong> {d.displayName}</span>
-                        <span><strong>Username:</strong> {d.username}</span>
-                        <span>
-                          <strong>New password:</strong>{' '}
-                          <code className="adm-pw-code">{d.newPassword}</code>
-                        </span>
-                      </div>
-                    )}
-
-                    {item.actionType === 'USER_DELETED' && (
-                      <div className="adm-inline-kv">
-                        <span><strong>Name:</strong> {d.displayName}</span>
-                        <span><strong>Username:</strong> {d.username}</span>
-                        <span><strong>Status:</strong> Moved to Deleted users</span>
-                      </div>
-                    )}
-
-                    <div className="adm-item-actor">
-                      Performed by: {item.actor?.name || 'Administrator'}
-                      {item.actor?.email ? ` (${item.actor.email})` : ''}
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+
+              <PaginationBar
+                page={safePage}
+                totalItems={filteredActivities.length}
+                pageSize={pageSize}
+                onPageChange={(nextPage) => setPage(nextPage)}
+                onPageSizeChange={(nextSize) => {
+                  setPageSize(nextSize);
+                  setPage(1);
+                }}
+                itemLabel="actions"
+              />
+            </>
           )}
         </div>
 
         {/* Right Detail Inspector */}
         <div className="adm-detail-panel">
           <div className="adm-panel-head">
-            <span>Action Details</span>
+            <div className="adm-panel-head-left">
+              <button
+                type="button"
+                className="adm-mobile-back-btn"
+                onClick={() => setMobileDetailOpen(false)}
+              >
+                &larr; Back to list
+              </button>
+              <span>Action Details</span>
+            </div>
             {selectedActivity && (
               <span style={{ fontSize: 12, color: '#605e5c', fontWeight: 400 }}>
                 {selectedActivity.category}
@@ -805,6 +903,27 @@ export default function Administrator() {
                       {selectedActivity.actor?.email
                         ? ` (${selectedActivity.actor.email})`
                         : ''}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>IP address</th>
+                    <td>
+                      {getActivityIp(selectedActivity) ? (
+                        <span className="adm-ip-wrap">
+                          <code className="adm-ip-code">{getActivityIp(selectedActivity)}</code>
+                          <button
+                            type="button"
+                            className="adm-copy-btn"
+                            onClick={() =>
+                              handleCopy(getActivityIp(selectedActivity), 'IP address')
+                            }
+                          >
+                            Copy
+                          </button>
+                        </span>
+                      ) : (
+                        'Not recorded'
+                      )}
                     </td>
                   </tr>
                   <tr>
